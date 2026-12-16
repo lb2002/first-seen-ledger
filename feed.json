@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "updated": "2026-12-16T14:01:29.928Z",
+ "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
+ "stats": {
+  "since": "2026-12-16T13:29:41.828Z",
+  "scanned": 1501,
+  "judged": 46,
+  "flagged": 1,
+  "confirmed": 0,
+  "medianLeadHours": null,
+  "reportedByUs": 0
+ },
+ "flags": [
+  {
+   "id": "a461ba399476d1819bf5dfc6f045965c8d70ece491c3efe5ca286b68a2f85ca6",
+   "at": "2026-12-16T13:50:28.152Z",
+   "category": "other",
+   "commitment": "0c2022378744c2e436603a73e42fa53ad4472d4f750f8d03f8f250ac1c942421",
+   "batch": "commitments/2026-12-16/140128.txt",
+   "reported": null
+  }
+ ],
+ "revealed": []
+}
