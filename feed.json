@@ -1,25 +1,25 @@
 {
  "version": 1,
- "updated": "2026-12-16T19:34:04.880Z",
+ "updated": "2026-12-16T19:44:16.707Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 17355,
-  "judged": 790,
-  "flagged": 6,
+  "scanned": 17985,
+  "judged": 805,
+  "flagged": 9,
   "retracted": 147,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 0,
   "funnel": {
-   "scanned": 8355,
-   "t0": 5480,
-   "t1": 50,
-   "t2": 23,
-   "judged": 256,
-   "blocked": 1152,
-   "ledger": 8,
-   "removed": 3835,
+   "scanned": 8985,
+   "t0": 5839,
+   "t1": 52,
+   "t2": 24,
+   "judged": 271,
+   "blocked": 1154,
+   "ledger": 11,
+   "removed": 4165,
    "confirmed": 0,
    "retracted": 147
   }
@@ -71,6 +71,30 @@
    "category": "backdoor",
    "commitment": "6d242e12144276f561212f82f1b37b64a159b4bd37876c63d0fbf225d947f4a8",
    "batch": "commitments/2026-12-16/193319.txt",
+   "reported": null
+  },
+  {
+   "id": "71cd5b3e631b19b8bed5c0659df44127ae0cd27d0433ece3a3735e41bbdad41c",
+   "at": "2026-12-16T19:35:50.375Z",
+   "category": "other",
+   "commitment": "ef0c4ca5a0ca3c96e94dbb0b2882ec3518dd4c47fa4ec3bed57c0161cc07e98c",
+   "batch": "commitments/2026-12-16/194413.txt",
+   "reported": null
+  },
+  {
+   "id": "6c3faaebde07880a17c7e5b00a30fba9526e54be75e8640b764632472d63aae9",
+   "at": "2026-12-16T19:35:51.232Z",
+   "category": "remote_payload",
+   "commitment": "654dc1cca345af686bceb167338e8a9e841d0a12845a01b8d9b27322cfbad7ba",
+   "batch": "commitments/2026-12-16/194413.txt",
+   "reported": null
+  },
+  {
+   "id": "cb56ce904ca975dd447e1bd746a105b78934b6eb27194a46ff9dd6acd2943f85",
+   "at": "2026-12-16T19:42:12.720Z",
+   "category": "exfiltration",
+   "commitment": "fed715ed52779b276f34f0928e79abe7f9d7cfe73b67f19dbd82e056a4485c88",
+   "batch": "commitments/2026-12-16/194413.txt",
    "reported": null
   }
  ],
