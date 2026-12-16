@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-16T16:04:19.644Z",
+ "updated": "2026-12-16T16:15:21.795Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 7596,
-  "judged": 446,
-  "flagged": 17,
+  "scanned": 8397,
+  "judged": 476,
+  "flagged": 29,
   "retracted": 101,
   "confirmed": 0,
   "medianLeadHours": null,
@@ -147,6 +147,102 @@
    "category": "remote_payload",
    "commitment": "b576349126450dfa36a77718df19553631b40d5f7c2656acd93b925bf4dda797",
    "batch": "commitments/2026-12-16/160410.txt",
+   "reported": null
+  },
+  {
+   "id": "0fb37c5176930656d06a9141b51fac11f9d6e658393930fd08d0d203adcb0829",
+   "at": "2026-12-16T16:02:58.099Z",
+   "category": "remote_payload",
+   "commitment": "bd6187197d8daaef953ecc48dee1cd4ce5a8d6fc6bd322ed3b4ae40b138ed43c",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "07bef22b8fd7f22e4d323a56958e8d3d5fc7062c29743e1f964d74a75fe6b5aa",
+   "at": "2026-12-16T16:06:04.091Z",
+   "category": "remote_payload",
+   "commitment": "0589ed3c4a9b2a8015d16f071af65ef2668dfba4e94aecd518129410ced413d4",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "4dfed06c8c48618202a74b5cbd2f651734cb8382df580bc7878348f47136ec22",
+   "at": "2026-12-16T16:07:20.815Z",
+   "category": "remote_payload",
+   "commitment": "e7e9891ee867cf2fe72186923c53daa9f8078996dec7fbf1b377377b776588f6",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "49a967412c3066b8f8bbe0f0e898f65c8ab4a02ccbdeb8974fd4db730f5c6107",
+   "at": "2026-12-16T16:07:50.791Z",
+   "category": "remote_payload",
+   "commitment": "f154cafd07da0d2aa45ca6045e730d963029682fa1342afd53098492061c016d",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "ed20c9b34f9aff26100ebe3cb1e8f5e2c72c9dacc0b18899961c6720a64b18f0",
+   "at": "2026-12-16T16:07:50.902Z",
+   "category": "remote_payload",
+   "commitment": "320d43379f2bd7da82401ad65efe982581b743e8df1e8908d4dccdcc6dbb5b91",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "406f5def1d2e66e4a3f8bf4f5597b63a216f21c5f1c0672745b4685435439daf",
+   "at": "2026-12-16T16:09:58.799Z",
+   "category": "remote_payload",
+   "commitment": "2f9831454264a6e47b9da063896dcf5e9912c1ec64fd48f3680385af956f7dca",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "f14d0f4aa98a20b7f90b41dedbabf6490d79ddf6412e07f39e58d49f23c529a5",
+   "at": "2026-12-16T16:09:58.600Z",
+   "category": "remote_payload",
+   "commitment": "28bd7bed2897cc7cf0da7ff2c60e3711b5e9852a7c0331d4cf4160edaa8435f8",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "4c9ef34723fed5ab55e1b797e5d078e1f30c2c3e5f9faa2f316d46fd9067208d",
+   "at": "2026-12-16T16:10:46.762Z",
+   "category": "remote_payload",
+   "commitment": "96de367945ef6d93116ebaa651acc6a76ddc6e0da41888d1d99727f41736fa57",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "8a38ce03ef6bffd426de6f2ca33c59fb07f2f87be17279e77fba796841f75076",
+   "at": "2026-12-16T16:13:56.549Z",
+   "category": "exfiltration",
+   "commitment": "c470378d6af331304f67c1be1acf47511fa705a79c6bf208c8449a45b80d2ecc",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "3f8d0017c6534f75d94b54c7fb0f11840a871b3254cbe178259b4b72fd98b8e6",
+   "at": "2026-12-16T16:14:03.301Z",
+   "category": "exfiltration",
+   "commitment": "53048b58e5faa1a27cda996a8b3d1b9626d8afe74d26969b2281bc8bd355708e",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "ab5cb555786aae903038108f2ac247b42c25dac6230fb681ebf02be4745debb1",
+   "at": "2026-12-16T16:14:37.012Z",
+   "category": "exfiltration",
+   "commitment": "d5dff2bb826e7d1280b69b20b19e7f1d44ed5d61f93862bb9973db4ee3aed3e0",
+   "batch": "commitments/2026-12-16/161520.txt",
+   "reported": null
+  },
+  {
+   "id": "96ed8bfcfa655d5a28058daf4f88cd315b938b4909eaacb474f75fd9723485b7",
+   "at": "2026-12-16T16:14:42.660Z",
+   "category": "exfiltration",
+   "commitment": "9effb63ff2e7df593081f3ceabbd400b8e663c4a0e6cb559e4649e724a5f8cdb",
+   "batch": "commitments/2026-12-16/161520.txt",
    "reported": null
   }
  ],
