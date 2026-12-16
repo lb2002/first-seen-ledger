@@ -1,25 +1,25 @@
 {
  "version": 1,
- "updated": "2026-12-16T19:21:04.560Z",
+ "updated": "2026-12-16T19:21:29.847Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 16630,
-  "judged": 766,
-  "flagged": 3,
+  "scanned": 16687,
+  "judged": 768,
+  "flagged": 4,
   "retracted": 147,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 0,
   "funnel": {
-   "scanned": 7630,
-   "t0": 5032,
-   "t1": 45,
+   "scanned": 7687,
+   "t0": 5052,
+   "t1": 46,
    "t2": 22,
-   "judged": 232,
-   "blocked": 1149,
-   "ledger": 5,
-   "removed": 3437,
+   "judged": 234,
+   "blocked": 1150,
+   "ledger": 6,
+   "removed": 3454,
    "confirmed": 0,
    "retracted": 147
   }
@@ -47,6 +47,14 @@
    "category": "exfiltration",
    "commitment": "5ef049f9cc779c37f835e725c5d3c763bcc05fa3efb4a95510d59822bc39d1bf",
    "batch": "commitments/2026-12-16/192101.txt",
+   "reported": null
+  },
+  {
+   "id": "8e4e987823ccd8a2cc3f628d56567803b2d676848943237bd1c46d9a8a52b16d",
+   "at": "2026-12-16T19:21:01.919Z",
+   "category": "backdoor",
+   "commitment": "c0baaaaf7df1287570a39155f1981ce085f4a1ca940e143a90206e94fe3aeb0b",
+   "batch": null,
    "reported": null
   }
  ],
