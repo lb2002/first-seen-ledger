@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-16T19:56:02.313Z",
+ "updated": "2026-12-16T20:01:23.858Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 18921,
-  "judged": 827,
-  "flagged": 11,
-  "retracted": 148,
+  "scanned": 19228,
+  "judged": 838,
+  "flagged": 12,
+  "retracted": 149,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 1,
   "funnel": {
-   "scanned": 9921,
-   "t0": 6497,
-   "t1": 58,
+   "scanned": 10228,
+   "t0": 6709,
+   "t1": 61,
    "t2": 25,
-   "judged": 293,
-   "blocked": 1156,
-   "ledger": 14,
-   "removed": 4464,
+   "judged": 304,
+   "blocked": 1158,
+   "ledger": 16,
+   "removed": 4602,
    "confirmed": 0,
-   "retracted": 148
+   "retracted": 149
   }
  },
  "flags": [
@@ -82,14 +82,6 @@
    "reported": null
   },
   {
-   "id": "6c3faaebde07880a17c7e5b00a30fba9526e54be75e8640b764632472d63aae9",
-   "at": "2026-12-16T19:35:51.232Z",
-   "category": "remote_payload",
-   "commitment": "654dc1cca345af686bceb167338e8a9e841d0a12845a01b8d9b27322cfbad7ba",
-   "batch": "commitments/2026-12-16/194413.txt",
-   "reported": null
-  },
-  {
    "id": "cb56ce904ca975dd447e1bd746a105b78934b6eb27194a46ff9dd6acd2943f85",
    "at": "2026-12-16T19:42:12.720Z",
    "category": "exfiltration",
@@ -110,6 +102,22 @@
    "at": "2026-12-16T19:49:13.432Z",
    "category": "exfiltration",
    "commitment": "b13b44850886a92d3af49880bb934f04764b7fd5e478c8d85e24023a9c617226",
+   "batch": null,
+   "reported": null
+  },
+  {
+   "id": "25d586b33bd9343828758aa22651d229799e50e3bd2aca7e4369003cd20bec4a",
+   "at": "2026-12-16T19:55:52.355Z",
+   "category": "exfiltration",
+   "commitment": "d9be0d1c47d2d354bf5e53a9d42f8dbe66b6b2bf435cff6c44666d45540a2caf",
+   "batch": null,
+   "reported": null
+  },
+  {
+   "id": "0ddcaa383b492b883bf5744e1e74fe2c672e50a9a4c3476501aab4f5728e0912",
+   "at": "2026-12-16T19:56:02.311Z",
+   "category": "remote_payload",
+   "commitment": "ff31b87cddd56b8eeb4199e07c4fff2766fd7b27c98b8db23626ecccb71c3766",
    "batch": null,
    "reported": null
   }
