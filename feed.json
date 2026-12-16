@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-16T17:35:31.635Z",
+ "updated": "2026-12-16T17:40:46.278Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 11491,
-  "judged": 624,
-  "flagged": 2,
-  "retracted": 145,
+  "scanned": 11732,
+  "judged": 633,
+  "flagged": 1,
+  "retracted": 146,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 0,
   "funnel": {
-   "scanned": 2491,
-   "t0": 1710,
-   "t1": 30,
-   "t2": 20,
-   "judged": 90,
+   "scanned": 2732,
+   "t0": 1877,
+   "t1": 32,
+   "t2": 21,
+   "judged": 99,
    "blocked": 1146,
    "ledger": 2,
-   "removed": 367,
+   "removed": 520,
    "confirmed": 0,
-   "retracted": 145
+   "retracted": 146
   }
  },
  "flags": [
@@ -31,14 +31,6 @@
    "category": "remote_payload",
    "commitment": "bcff6e7410c1c867eb7ab4c502b35bb726a28bb1be56b71d5ef2567d7ae8a51e",
    "batch": null,
-   "reported": null
-  },
-  {
-   "id": "f950c4b05d7d481fee6ab6cee48410a953577a4b254436e16198957b4f16b2ca",
-   "at": "2026-12-16T17:33:22.207Z",
-   "category": "remote_payload",
-   "commitment": "e7b535f893130333bb8f0a51eab0bdfe2aa3e2c1eb643b47e2ad17b045ce276f",
-   "batch": "commitments/2026-12-16/173523.txt",
    "reported": null
   }
  ],
