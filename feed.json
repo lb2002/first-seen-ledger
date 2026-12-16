@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-16T14:41:18.251Z",
+ "updated": "2026-12-16T14:51:59.660Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2979,
-  "judged": 180,
-  "flagged": 59,
+  "scanned": 3323,
+  "judged": 236,
+  "flagged": 70,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 0
@@ -482,6 +482,94 @@
    "category": "exfiltration",
    "commitment": "dc15f49c730635ed4dbea292c16738bc0969b10153042ef60a8259da11abb85b",
    "batch": "commitments/2026-12-16/144103.txt",
+   "reported": null
+  },
+  {
+   "id": "03eb3a42a5a359aec1e71a0c0b3a3c55eb37cf00a147358456f3a63e6e229af8",
+   "at": "2026-12-16T14:40:49.858Z",
+   "category": "none",
+   "commitment": "6b293e37d1c4a788e3ef373b5592181360b1358d495e37a46ffe207ba57e6513",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "dd50bdb42bd3764be8077e89fc2bfd4e73c2b4bf76adee3f06f6a8d2f8c0865c",
+   "at": "2026-12-16T14:41:04.065Z",
+   "category": "exfiltration",
+   "commitment": "c83384b777e87adbda2d3eb5413fb657e2db394c5d39cb906deaf34ecd5f4117",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "94e935050ace5fc286255a34b578995c013dd34d8ed0dba36effa9a4cc1c3798",
+   "at": "2026-12-16T14:43:07.169Z",
+   "category": "none",
+   "commitment": "91b5ed87818b422a0ac794f39f15af2802a70de4f643cd0648c38b9279122b54",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "64c41975f7ea7d72d80c9d2c0c8059b67ecb75189bbac44dc3b6d12cc5ecf7b6",
+   "at": "2026-12-16T14:42:45.210Z",
+   "category": "none",
+   "commitment": "5027b70217fe13e711a12e94584a3e445d524193da94db196c98843ef20450b1",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "48d1820a734b1f46e7e5bbbebc24336645239dc40b45fb1250f23cc362bdceb2",
+   "at": "2026-12-16T14:45:07.007Z",
+   "category": "none",
+   "commitment": "0440fdae7b1b052dd66248c583585c0f4737a0da91e726c24cd661bef0490fa5",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "51544238ca6f6b9cc9ea5187755ef563677211fbe6d5ca1b8a3f65866b6461ef",
+   "at": "2026-12-16T14:45:18.644Z",
+   "category": "none",
+   "commitment": "5e33b31be92bce923262a7189b814871aa6d668623e9a99f98785585ddcdb0ec",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "7b3df3a0befbde95d10f1678c5a215285527081090efc91228969739f1de7d2b",
+   "at": "2026-12-16T14:48:45.191Z",
+   "category": "none",
+   "commitment": "fb9b65217f1762fb85ac95a1a16d48e30cc4155c9cb4ba30600b4e41d850f013",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "e79d3e62536bb984e8a57984a0e3037faa745f9a1c452bd041c61ed5a1d50f4b",
+   "at": "2026-12-16T14:49:09.189Z",
+   "category": "none",
+   "commitment": "ec62837e3954b1e15a60d1a50266a08a6bd7b41a0831ce822199029934e1977a",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "9589ed8e74f0c811b642db76b6c83041129070284b23c77ddf494b5b737d7b4f",
+   "at": "2026-12-16T14:50:20.118Z",
+   "category": "exfiltration",
+   "commitment": "cc9ccd3d34c4865a162e6a8a54df6364c6d04e24c3e9de38ebd85e7884caf4bb",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "7a9799755027160a34f4c54e1d85bb5c8df071d8adacb7ccb8119fab759ff1f4",
+   "at": "2026-12-16T14:50:49.082Z",
+   "category": "none",
+   "commitment": "689789312c5062d3509b8b35af9cdd941d3798c9ad716d1ccdc5d776d74afef2",
+   "batch": "commitments/2026-12-16/145157.txt",
+   "reported": null
+  },
+  {
+   "id": "f035d61ae492f050bfffe3aea2045cfcb3d80b04bbbc24b7d8909fd4c03b6418",
+   "at": "2026-12-16T14:51:32.385Z",
+   "category": "none",
+   "commitment": "9d1fa9b00458eda7baa041f7ec029a76cc718361152c5e9f016a7ca70ba263dc",
+   "batch": null,
    "reported": null
   }
  ],
