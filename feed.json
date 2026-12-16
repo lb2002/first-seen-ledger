@@ -1,25 +1,25 @@
 {
  "version": 1,
- "updated": "2026-12-16T20:01:23.858Z",
+ "updated": "2026-12-16T20:17:09.431Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 19228,
-  "judged": 838,
-  "flagged": 12,
+  "scanned": 20021,
+  "judged": 870,
+  "flagged": 15,
   "retracted": 149,
   "confirmed": 0,
   "medianLeadHours": null,
-  "reportedByUs": 1,
+  "reportedByUs": 9,
   "funnel": {
-   "scanned": 10228,
-   "t0": 6709,
-   "t1": 61,
-   "t2": 25,
-   "judged": 304,
-   "blocked": 1158,
-   "ledger": 16,
-   "removed": 4602,
+   "scanned": 11021,
+   "t0": 7186,
+   "t1": 65,
+   "t2": 26,
+   "judged": 336,
+   "blocked": 1160,
+   "ledger": 19,
+   "removed": 5044,
    "confirmed": 0,
    "retracted": 149
   }
@@ -39,7 +39,7 @@
    "category": "exfiltration",
    "commitment": "3c25eb013fcebcde0f5bb40b0dadc41bfa72e7baec037ab7efa6ccb725fc4d93",
    "batch": null,
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1969"
   },
   {
    "id": "792d860905209ddf9d5c9af48de3adabf5e83e43fe4624e06606dfe94fda5abf",
@@ -47,7 +47,7 @@
    "category": "exfiltration",
    "commitment": "5ef049f9cc779c37f835e725c5d3c763bcc05fa3efb4a95510d59822bc39d1bf",
    "batch": "commitments/2026-12-16/192101.txt",
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "8e4e987823ccd8a2cc3f628d56567803b2d676848943237bd1c46d9a8a52b16d",
@@ -63,7 +63,7 @@
    "category": "exfiltration",
    "commitment": "b4124db889e1990bb7cb7e9bb87e75a0bf494d4932d0c26f489db997527a0e3d",
    "batch": "commitments/2026-12-16/193319.txt",
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "a92a61496ba643d1f591979c2a6a0099b9d8fb1931d0a9a9dd496a3fc1d82d93",
@@ -71,7 +71,7 @@
    "category": "backdoor",
    "commitment": "6d242e12144276f561212f82f1b37b64a159b4bd37876c63d0fbf225d947f4a8",
    "batch": "commitments/2026-12-16/193319.txt",
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "71cd5b3e631b19b8bed5c0659df44127ae0cd27d0433ece3a3735e41bbdad41c",
@@ -87,7 +87,7 @@
    "category": "exfiltration",
    "commitment": "fed715ed52779b276f34f0928e79abe7f9d7cfe73b67f19dbd82e056a4485c88",
    "batch": "commitments/2026-12-16/194413.txt",
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "14a5233e9afcfdf35d0bbb659078d8bbe578f2da2847e2631962013041a3f566",
@@ -95,7 +95,7 @@
    "category": "backdoor",
    "commitment": "3547cbaf1f64d091887db4059d29222bf219c392a0a789712f085a19082c4d3a",
    "batch": null,
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "1c4bb3b63a8d8712119467755dbcb83541a357a03f9e2155b30f703a24ec3087",
@@ -103,7 +103,7 @@
    "category": "exfiltration",
    "commitment": "b13b44850886a92d3af49880bb934f04764b7fd5e478c8d85e24023a9c617226",
    "batch": null,
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "25d586b33bd9343828758aa22651d229799e50e3bd2aca7e4369003cd20bec4a",
@@ -111,7 +111,7 @@
    "category": "exfiltration",
    "commitment": "d9be0d1c47d2d354bf5e53a9d42f8dbe66b6b2bf435cff6c44666d45540a2caf",
    "batch": null,
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "0ddcaa383b492b883bf5744e1e74fe2c672e50a9a4c3476501aab4f5728e0912",
@@ -119,6 +119,30 @@
    "category": "remote_payload",
    "commitment": "ff31b87cddd56b8eeb4199e07c4fff2766fd7b27c98b8db23626ecccb71c3766",
    "batch": null,
+   "reported": null
+  },
+  {
+   "id": "98b64936c8e339ef698b78f7f4d840b3f40d752bb34ef0d0161ed7164d10a173",
+   "at": "2026-12-16T20:02:45.020Z",
+   "category": "remote_payload",
+   "commitment": "d37dccf4773073cef426216ba7668d3fd97df4b346d5b1ae982092a6fba9c329",
+   "batch": null,
+   "reported": null
+  },
+  {
+   "id": "19cfae23ad223bf66ac5319695c29b9fc824cea99793a224e8caad6aac4d3203",
+   "at": "2026-12-16T20:09:51.291Z",
+   "category": "exfiltration",
+   "commitment": "58cb359cce79bd54949d46b3a1cd8ade876f962ca09606422e041d4a703fcc0d",
+   "batch": "commitments/2026-12-16/201706.txt",
+   "reported": null
+  },
+  {
+   "id": "1cf2e3afd78790d5c824a5abef77137c3331847af5e70a25a4b7cddae05cf5f3",
+   "at": "2026-12-16T20:11:28.266Z",
+   "category": "exfiltration",
+   "commitment": "e2b67bb47f112b4260c62c398fc322009efedb4d86b6fc9cf85491d809c1743a",
+   "batch": "commitments/2026-12-16/201706.txt",
    "reported": null
   }
  ],
