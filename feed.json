@@ -1,26 +1,26 @@
 {
  "version": 1,
- "updated": "2026-12-16T22:44:58.296Z",
+ "updated": "2026-12-16T22:59:59.117Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 23431,
-  "judged": 996,
+  "scanned": 25884,
+  "judged": 1048,
   "flagged": 16,
   "retracted": 150,
-  "confirmed": 10,
+  "confirmed": 11,
   "medianLeadHours": 1.2,
   "reportedByUs": 9,
   "funnel": {
-   "scanned": 14431,
-   "t0": 9637,
+   "scanned": 16884,
+   "t0": 11625,
    "t1": 70,
-   "t2": 32,
-   "judged": 462,
-   "blocked": 1170,
+   "t2": 33,
+   "judged": 514,
+   "blocked": 1171,
    "ledger": 21,
-   "removed": 7221,
-   "confirmed": 10,
+   "removed": 9090,
+   "confirmed": 11,
    "retracted": 150
   }
  },
@@ -32,14 +32,6 @@
    "commitment": "ef0c4ca5a0ca3c96e94dbb0b2882ec3518dd4c47fa4ec3bed57c0161cc07e98c",
    "batch": "commitments/2026-12-16/194413.txt",
    "reported": null
-  },
-  {
-   "id": "25d586b33bd9343828758aa22651d229799e50e3bd2aca7e4369003cd20bec4a",
-   "at": "2026-12-16T19:55:52.355Z",
-   "category": "exfiltration",
-   "commitment": "d9be0d1c47d2d354bf5e53a9d42f8dbe66b6b2bf435cff6c44666d45540a2caf",
-   "batch": null,
-   "reported": "https://github.com/ossf/malicious-packages/pull/1970"
   },
   {
    "id": "0ddcaa383b492b883bf5744e1e74fe2c672e50a9a4c3476501aab4f5728e0912",
@@ -218,6 +210,22 @@
    "batch": null,
    "salt": "a397d4e0079134e271878fbb55beea02",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:49:13.432Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.6\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.7",
+   "flagged_at": "2026-12-16T19:55:52.355Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.5,
+   "commitment": "d9be0d1c47d2d354bf5e53a9d42f8dbe66b6b2bf435cff6c44666d45540a2caf",
+   "batch": null,
+   "salt": "14d4c533d27e1866eb4a5c82890fa87c",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:55:52.355Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.7\"}"
   },
   {
    "ecosystem": "pypi",
