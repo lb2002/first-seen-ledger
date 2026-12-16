@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-16T19:44:32.387Z",
+ "updated": "2026-12-16T19:56:02.313Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 18010,
-  "judged": 806,
-  "flagged": 9,
-  "retracted": 147,
+  "scanned": 18921,
+  "judged": 827,
+  "flagged": 11,
+  "retracted": 148,
   "confirmed": 0,
   "medianLeadHours": null,
-  "reportedByUs": 0,
+  "reportedByUs": 1,
   "funnel": {
-   "scanned": 9010,
-   "t0": 5850,
-   "t1": 52,
-   "t2": 24,
-   "judged": 272,
-   "blocked": 1154,
-   "ledger": 11,
-   "removed": 4173,
+   "scanned": 9921,
+   "t0": 6497,
+   "t1": 58,
+   "t2": 25,
+   "judged": 293,
+   "blocked": 1156,
+   "ledger": 14,
+   "removed": 4464,
    "confirmed": 0,
-   "retracted": 147
+   "retracted": 148
   }
  },
  "flags": [
@@ -31,7 +31,7 @@
    "category": "exfiltration",
    "commitment": "4085be04af3256462d6fa29cd259e4fa72de79bf60df1f0b8e6d5e2d3ef34c96",
    "batch": "commitments/2026-12-16/190658.txt",
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1968"
   },
   {
    "id": "6b198927c00c0c2fd045caf3ed24cfe2cb0dda6ab4719c33bae9eb32382ed1c3",
@@ -95,6 +95,22 @@
    "category": "exfiltration",
    "commitment": "fed715ed52779b276f34f0928e79abe7f9d7cfe73b67f19dbd82e056a4485c88",
    "batch": "commitments/2026-12-16/194413.txt",
+   "reported": null
+  },
+  {
+   "id": "14a5233e9afcfdf35d0bbb659078d8bbe578f2da2847e2631962013041a3f566",
+   "at": "2026-12-16T19:45:52.501Z",
+   "category": "backdoor",
+   "commitment": "3547cbaf1f64d091887db4059d29222bf219c392a0a789712f085a19082c4d3a",
+   "batch": null,
+   "reported": null
+  },
+  {
+   "id": "1c4bb3b63a8d8712119467755dbcb83541a357a03f9e2155b30f703a24ec3087",
+   "at": "2026-12-16T19:49:13.432Z",
+   "category": "exfiltration",
+   "commitment": "b13b44850886a92d3af49880bb934f04764b7fd5e478c8d85e24023a9c617226",
+   "batch": null,
    "reported": null
   }
  ],
