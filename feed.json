@@ -1,25 +1,25 @@
 {
  "version": 1,
- "updated": "2026-12-16T19:44:16.707Z",
+ "updated": "2026-12-16T19:44:32.387Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 17985,
-  "judged": 805,
+  "scanned": 18010,
+  "judged": 806,
   "flagged": 9,
   "retracted": 147,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 0,
   "funnel": {
-   "scanned": 8985,
-   "t0": 5839,
+   "scanned": 9010,
+   "t0": 5850,
    "t1": 52,
    "t2": 24,
-   "judged": 271,
+   "judged": 272,
    "blocked": 1154,
    "ledger": 11,
-   "removed": 4165,
+   "removed": 4173,
    "confirmed": 0,
    "retracted": 147
   }
