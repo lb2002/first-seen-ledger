@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-16T15:03:25.254Z",
+ "updated": "2026-12-16T15:16:44.126Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 3646,
-  "judged": 293,
-  "flagged": 85,
+  "scanned": 4129,
+  "judged": 344,
+  "flagged": 102,
   "confirmed": 0,
   "medianLeadHours": null,
   "reportedByUs": 0
@@ -690,6 +690,142 @@
    "category": "other",
    "commitment": "fc9a125582a21eb48aaafbd433aac955e4b40c97891178120bc1c8e1dc0845a9",
    "batch": "commitments/2026-12-16/150316.txt",
+   "reported": null
+  },
+  {
+   "id": "9c3b6be13678c499a855636e1501f6c008802e35d270b44fbcc73269166ba182",
+   "at": "2026-12-16T15:03:21.066Z",
+   "category": "none",
+   "commitment": "9cae0800bfab00c5306eecbada4bbda4440368ab0564b4d8226c2fd6ffca2555",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "952222b574a41baf75c82db4bc2b6e0e0f4ace8dac6b4ab3a35cc3fc12f065a3",
+   "at": "2026-12-16T15:03:38.064Z",
+   "category": "none",
+   "commitment": "a54f05f0e88f7e06fd5d2b1b45c145a724b83c232d5d4b286814e592fb808161",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "91694519c8db5cdacb0a10f7d11c47fc03dfc1ab93de097595ff676af28ec2cb",
+   "at": "2026-12-16T15:03:58.722Z",
+   "category": "exfiltration",
+   "commitment": "4c3ada7fcb4ae1c228c98a5b57331cdc98b249efe9b33cb1bb4867bdc5c649ce",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "a23078462e547d58fd5931596ad407cb9c7bd08dd58b63f1fdcd1798921cd488",
+   "at": "2026-12-16T15:03:44.884Z",
+   "category": "none",
+   "commitment": "a0ae504adc4694860c2a20e85d83fb20925b23b05996144cc67399d014af529f",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "3e54ae0cc05aea53d2b195caa170b9430d54a9ebd33f03262af0606483ce8e88",
+   "at": "2026-12-16T15:04:19.993Z",
+   "category": "none",
+   "commitment": "8d268a22ddfe25fbfaeab2d3302c5f36a2a7e61cfa1af09ce55753a2c39681cc",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "26406cfa4703c3fadf84b2f1b45e75b7ea0582d620503a36f521987ca97c6a4f",
+   "at": "2026-12-16T15:04:21.275Z",
+   "category": "none",
+   "commitment": "6d1bc8f8a2f699d9643f13008c924379de67a7febdfcf340c4340223a7212f50",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "e5e6214d1efba9a188f93f03a36be30d594e2c135c9abb7ff419968c088faa60",
+   "at": "2026-12-16T15:06:30.946Z",
+   "category": "none",
+   "commitment": "04605a8217bf099a58fe1d69e5a4ad34c46a641ffaa589ba8e043e0a9c650f80",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "3d038215b56609a4171cd34821afa31d63dabb05ff3293761acc51f5b25bf1c8",
+   "at": "2026-12-16T15:06:46.882Z",
+   "category": "none",
+   "commitment": "e5689bc675b0f297ffd46c0efff374807b215b2bf7a1a7ca4bee16703ccf80c5",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "85e8e469129b896c1d54597e9f3b926e25e5d5abba6ea08953dcb50f495cca88",
+   "at": "2026-12-16T15:07:04.069Z",
+   "category": "none",
+   "commitment": "5e01711a10aa2c21e9f2e67b45750632889f260a16647705c62f4d830488c22e",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "6a33092e4ed50cb6cb8f15594a1cc873863a1b035060e0132c0b6aa5e79a381c",
+   "at": "2026-12-16T15:07:10.725Z",
+   "category": "none",
+   "commitment": "e2dadefa1387d79f24bcb8fdead7e3baff0acc3b4af383196369a09c0e7fa4e2",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "f3b032ce7322c3e2e15c5baaead40e41c9aa068c967f6eb3c781435f6f83380c",
+   "at": "2026-12-16T15:07:21.560Z",
+   "category": "none",
+   "commitment": "b18df475a80fe094b386294b5b23af05bedde836e47030c7d3fa46a41ea924f8",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "fc3dcaad5d5e9a21aef5be94f49167f31e58780d568bc8093ce04b39e1e573a2",
+   "at": "2026-12-16T15:07:58.740Z",
+   "category": "none",
+   "commitment": "03bf5a0ef1442a2f50e9ef7050d2c3cdfe634810ad0b331d73dbe3751fb3ada4",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "72eeec41c79556b77bd3aab7987eaab8ec157bb51c4f6dcb724ab253f6fda1e3",
+   "at": "2026-12-16T15:08:45.608Z",
+   "category": "none",
+   "commitment": "684323e3e16ec22e911f0c8ffaeb77dc754bde623dbc7ad76760769853ab71f7",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "2f81775ced3777a4a8a40ea8482ad2c101319a67fbfed43120bb16b053180a64",
+   "at": "2026-12-16T15:12:18.155Z",
+   "category": "exfiltration",
+   "commitment": "06d607413a255f6daed1b3d66c59ae3071a50b16bf285afce98cab79ee94d1a7",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "7651781b3856879f26dee32c7c16c2ad9c658d6aaf3b9045808aa4f9aff919f4",
+   "at": "2026-12-16T15:12:39.453Z",
+   "category": "none",
+   "commitment": "60181849c08a8b415ebd8b05b9f0721de5d63bd96ad1da33934611c0b3185ac6",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "0216dc026fba1b566f75e1c96b3a6fc2778fa896c37e2105c36d5d8431fe5537",
+   "at": "2026-12-16T15:14:27.855Z",
+   "category": "none",
+   "commitment": "5ffd92604d4c74977a31c3e2c6ee6f3072058294b4309e70926d5b706271714b",
+   "batch": "commitments/2026-12-16/151642.txt",
+   "reported": null
+  },
+  {
+   "id": "fcc1d3f262399b4013b72452cf41629b609f20fae8d3743cb00a8bcf1249a57b",
+   "at": "2026-12-16T15:16:15.602Z",
+   "category": "none",
+   "commitment": "d76eeebcdf997c5e754d832c94592961020172cee48d6911f3f104589059a872",
+   "batch": "commitments/2026-12-16/151642.txt",
    "reported": null
   }
  ],
