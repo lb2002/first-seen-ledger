@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T21:49:56.300Z",
+ "updated": "2026-12-17T21:52:09.500Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 93682,
-  "judged": 4063,
-  "flagged": 34,
+  "scanned": 93775,
+  "judged": 4068,
+  "flagged": 35,
   "retracted": 180,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 34,
@@ -17,30 +17,30 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 62806,
+    "checked": 62899,
     "byEcosystem": {
-     "npm": 42834,
-     "pypi": 6906,
-     "huggingface": 3715,
-     "crates": 7688,
-     "rubygems": 953,
+     "npm": 42895,
+     "pypi": 6912,
+     "huggingface": 3717,
+     "crates": 7699,
+     "rubygems": 966,
      "openvsx": 710
     },
-    "judgedByAI": 2885,
+    "judgedByAI": 2890,
     "medianSecondsUploadToVerdict": 30,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 84682,
-   "metaScore2": 48502,
+   "scanned": 84775,
+   "metaScore2": 48532,
    "strongStaticRule": 372,
    "registryFact": 61,
-   "judged": 3529,
+   "judged": 3534,
    "blockDecisionsBeforeGate": 1285,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 69,
+   "ledger": 70,
    "confirmed": 19,
    "retracted": 180
   }
@@ -164,6 +164,14 @@
    "category": "exfiltration",
    "commitment": "ecf30d8e91c4faee8ecf52fd2da6d1fcb0c275c73b513bfc1d4950c65884eb89",
    "batch": "commitments/2026-12-17/214400.txt",
+   "reported": null
+  },
+  {
+   "id": "49b114e2977f27e9a9fafc80689ba0fee295cd907696d170eaedc315d889830b",
+   "at": "2026-12-17T21:50:19.165Z",
+   "category": "remote_payload",
+   "commitment": "128338d9ef45e5ef99d3f63c9e4119cfc9d64e5a973377ca806f62a97ae754e8",
+   "batch": "commitments/2026-12-17/215156.txt",
    "reported": null
   }
  ],
