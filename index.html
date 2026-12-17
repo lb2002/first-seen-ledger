@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Seen: confirmed malware finds</title>
+<meta name="description" content="First Seen flags malware on npm, PyPI, crates.io and more seconds after upload, and proves when with signed DigiCert/Sectigo timestamps and Bitcoin.">
+<meta property="og:title" content="First Seen: malware found before the advisories">
+<meta property="og:description" content="Live finds with independent proof of when we flagged them: RFC 3161 timestamps (DigiCert, Sectigo) and Bitcoin via OpenTimestamps. Verify it yourself in one command.">
+<meta property="og:image" content="https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/assets/first-seen-logo-512.png">
+<meta property="og:url" content="https://lb2002.github.io/first-seen-ledger/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/first-seen-logo-144.png">
 <style>
   :root { --bg:#fbfbfa; --fg:#1c1d1f; --muted:#6b6f76; --line:#e4e4e1; --card:#fff; --accent:#0b6e4f; --warn:#a15c00; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -45,6 +51,14 @@
   .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; } .chips span { font-size:12px; padding:2px 6px; border-radius:6px; border:1px solid var(--line); color: var(--muted); }
   header > div { min-width: 0; flex: 1; }
   @media (max-width: 600px) { header { display: block; } header img { margin-bottom: 8px; } h1 { overflow-wrap: anywhere; } .cta a { white-space: normal; } .cli { max-width: calc(100vw - 28px); } .cta a { flex: 1 1 auto; text-align: center; } header { align-items:flex-start; } header img { width:44px; height:44px; } h1 { font-size: 21px; } .stat b { font-size: 21px; } th, td { padding: 7px 8px; } main { padding: 20px 14px 48px; } }
+  .hero { margin-top:22px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; }
+  .hero h2 { margin:0 0 4px; font-size:16px; }
+  .hero ol { list-style:none; padding:0; margin:10px 0 6px; display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:8px; }
+  .hero li { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .hero li b { display:block; font-variant-numeric: tabular-nums; }
+  .hero li span { color:var(--muted); font-size:12.5px; }
+  .hero li.proof { border-color: var(--accent); }
+  .hero li.proof b { color: var(--accent); }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -54,7 +68,7 @@
     <img src="assets/first-seen-logo-144.png" alt="">
     <div>
       <h1>First Seen: malware found before the advisories</h1>
-      <p class="lead">First Seen watches new releases on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face. When it finds malware, it publishes a salted hash first and timestamps it in Bitcoin. The package name is shown here only after OSV confirms the find, so no author is accused by mistake.</p>
+      <p class="lead">First Seen watches new releases on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face. When it finds malware, it publishes a salted hash within about a minute and has it timestamped by DigiCert and Sectigo (RFC 3161) and in Bitcoin (OpenTimestamps). The package name is shown only after OSV confirms the find or after we file a public OpenSSF report, so no author is accused by mistake.</p>
       <div class="cta">
         <a class="primary" href="https://developer.atlassian.com/console/install/40876ed7-60aa-4523-b5e8-397bf15fd809?signature=AYABeFd4uvzpOtXTve5fFoKjddkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBlTijy%2F3EwsWVvsLwzrNB%2FgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLNYRnQAbD%2B%2Fx%2B2dMgIBEIA7rjzYxLRwcmCJE6eFL3qOlHuNSqeLeC9viHhV8SBnfeZzc3c7yAdY4Lcce6N5VIQaVOAZtYNTdVojkDcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH4hIOGsKIeHTp72TmTiJhzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMseqT96KXPI7vAPq7AgEQgDt2pVJFTtwbwW%2FnyRLnlKnWERaTiYJLhDvYoqDEn16Y6AGQwiEzRJbIKUngTuCIDlgr8vljDljGm3ao%2BQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc8G0CFmN%2FFvsXvdJeLigZkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAztFolamSoQEu3gWb4CARCAO3X3JSMnaMNMmfCsLy%2F4T0xlhsAYkkUa1KixJvKHXfontJsEWZSBJWMF26m0Q%2BZl9VqXpv2KXat4BOE6AgAAAAAMAAAQAAAAAAAAAAAAAAAAADwYonh5EUG6WZ3WUAvoKo3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJbEp6jWjgmp4GyxIgrASo1XRuEzSrGdW4ZJj1wOi1ChKnMR0w7I3lFiovO1sSEoxkVhZ%2BR4qul4%2FCTlS%2B1mDk2XRA%3D&product=jira">Install for Jira (+ Rovo, MCP)</a>
         <a class="primary" href="https://developer.atlassian.com/console/install/7ea712b8-3475-4b74-9913-e279b1eb5fa7?signature=AYABeHBif0DCp1fza4fkQRXEKsQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBhg4moM5vmYEz6Z%2F4Qo%2FJZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDI%2Bmd8X1LDNIhVmZvgIBEIA7bwqkB%2BHb7QeyXPP0GSi%2F2aAi54mTRNbniLN0VqKmdR7fNhWVj6qLE9dTBvOPsl4VXv3dZ7mutECCj6QAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFVjA%2F1MoMXYB9sTiCq7LknAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMKnx%2BQ%2B3CfOt3ekXqAgEQgDtx52OsN66C6lnAzOzLi%2BKQJVfqCoYO%2FTvLXOn9TuYv4wcpppofYrs6LrifIA5hVJHVUKi9fnQev0UCjgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdQBccczRCPHZFrW%2Bii5JvMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwrdYP7%2BjC4lL3YfUQCARCAO%2F1Cu4N2Cwf1Dq4FkjuE%2FH48LqlQ5KjskynjLlHpYnHLM3aWbeT4mh%2FDvWegbjftfHpS0UT3dlbaDg9pAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHzBftrdCoqRj5phcvaIvvD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI7mE8HDvAlzoZfgyRs98AinW4EYn3aMBKgjCzjw1ZWHh72t3vJeqZLVt%2BNAxFZr30tb5pJxDrv%2FncWHMr73W5C05M%3D&product=bitbucket">Install for Bitbucket (merge check)</a>
@@ -65,6 +79,8 @@
       <div class="cli">npx first-seen npm:f0-errors@3.1.0 &nbsp;<span class="muted"># real malware: BLOCK with the cited code lines</span></div>
     </div>
   </header>
+
+  <section class="hero" id="hero" hidden></section>
 
   <div class="stats" id="stats"></div>
 
@@ -120,7 +136,7 @@
   <h2>Open finds (hashed until confirmed)</h2>
   <p class="muted">These packages passed the ledger gate but have no public advisory yet. Each row is a salted hash; the name is revealed once OSV confirms it.</p>
   <div class="scroll"><table id="open"><thead><tr>
-    <th>Flagged (UTC)</th><th>Category</th><th>Commitment</th><th>Bitcoin timestamp</th>
+    <th>Flagged (UTC)</th><th>Category</th><th>Commitment</th><th>Timestamp proof</th>
   </tr></thead><tbody></tbody></table></div>
 
 
@@ -164,12 +180,40 @@ function provenLead(r) {
   return ts.length ? Math.floor((pub - Math.min(...ts)) / 6e4) : null;
 }
 
+// "Proof in 30 seconds": the newest public find with a signed independent timestamp.
+function hero() {
+  const el = document.getElementById('hero');
+  const cand = [...(feed.revealed || []).map(r => ({ ...r, kind: 'revealed' })), ...(feed.reported || []).map(r => ({ ...r, kind: 'reported' }))]
+    .filter(r => r.batch && proofs[r.batch] && (Object.keys(proofs[r.batch].tsa || {}).length || proofs[r.batch].bitcoin?.verified))
+    .map(r => { const pb = proofs[r.batch]; const t = [...Object.entries(pb.tsa || {}).map(([n, v]) => [n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n, v]), pb.bitcoin?.verified && ['Bitcoin block ' + pb.bitcoin.height, pb.bitcoin.block_time]].filter(Boolean).sort((a, b) => Date.parse(a[1]) - Date.parse(b[1])); return { ...r, proofAt: t[0], lead: r.kind === 'revealed' ? provenLead(r) : null }; });
+  if (!cand.length) return;
+  // Prefer a proven lead, then the newest.
+  cand.sort((a, b) => ((b.lead > 0) - (a.lead > 0)) || (!!b.uploaded_at - !!a.uploaded_at) || String(b.flagged_at).localeCompare(String(a.flagged_at)));
+  const r = cand[0], up = r.uploaded_at ? Date.parse(r.uploaded_at) : null;
+  const rel = t => up ? (s => s < 120 ? `${Math.round(s)} s after upload` : s < 7200 ? `${Math.round(s / 60)} min after upload` : `${(s / 3600).toFixed(1)} h after upload`)((Date.parse(t) - up) / 1000) : '';
+  const tm = t => new Date(t).toISOString().slice(11, 19);
+  const names = Object.keys(proofs[r.batch].tsa || {}).map(n => n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n).join(' + ');
+  const steps = [
+    up && [`${tm(r.uploaded_at)}`, `uploaded to ${r.ecosystem} (registry time)`, ''],
+    [`${tm(r.flagged_at)}`, `flagged by First Seen${up ? ', ' + rel(r.flagged_at) : ''} (our clock)`, ''],
+    [`${tm(r.proofAt[1])}`, `signed by ${names || r.proofAt[0]}${up ? ', ' + rel(r.proofAt[1]) : ''}: independent proof`, 'proof'],
+    r.kind === 'reported' ? ['reported', `public OpenSSF report filed${r.reported_at ? ' ' + tm(r.reported_at) : ''}`, ''] : null,
+    r.kind === 'revealed' ? [r.lead > 0 ? (r.lead >= 120 ? (r.lead / 60).toFixed(1) + ' h' : r.lead + ' min') + ' ahead' : fmt(r.earliest_public).slice(11), r.lead > 0 ? `before the first OSV advisory (${(r.osv_ids || [])[0] || ''})` : 'OSV advisory', r.lead > 0 ? 'proof' : '']
+      : ['not in OSV yet', 'lead is measured once an advisory appears', ''],
+  ].filter(Boolean);
+  el.innerHTML = `<h2>Proof in 30 seconds: ${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)} <span class="muted" style="font-weight:400">(${esc(r.category || 'malware')}, ${fmt(r.flagged_at).slice(0, 10)}, UTC)</span></h2>
+    <ol>${steps.map(([b, t, c]) => `<li class="${c}"><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
+    <div><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Open the proof page →</b></a> <span class="muted">or in a terminal:</span> <code>curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs &amp;&amp; node verify.mjs ${esc(r.ecosystem)}:${esc(r.name)}</code></div>`;
+  el.hidden = false;
+}
+
 function stat(value, label) { return `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`; }
 
 async function load() {
   feed = await (await fetch('feed.json', { cache: 'no-store' })).json();
   try { for (const b of (await (await fetch('proofs.json', { cache: 'no-store' })).json()).batches) proofs[b.batch] = b; } catch {}
   const s = feed.stats || {};
+  try { hero(); } catch (e) { console.warn('hero', e); }
   const open = (feed.flags || []).length;
   const day = new Date().toISOString().slice(0, 10), td = (s.days || {})[day] || (s.days || {})[Object.keys(s.days || {}).sort().pop()] || null;
   const fmtDur = sec => sec == null ? '–' : sec < 120 ? `${Math.round(sec)} s` : sec < 7200 ? `${Math.round(sec / 60)} min` : `${(sec / 3600).toFixed(1)} h`;
@@ -186,6 +230,7 @@ async function load() {
     statHtml(s.confirmed ?? 0, 'finds confirmed by OSV / RustSec'),
     statHtml(provenLeads.length, 'with a lead proven by an independent timestamp'),
     statHtml(s.medianLeadHours != null ? `${s.medianLeadHours} h` : '–', 'median lead before the advisory (monitor clock)'),
+    statHtml((feed.reported || []).length, 'reported by us, waiting for OSV'),
     statHtml(open, 'open finds (hashed)'),
     statHtml((s.scanned ?? 0).toLocaleString('en'), 'releases scanned in total'),
   ].join('');
@@ -252,7 +297,7 @@ async function load() {
   const flags = [...(feed.flags || [])].sort((a, b) => String(b.at).localeCompare(String(a.at)));
   document.querySelector('#open tbody').innerHTML = flags.length ? flags.map(f => `<tr><td class="mono">${fmt(f.at)}</td><td>${esc(f.category && f.category !== 'none' ? f.category : '–')}</td>
     <td class="mono" title="${esc(f.commitment)}">${esc(String(f.commitment).slice(0, 16))}…</td>
-    <td>${f.batch ? `<a href="${esc(f.batch)}.ots">${proofs[f.batch]?.bitcoin?.verified ? 'Bitcoin block ' + esc(proofs[f.batch].bitcoin.height) : 'stamped, Bitcoin pending'}</a>` : '<span class="muted">waiting for the next batch (about a minute)</span>'}</td></tr>`).join('')
+    <td>${f.batch ? `<a href="${esc(f.batch)}.ots">${proofs[f.batch]?.bitcoin?.verified ? 'Bitcoin block ' + esc(proofs[f.batch].bitcoin.height) : 'stamped, Bitcoin pending'}</a>${Object.keys(proofs[f.batch]?.tsa || {}).length ? '<br><span class="muted">signed ' + esc(Object.keys(proofs[f.batch].tsa).join(' + ')) + ' ' + fmt(Object.values(proofs[f.batch].tsa)[0]).slice(11) + '</span>' : ''}` : '<span class="muted">waiting for the next batch (about a minute)</span>'}</td></tr>`).join('')
     : '<tr><td colspan="4" class="muted">No open finds right now.</td></tr>';
 }
 
