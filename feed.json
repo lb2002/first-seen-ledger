@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:04:30.923Z",
+ "updated": "2026-12-17T19:05:33.765Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 88171,
-  "judged": 3588,
-  "flagged": 47,
+  "scanned": 88216,
+  "judged": 3593,
+  "flagged": 49,
   "retracted": 152,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 6,
@@ -17,14 +17,14 @@
   "unstampedConfirmed": 4,
   "funnel": {
    "countedSince": null,
-   "scanned": 79171,
+   "scanned": 79216,
    "metaScore2": 47881,
    "strongStaticRule": 311,
-   "registryFact": 55,
-   "judged": 3054,
-   "blockDecisionsBeforeGate": 1266,
+   "registryFact": 60,
+   "judged": 3059,
+   "blockDecisionsBeforeGate": 1267,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 54,
+   "ledger": 56,
    "confirmed": 16,
    "retracted": 152
   }
@@ -275,7 +275,23 @@
    "at": "2026-12-17T19:03:33.651Z",
    "category": "remote_payload",
    "commitment": "dff4c929af3c0cdcbe1c79a7dd4d0f8a20e4d31f18921695b39191812c654e25",
-   "batch": null,
+   "batch": "commitments/2026-12-17/190530.txt",
+   "reported": null
+  },
+  {
+   "id": "51385c26488a63df38d843f26997c678a51e82c0e2841839b7b0c5da11306e6d",
+   "at": "2026-12-17T19:03:33.652Z",
+   "category": "remote_payload",
+   "commitment": "5f4098cffd2f354cc95019f3bcfa500acf033286f2f98059dab5499850890b36",
+   "batch": "commitments/2026-12-17/190530.txt",
+   "reported": null
+  },
+  {
+   "id": "83baf10a90cce4e8f03d49496adfb14d2a6c7ecb3f094a81d1dd14f67308d972",
+   "at": "2026-12-17T19:04:41.546Z",
+   "category": "remote_payload",
+   "commitment": "b2f57794b100a37ee9fce4ea4e65fe3e589aabc68d4d49d75867ad544aa45ca0",
+   "batch": "commitments/2026-12-17/190530.txt",
    "reported": null
   }
  ],
