@@ -1,0 +1,548 @@
+{
+ "updated": "2026-12-17T16:48:07.812Z",
+ "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
+ "summary": {
+  "upgraded": 2,
+  "restamped": 1,
+  "pending": 2,
+  "bitcoin": 28,
+  "verified": 28,
+  "failed": 0,
+  "stale": 0,
+  "batches": 30
+ },
+ "batches": [
+  {
+   "batch": "commitments/2026-12-16/140128.txt",
+   "sha256": "f6ed49b21e45462d265ff246d5c7206c09c81e69566b6a81225213bbbbdc45cb",
+   "created": "2026-12-16T14:01:28.527Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980420,
+    "block_time": "2026-12-16T14:24:13.000Z",
+    "block_hash": "000000000000000000014932999d1489b71d39ebd58e6824e49ac5709fa3c03e",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:10.254Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/141334.txt",
+   "sha256": "9ff2e7447e2aad63b27b9a7c532b848891c1b362823c44b9e3000747aa221b56",
+   "created": "2026-12-16T14:13:34.402Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980420,
+    "block_time": "2026-12-16T14:24:13.000Z",
+    "block_hash": "000000000000000000014932999d1489b71d39ebd58e6824e49ac5709fa3c03e",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:11.110Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/143037.txt",
+   "sha256": "68ca6fe44a515bb666cb66cd4442e44f5b8d01da7df07b87af164f5c096712fa",
+   "created": "2026-12-16T14:30:37.455Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980425,
+    "block_time": "2026-12-16T14:44:20.000Z",
+    "block_hash": "000000000000000000004991569815e17de633b3b85c2d6e198d2459e96d6279",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:12.119Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/144103.txt",
+   "sha256": "c1b7e8819720747980a87ff76d3590984a5577a891ef074ff0d7bbe72ec47930",
+   "created": "2026-12-16T14:41:03.722Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980437,
+    "block_time": "2026-12-16T16:56:40.000Z",
+    "block_hash": "000000000000000000008baebeef98f5a7e9cbb94b40e0743e1b730ed885db8c",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:13.524Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/145157.txt",
+   "sha256": "3c4e0851ab11a2a9234ab93358c940bb14447bc15a28b36a6e0c918f457d3146",
+   "created": "2026-12-16T14:51:57.825Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980436,
+    "block_time": "2026-12-16T16:53:11.000Z",
+    "block_hash": "000000000000000000004da7af044d5b2fbcebfdef4a94520c0423ae546f47b6",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:15.845Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/150316.txt",
+   "sha256": "17e12ed3c6740b2e6c9526832892626c8d0c2f43bc5577920c6215734ad245cb",
+   "created": "2026-12-16T15:03:16.395Z",
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org"
+   ],
+   "bitcoin": {
+    "height": 980433,
+    "block_time": "2026-12-16T16:18:29.000Z",
+    "block_hash": "000000000000000000013dbaa3efc95c55e00e85974eb87e35b541f4f169c80b",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:19.157Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/151642.txt",
+   "sha256": "41746bd9e4e91d14dda7355dc20952c4378ca89c1d64d82f2fe17f62bcae1d20",
+   "created": "2026-12-16T15:16:42.138Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980433,
+    "block_time": "2026-12-16T16:18:29.000Z",
+    "block_hash": "000000000000000000013dbaa3efc95c55e00e85974eb87e35b541f4f169c80b",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:20.024Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/153253.txt",
+   "sha256": "52ae25ff5a1e6ff408579cf71a763273646f52e5cc1c9e8ed196a50304d34cbc",
+   "created": "2026-12-16T15:32:53.359Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980437,
+    "block_time": "2026-12-16T16:56:40.000Z",
+    "block_hash": "000000000000000000008baebeef98f5a7e9cbb94b40e0743e1b730ed885db8c",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:21.395Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/160410.txt",
+   "sha256": "84e4e5b81651fb0fab1723cb894258125cc66e22406c27d2cd895bad4ff4eff2",
+   "created": "2026-12-16T16:04:10.991Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980433,
+    "block_time": "2026-12-16T16:18:29.000Z",
+    "block_hash": "000000000000000000013dbaa3efc95c55e00e85974eb87e35b541f4f169c80b",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:22.166Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/161520.txt",
+   "sha256": "ceb0339838c0b302e0252c9e811b058db4915cbf1e9fca0d4ba1d38fed8cd62c",
+   "created": "2026-12-16T16:15:20.124Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980433,
+    "block_time": "2026-12-16T16:18:29.000Z",
+    "block_hash": "000000000000000000013dbaa3efc95c55e00e85974eb87e35b541f4f169c80b",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:22.615Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/163238.txt",
+   "sha256": "cef17db6e9e5398dd3f9af7245cf3afab2ecd7898786e6e86cc6f8fadbb1c5ad",
+   "created": "2026-12-16T16:32:38.895Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980436,
+    "block_time": "2026-12-16T16:53:11.000Z",
+    "block_hash": "000000000000000000004da7af044d5b2fbcebfdef4a94520c0423ae546f47b6",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:23.343Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/173523.txt",
+   "sha256": "0a690e22b922ef4bdae9e758a36aef37c40acdfff8e1ad4715c3e9b5672b9ed2",
+   "created": "2026-12-16T17:35:23.828Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980444,
+    "block_time": "2026-12-16T17:47:28.000Z",
+    "block_hash": "000000000000000000010c9a913d5ec342f7a32d94775b6069c3074698b3e403",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:24.896Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/190658.txt",
+   "sha256": "39218993a159a227b0cb5cd29cbb41f805d3df0b13fbb8a16e4e085afbc88c0a",
+   "created": "2026-12-16T19:06:58.777Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980455,
+    "block_time": "2026-12-16T20:41:34.000Z",
+    "block_hash": "000000000000000000012ceb88b80f6547b182a3fe01fb2c693f50a6f8be960f",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:25.813Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/192101.txt",
+   "sha256": "0c71feae9cc9d71d8eb7bb0e94f4e8eb56bc2b6789e87c8490a89d6ee388283a",
+   "created": "2026-12-16T19:21:01.920Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980455,
+    "block_time": "2026-12-16T20:41:34.000Z",
+    "block_hash": "000000000000000000012ceb88b80f6547b182a3fe01fb2c693f50a6f8be960f",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:29.075Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/193319.txt",
+   "sha256": "071bdfa15c69402a84281ce1042c550c2631714ae14d0089ace6333ec558072a",
+   "created": "2026-12-16T19:33:19.974Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980459,
+    "block_time": "2026-12-16T21:18:27.000Z",
+    "block_hash": "00000000000000000000e8e50c2f92029f1e5a20b39694615707ce88e9ea442d",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:32.776Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/194413.txt",
+   "sha256": "c4fd0169b0028063560b0ffb5567fad61a456da73e3c3de9347a10cda926efe4",
+   "created": "2026-12-16T19:44:13.903Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980455,
+    "block_time": "2026-12-16T20:41:34.000Z",
+    "block_hash": "000000000000000000012ceb88b80f6547b182a3fe01fb2c693f50a6f8be960f",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:34.217Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/201706.txt",
+   "sha256": "2e1c462a623ef3cd0aa3bfc0826132cf45e9ca38c9d6fd5b3ffeba81b04945fa",
+   "created": "2026-12-16T20:17:06.821Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980455,
+    "block_time": "2026-12-16T20:41:34.000Z",
+    "block_hash": "000000000000000000012ceb88b80f6547b182a3fe01fb2c693f50a6f8be960f",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:34.685Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/202813.txt",
+   "sha256": "aaf456c9fa088abc3ba2e49daf6a5a7a20c6875712acb462014f41f9feaa24c5",
+   "created": "2026-12-16T20:28:13.576Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980459,
+    "block_time": "2026-12-16T21:18:27.000Z",
+    "block_hash": "00000000000000000000e8e50c2f92029f1e5a20b39694615707ce88e9ea442d",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:35.538Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-16/222943.txt",
+   "sha256": "d54bf4ee5bd513633eee52b25430a0246d97bb88fafbdd050ec72695215beded",
+   "created": "2026-12-16T22:29:43.799Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980472,
+    "block_time": "2026-12-16T23:29:50.000Z",
+    "block_hash": "00000000000000000000d377a063c4d4dc5c25722c3bbed25d4bd9d891b0df0e",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:38.176Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/015708.txt",
+   "sha256": "44d46a3c92cd90e44c40dfa6112a877622911cbe215fff7e116d409fe0d39d01",
+   "created": "2026-12-17T01:57:11.665Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980503,
+    "block_time": "2026-12-17T02:52:30.000Z",
+    "block_hash": "000000000000000000012a2a6dd368b5fb58243cac2205eba609b4c9f069a2a0",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:39.848Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/024502.txt",
+   "sha256": "d1e87db7b71686082d9cc2f3a36acdef41c0b64347d5153d0b1acb5da2d36744",
+   "created": "2026-12-17T02:45:02.720Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980505,
+    "block_time": "2026-12-17T02:56:49.000Z",
+    "block_hash": "00000000000000000001585d7f844b7de2f3d462e9e893922bbda23e14f408cb",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:41.592Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/042657.txt",
+   "sha256": "be024f25cdd0339c7b2d1f9bca118c707a8d5741b2c38c68793de0168078ac0d",
+   "created": "2026-12-17T04:26:57.332Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980522,
+    "block_time": "2026-12-17T06:11:46.000Z",
+    "block_hash": "0000000000000000000053c012ef7427f207bde80c132b919b0e85067be26d58",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:42.104Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/064447.txt",
+   "sha256": "4bf2cccf52bea31415a10d953faff5ff3dfe715182e12daf81f82c4eecee9363",
+   "created": "2026-12-17T06:44:47.985Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980525,
+    "block_time": "2026-12-17T06:57:50.000Z",
+    "block_hash": "000000000000000000019ccf9b301f0d3264b03e469d1c8f1d8123ee9ea8c9eb",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:42.583Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/071754.txt",
+   "sha256": "19b8b11a57fa70101d46c3971d2893e6ed4cdbf9cfa324e68b743463cfee1ea0",
+   "created": "2026-12-17T07:17:54.887Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980530,
+    "block_time": "2026-12-17T08:30:12.000Z",
+    "block_hash": "00000000000000000000e52948d5c940c00d5e9e78e7466c45d94f5b79f27c77",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:47:43.438Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/095808.txt",
+   "sha256": "9fed30c6440d204b840621ad3751099851a9325f06b80ed68ff7ccf84fa9fdd7",
+   "created": "2026-12-17T09:58:40.676Z",
+   "restamped_at": "2026-12-17T16:47:57.054Z",
+   "tsa": {
+    "digicert": "2026-12-17T16:47:43Z",
+    "sectigo": "2026-12-17T16:47:43Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-17/115553.txt",
+   "sha256": "de0c75d85f21c5ec140c7db8d3c1b3bf80271afc9ab72b2002ec5297ad43a845",
+   "created": "2026-12-17T11:55:53.566Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980546,
+    "block_time": "2026-12-17T13:14:12.000Z",
+    "block_hash": "00000000000000000000eb9153f20231442663e32fe5ac1434baed83c3a5ff6b",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:48:04.075Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/122143.txt",
+   "sha256": "135c045509e780504b28138cc98df91f866060809b7512b15096541174115f13",
+   "created": "2026-12-17T12:21:43.506Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980546,
+    "block_time": "2026-12-17T13:14:12.000Z",
+    "block_hash": "00000000000000000000eb9153f20231442663e32fe5ac1434baed83c3a5ff6b",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:48:04.770Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/132046.txt",
+   "sha256": "7d8896501531ead9a4b7790fdd9a0c8b3b0478b274a092760bc762c5859978ad",
+   "created": "2026-12-17T13:20:46.845Z",
+   "calendars": [],
+   "bitcoin": {
+    "height": 980550,
+    "block_time": "2026-12-17T13:25:08.000Z",
+    "block_hash": "000000000000000000020f6389878c2617d8fd4a52d33106748ae4f7eaaa54b2",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:48:05.187Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/151229.txt",
+   "sha256": "ae7f14ed18585a757fa7744e19c41025dc2933767661245a301088337a1c9962",
+   "created": "2026-12-17T15:12:29.861Z",
+   "calendars": [
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-17/154544.txt",
+   "sha256": "1bf64719d5193ada9034503620ff740d019ea2a1e73efd4b65e856b221ea4d47",
+   "created": "2026-12-17T15:45:44.142Z",
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org"
+   ],
+   "bitcoin": {
+    "height": 980562,
+    "block_time": "2026-12-17T16:00:54.000Z",
+    "block_hash": "00000000000000000000c3f0552aa1ffaabe2f99316d1104124e8a3c8075922c",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T16:48:07.812Z"
+   },
+   "status": "bitcoin"
+  }
+ ]
+}
