@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:13:48.162Z",
+ "updated": "2026-12-17T19:14:50.641Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 88440,
-  "judged": 3615,
-  "flagged": 50,
+  "scanned": 88464,
+  "judged": 3618,
+  "flagged": 51,
   "retracted": 152,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 6,
@@ -17,14 +17,14 @@
   "unstampedConfirmed": 4,
   "funnel": {
    "countedSince": null,
-   "scanned": 79440,
-   "metaScore2": 47905,
-   "strongStaticRule": 319,
+   "scanned": 79464,
+   "metaScore2": 47909,
+   "strongStaticRule": 321,
    "registryFact": 60,
-   "judged": 3081,
-   "blockDecisionsBeforeGate": 1267,
+   "judged": 3084,
+   "blockDecisionsBeforeGate": 1268,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 57,
+   "ledger": 58,
    "confirmed": 16,
    "retracted": 152
   }
@@ -300,6 +300,14 @@
    "category": "none",
    "commitment": "d311ed1dc7c52004f23af3a5335b0ef76ac14c9d3efda096c559f0c41157d3e8",
    "batch": "commitments/2026-12-17/191334.txt",
+   "reported": null
+  },
+  {
+   "id": "05b6444927a5dce131c2d89bf483f99c097e553aa014cc87310a45bfd5addf49",
+   "at": "2026-12-17T19:13:51.232Z",
+   "category": "backdoor",
+   "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
+   "batch": "commitments/2026-12-17/191448.txt",
    "reported": null
   }
  ],
