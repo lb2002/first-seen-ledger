@@ -114,7 +114,7 @@ async function main() {
   else if (best && pub && Date.parse(best[1]) < Date.parse(pub)) { v.className = 'verdict ok'; v.innerHTML = `<b>Lead proven: ${dur(Date.parse(pub) - Date.parse(best[1]))} before the first public advisory.</b><br><span class="how">${esc(best[0])} timestamp ${esc(fmt(best[1]))} vs advisory ${esc(fmt(pub))}.</span>`; }
   else if (best) { v.className = 'verdict'; v.innerHTML = `<b>Existence proven, lead not proven.</b> The earliest independent timestamp (${esc(best[0])}, ${esc(fmt(best[1]))}) is ${dur(Date.parse(best[1]) - Date.parse(pub))} after the advisory.`; }
   else { v.className = 'verdict'; v.innerHTML = 'Stamped; waiting for the first independent timestamp to confirm.'; }
-  if (r.reported_by_us || r.own_report) v.innerHTML += '<br><span class="how">We filed the report that led to this advisory, so the lead is not independent of us.</span>';
+  if (r.reported) v.innerHTML += `<br><span class="how">We filed the report (<a href="${esc(String(r.reported).startsWith('http') ? r.reported : 'https://github.com/ossf/malicious-packages/pull/' + r.reported)}">OpenSSF PR</a>) that may have led to this advisory, so the lead over OSV is not independent of us.</span>`;
 
   $('cmd').textContent = `curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs\nnode verify.mjs ${r.ecosystem}:${r.name}`;
   const b = $('btc');
