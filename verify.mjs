@@ -349,7 +349,8 @@ async function findings(filter) {
 
 async function main() {
   const arg = process.argv[2];
-  if (!arg) { console.log('usage: node verify.mjs <package> | --all | --batches'); process.exit(1); }
+  if (!arg || arg === '--help' || arg === '-h') { console.log('usage: node verify.mjs <package | eco:package | package@version> | --all | --batches\nChecks First Seen ledger proofs against Bitcoin (two explorers), RFC 3161 tokens (DigiCert, Sectigo) and OSV, without trusting First Seen.'); process.exit(arg ? 0 : 1); }
+  if (arg.startsWith('-') && !['--all', '--batches'].includes(arg)) { console.log(`unknown option ${arg}; try --help`); process.exit(1); }
   if (arg === '--batches') {
     const p = JSON.parse((await get('proofs.json')) || 'null');
     if (!p) { console.log('proofs.json not published yet'); process.exit(1); }
