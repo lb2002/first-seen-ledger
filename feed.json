@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:15:26.437Z",
+ "updated": "2026-12-17T19:29:32.352Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 88477,
-  "judged": 3621,
+  "scanned": 88889,
+  "judged": 3654,
   "flagged": 51,
   "retracted": 152,
   "retractedBeforeGate": 146,
@@ -15,13 +15,24 @@
   "medianLeadHours": 0.9,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
+  "days": {
+   "2026-12-17": {
+    "checked": 9,
+    "byEcosystem": {
+     "npm": 9
+    },
+    "judgedByAI": 0,
+    "medianSecondsUploadToVerdict": 33,
+    "sample": 9
+   }
+  },
   "funnel": {
    "countedSince": null,
-   "scanned": 79477,
-   "metaScore2": 47912,
-   "strongStaticRule": 321,
+   "scanned": 79889,
+   "metaScore2": 47953,
+   "strongStaticRule": 322,
    "registryFact": 60,
-   "judged": 3087,
+   "judged": 3120,
    "blockDecisionsBeforeGate": 1268,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 58,
@@ -316,7 +327,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev99",
    "version": "0.0.1",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:00:54.987Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1968",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21934"
@@ -332,7 +345,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev100",
    "version": "0.0.1",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:06:58.777Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1969",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21932"
@@ -348,7 +363,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.1",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:11:31.585Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21933"
@@ -364,7 +381,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev102",
    "version": "0.0.1",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:21:01.919Z",
+   "reported": null,
    "category": "backdoor",
    "osv_ids": [
     "MAL-2026-21943"
@@ -380,7 +399,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.2",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:25:28.801Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21933"
@@ -396,7 +417,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.3",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:31:13.573Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "backdoor",
    "osv_ids": [
     "MAL-2026-21933"
@@ -412,7 +435,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.4",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:42:12.720Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21933"
@@ -428,7 +453,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.5",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:45:52.501Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "backdoor",
    "osv_ids": [
     "MAL-2026-21933"
@@ -444,7 +471,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.6",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:49:13.432Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21933"
@@ -460,7 +489,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.7",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T19:55:52.355Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1970",
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21933"
@@ -476,7 +507,9 @@
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.8",
+   "uploaded_at": null,
    "flagged_at": "2026-12-16T20:09:51.291Z",
+   "reported": null,
    "category": "exfiltration",
    "osv_ids": [
     "MAL-2026-21933"
@@ -492,7 +525,9 @@
    "ecosystem": "crates",
    "name": "numkeys",
    "version": "1.1.0",
+   "uploaded_at": null,
    "flagged_at": "2026-12-17T09:51:41.594Z",
+   "reported": null,
    "category": "exfiltration",
    "osv_ids": [
     "RUSTSEC-2026-0689"
@@ -508,7 +543,9 @@
    "ecosystem": "crates",
    "name": "numkeys-types",
    "version": "1.1.0",
+   "uploaded_at": null,
    "flagged_at": "2026-12-17T09:51:41.595Z",
+   "reported": null,
    "category": "exfiltration",
    "osv_ids": [
     "RUSTSEC-2026-0688"
@@ -524,7 +561,9 @@
    "ecosystem": "crates",
    "name": "numkeys-core",
    "version": "1.1.0",
+   "uploaded_at": null,
    "flagged_at": "2026-12-17T09:51:41.594Z",
+   "reported": null,
    "category": "exfiltration",
    "osv_ids": [
     "RUSTSEC-2026-0690"
@@ -540,7 +579,9 @@
    "ecosystem": "crates",
    "name": "numkeys-client",
    "version": "1.1.0",
+   "uploaded_at": null,
    "flagged_at": "2026-12-17T09:51:41.595Z",
+   "reported": null,
    "category": "exfiltration",
    "osv_ids": [
     "RUSTSEC-2026-0686"
@@ -556,7 +597,9 @@
    "ecosystem": "crates",
    "name": "numkeys-crypto",
    "version": "1.1.0",
+   "uploaded_at": null,
    "flagged_at": "2026-12-17T09:51:41.595Z",
+   "reported": null,
    "category": "exfiltration",
    "osv_ids": [
     "RUSTSEC-2026-0687"
