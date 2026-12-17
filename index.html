@@ -188,7 +188,7 @@ function hero() {
     .map(r => { const pb = proofs[r.batch]; const t = [...Object.entries(pb.tsa || {}).map(([n, v]) => [n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n, v]), pb.bitcoin?.verified && ['Bitcoin block ' + pb.bitcoin.height, pb.bitcoin.block_time]].filter(Boolean).sort((a, b) => Date.parse(a[1]) - Date.parse(b[1])); return { ...r, proofAt: t[0], lead: r.kind === 'revealed' ? provenLead(r) : null }; });
   if (!cand.length) return;
   // Prefer a proven lead, then the newest.
-  cand.sort((a, b) => ((b.lead > 0) - (a.lead > 0)) || (!!b.uploaded_at - !!a.uploaded_at) || String(b.flagged_at).localeCompare(String(a.flagged_at)));
+  cand.sort((a, b) => ((b.lead > 0 ? b.lead : 0) - (a.lead > 0 ? a.lead : 0)) || (!!b.uploaded_at - !!a.uploaded_at) || String(b.flagged_at).localeCompare(String(a.flagged_at)));
   const r = cand[0], up = r.uploaded_at ? Date.parse(r.uploaded_at) : null;
   const rel = t => up ? (s => s < 120 ? `${Math.round(s)} s after upload` : s < 7200 ? `${Math.round(s / 60)} min after upload` : `${(s / 3600).toFixed(1)} h after upload`)((Date.parse(t) - up) / 1000) : '';
   const tm = t => new Date(t).toISOString().slice(11, 19);
@@ -213,12 +213,26 @@ async function load() {
   feed = await (await fetch('feed.json', { cache: 'no-store' })).json();
   try { for (const b of (await (await fetch('proofs.json', { cache: 'no-store' })).json()).batches) proofs[b.batch] = b; } catch {}
   const s = feed.stats || {};
-  try { hero(); } catch (e) { console.warn('hero', e); }
   const open = (feed.flags || []).length;
   const day = new Date().toISOString().slice(0, 10), td = (s.days || {})[day] || (s.days || {})[Object.keys(s.days || {}).sort().pop()] || null;
   const fmtDur = sec => sec == null ? '–' : sec < 120 ? `${Math.round(sec)} s` : sec < 7200 ? `${Math.round(sec / 60)} min` : `${(sec / 3600).toFixed(1)} h`;
   const ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', openvsx: 'Open VSX', huggingface: 'Hugging Face' };
   const chips = td ? '<div class="chips">' + Object.entries(td.byEcosystem || {}).sort((a, b) => b[1] - a[1]).map(([e, n]) => `<span>${esc(ECO[e] || e)} ${n.toLocaleString('en')}</span>`).join('') + '</div>' : '';
+  // Finds we reported ourselves: the monitor reveals them hourly once OSV has them; look them up live meanwhile.
+  const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
+  await Promise.all((feed.reported || []).map(async r => {
+    if (!OSV_ECO[r.ecosystem]) return;
+    try {
+      const j = await (await fetch('https://api.osv.dev/v1/query', { method: 'POST', body: JSON.stringify({ package: { ecosystem: OSV_ECO[r.ecosystem], name: r.name }, version: r.version }) })).json();
+      const vs = (j.vulns || []).filter(v => /^MAL-/.test(v.id) && v.published);
+      if (!vs.length) return;
+      const pub = vs.map(v => v.published).sort()[0];
+      r.osv_ids = vs.map(v => v.id); r.earliest_public = pub; r.lead_hours = Math.round((Date.parse(pub) - Date.parse(r.flagged_at)) / 36e5 * 10) / 10; r.liveOsv = true;
+    } catch {}
+  }));
+  feed.revealed = [...(feed.revealed || []), ...(feed.reported || []).filter(r => r.liveOsv && !(feed.revealed || []).some(x => x.commitment === r.commitment))];
+  feed.reported = (feed.reported || []).filter(r => !r.liveOsv);
+  try { hero(); } catch (e) { console.warn('hero', e); }
   const provenLeads = (feed.revealed || []).filter(r => provenLead(r) > 0);
   const statHtml = (value, label, extra = '') => `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span>${extra}</div>`;
   document.getElementById('stats').innerHTML = [
@@ -227,7 +241,7 @@ async function load() {
     statHtml(fmtDur(td?.medianSecondsUploadToVerdict), 'median time from upload to verdict'),
     statHtml(td ? td.judgedByAI.toLocaleString('en') : '–', 'risky ones reviewed by the AI judge'),
     '<h3>Since the monitor started</h3>',
-    statHtml(s.confirmed ?? 0, 'finds confirmed by OSV / RustSec'),
+    statHtml(Math.max(s.confirmed ?? 0, (feed.revealed || []).length), 'finds confirmed by OSV / RustSec'),
     statHtml(provenLeads.length, 'with a lead proven by an independent timestamp'),
     statHtml(s.medianLeadHours != null ? `${s.medianLeadHours} h` : '–', 'median lead before the advisory (monitor clock)'),
     statHtml((feed.reported || []).length, 'reported by us, waiting for OSV'),

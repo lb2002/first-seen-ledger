@@ -43,7 +43,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').replace(/\.\d+Z$|Z$/, '') : '–';
 const dur = ms => { const a = Math.abs(ms), s = a / 1000; const t = s < 120 ? `${Math.round(s)} s` : s < 7200 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`; return t; };
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems' };
+const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
 
 async function registryTime(r) {
   try {
@@ -53,10 +53,15 @@ async function registryTime(r) {
   } catch {}
   return null;
 }
+// Finds we reported ourselves have no advisory id in the ledger until the hourly monitor check: look it up live.
+async function osvLookup(r) {
+  if (!OSV_ECO[r.ecosystem]) return [];
+  try { const j = await (await fetch('https://api.osv.dev/v1/query', { method: 'POST', body: JSON.stringify({ package: { ecosystem: OSV_ECO[r.ecosystem], name: r.name }, version: r.version }) })).json(); return (j.vulns || []).map(v => v.id).filter(id => /^(MAL-|RUSTSEC-)/.test(id)); } catch { return []; }
+}
 async function osvInfo(r) {
   const out = [];
   for (const id of r.osv_ids || []) {
-    try { const j = await (await fetch(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`)).json(); out.push({ id, published: j.published, aliases: j.aliases || [] }); } catch { out.push({ id }); }
+    try { const j = await (await fetch(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`)).json(); out.push({ id, published: j.published, aliases: j.aliases || [], sources: (j.database_specific?.['malicious-packages-origins'] || []).map(o => o.source).filter(Boolean), credits: (j.credits || []).map(c => c.name).filter(Boolean) }); } catch { out.push({ id }); }
   }
   return out;
 }
@@ -67,9 +72,9 @@ async function main() {
   let proofs = {}; try { for (const b of (await (await fetch('proofs.json', { cache: 'no-store' })).json()).batches) proofs[b.batch] = b; } catch {}
   const key = q.get('c') || q.get('p') || '';
   const match = x => x.commitment === key || `${x.ecosystem}:${x.name}@${x.version}` === key;
-  const reportedOnly = !(feed.revealed || []).some(match) && (feed.reported || []).find(match);
+  let reportedOnly = !(feed.revealed || []).some(match) && (feed.reported || []).find(match);
   const r = (feed.revealed || []).find(match) || reportedOnly;
-  if (reportedOnly) { r.osv_ids = []; r.reported = r.report_url; }
+  if (reportedOnly) { r.osv_ids = await osvLookup(r); r.reported = r.report_url; if (r.osv_ids.length) reportedOnly = false; }
   if (!r) {
     const open = (feed.flags || []).find(f => f.commitment === key);
     $('title').textContent = open ? 'Open find (still hashed)' : 'Not found';
@@ -114,6 +119,7 @@ async function main() {
   if (pb.restamped_at) ev.push({ t: pb.restamped_at, cls: 'x', what: 'Batch stamped late', how: 'this batch got no proof when it was written (all calendars failed); its proofs date from this moment' });
   if (!osvLive && (r.osv_ids || []).length) ev.push({ t: pub, cls: 'x', what: `Advisory ${esc(r.osv_ids.join(', '))} (time copied from the ledger)`, how: 'api.osv.dev unreachable right now; reload to fetch it live' });
   for (const o of osv.filter(o => o.published)) ev.push({ t: o.published, cls: 'x', what: `Advisory <a href="https://osv.dev/vulnerability/${encodeURIComponent(o.id)}">${esc(o.id)}</a>${o.aliases?.length ? ' (' + o.aliases.map(esc).join(', ') + ')' : ''} published${o.coarse ? ' (date only)' : ''}`, how: o.published ? `live from api.osv.dev${o.coarse ? '; the source gives a day, counted from 00:00 UTC' : ''}` : 'api.osv.dev unreachable right now' });
+  if (r.reported && !reportedOnly && /^https:/.test(r.report_url || r.reported)) ev.push({ t: r.reported_at, cls: "", what: `Our public report: <a href="${esc(r.report_url || r.reported)}">OpenSSF PR</a>`, how: 'filed by First Seen' });
   ev.sort((a, b) => (a.t ? Date.parse(a.t) : Infinity) - (b.t ? Date.parse(b.t) : Infinity));
   $('tl').innerHTML = ev.map(e => `<li class="${e.cls}"><div class="t">${esc(fmt(e.t))}</div><div class="what">${e.what}</div><div class="how">${e.how}</div></li>`).join('');
 
@@ -128,10 +134,18 @@ async function main() {
     $('tl').innerHTML = ev.map(e => `<li class="${e.cls}"><div class="t">${esc(fmt(e.t))}</div><div class="what">${e.what}</div><div class="how">${e.how}</div></li>`).join('');
   }
   else if (!r.batch || !valid) { v.className = 'verdict warn'; v.innerHTML = r.batch ? 'The commitment does not match its batch: <b>no proof</b>.' : '<b>No time proof.</b> This find was flagged before the ledger kept pending flags on disk, and a restart dropped it before its batch.'; }
-  else if (best && pub && Date.parse(best[1]) < Date.parse(pub)) { v.className = 'verdict ok'; v.innerHTML = `<b>Lead proven: ${dur(Date.parse(pub) - Date.parse(best[1]))} before the first public advisory.</b><br><span class="how">${esc(best[0])} timestamp ${esc(fmt(best[1]))} vs advisory ${esc(fmt(pub))}.</span>`; }
+  else if (best && pub && Date.parse(best[1]) < Date.parse(pub)) { v.className = 'verdict ok'; const lm = Math.floor((Date.parse(pub) - Date.parse(best[1])) / 6e4); v.innerHTML = `<b>Lead proven: ${lm >= 120 ? (lm / 60).toFixed(1) + ' h' : lm + ' min'} before the first public advisory.</b><br><span class="how">${esc(best[0])} timestamp ${esc(fmt(best[1]))} vs advisory ${esc(fmt(pub))}.</span>`; }
   else if (best) { v.className = 'verdict'; v.innerHTML = `<b>Existence proven, lead not proven.</b> The earliest independent timestamp (${esc(best[0])}, ${esc(fmt(best[1]))}) is ${coarse ? 'on or after the advisory date' : dur(Date.parse(best[1]) - Date.parse(pub)) + ' after the advisory'}.`; }
   else { v.className = 'verdict'; v.innerHTML = 'Stamped; waiting for the first independent timestamp to confirm.'; }
-  if (r.reported && !reportedOnly) v.innerHTML += `<br><span class="how">We filed the report (<a href="${esc(String(r.reported).startsWith('http') ? r.reported : 'https://github.com/ossf/malicious-packages/pull/' + r.reported)}">OpenSSF PR</a>) that may have led to this advisory, so the lead over OSV is not independent of us.</span>`;
+  if (r.reported && !reportedOnly) {
+    const purl = esc(String(r.reported).startsWith('http') ? r.reported : 'https://github.com/ossf/malicious-packages/pull/' + r.reported);
+    const srcs = [...new Set(osv.flatMap(o => o.sources || []))], creds = [...new Set(osv.flatMap(o => o.credits || []))];
+    // Independent only if every origin of the advisory names a source and none of them is us.
+    const indep = osv.length && osv.every(o => (o.sources || []).length) && !srcs.some(x => /first.?seen|lb2002/i.test(x));
+    v.innerHTML += indep
+      ? `<br><span class="how">The advisory comes from source ${esc(srcs.join(', '))}${creds.length ? ' (credited to ' + esc(creds.join(', ')) + ')' : ''}, not from our own report (<a href="${purl}">OpenSSF PR</a>), so the lead is independent of us.</span>`
+      : `<br><span class="how">We filed a report (<a href="${purl}">OpenSSF PR</a>) that may have led to this advisory, so the lead over OSV may not be independent of us.</span>`;
+  }
 
   $('cmd').textContent = `curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs\nnode verify.mjs ${r.ecosystem}:${r.name}`;
   const b = $('btc');
