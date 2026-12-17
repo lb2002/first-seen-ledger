@@ -1,15 +1,15 @@
 {
  "version": 1,
- "updated": "2026-12-17T20:01:43.002Z",
+ "updated": "2026-12-17T20:03:24.282Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 90086,
-  "judged": 3733,
-  "flagged": 46,
-  "retracted": 162,
+  "scanned": 90163,
+  "judged": 3742,
+  "flagged": 42,
+  "retracted": 166,
   "retractedBeforeGate": 146,
-  "retractedAfterGate": 16,
+  "retractedAfterGate": 20,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 16,
   "medianLeadHours": 0.9,
@@ -17,32 +17,32 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 59187,
+    "checked": 59264,
     "byEcosystem": {
-     "npm": 40881,
-     "pypi": 6374,
-     "huggingface": 3477,
-     "crates": 7214,
-     "rubygems": 586,
-     "openvsx": 655
+     "npm": 40919,
+     "pypi": 6384,
+     "huggingface": 3478,
+     "crates": 7223,
+     "rubygems": 604,
+     "openvsx": 656
     },
-    "judgedByAI": 2555,
-    "medianSecondsUploadToVerdict": 31,
-    "sample": 1184
+    "judgedByAI": 2564,
+    "medianSecondsUploadToVerdict": 32,
+    "sample": 1261
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 81086,
-   "metaScore2": 48068,
+   "scanned": 81163,
+   "metaScore2": 48074,
    "strongStaticRule": 343,
    "registryFact": 60,
-   "judged": 3199,
+   "judged": 3208,
    "blockDecisionsBeforeGate": 1273,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 63,
    "confirmed": 16,
-   "retracted": 162
+   "retracted": 166
   }
  },
  "flags": [
@@ -151,14 +151,6 @@
    "reported": "https://github.com/ossf/malicious-packages/pull/1977"
   },
   {
-   "id": "fd2ec830f6def719bc71896c742862db38bbfe6a2f21cf6b6c2f04d628b29002",
-   "at": "2026-12-17T18:47:37.764Z",
-   "category": "remote_payload",
-   "commitment": "2c94852f2dda3347d5f820841531922df830ce939ae087ec12450447f1ea0630",
-   "batch": "commitments/2026-12-17/184819.txt",
-   "reported": null
-  },
-  {
    "id": "5df5b36da587565c14dd9a533990c7aab15d44f7f394b62ffcec08682a467efe",
    "at": "2026-12-17T18:47:56.770Z",
    "category": "remote_payload",
@@ -191,14 +183,6 @@
    "reported": null
   },
   {
-   "id": "d4ff19541c9f79b04b1c0da2fb9394465affc8baa70fb475809d48c2d1b1c424",
-   "at": "2026-12-17T19:02:25.089Z",
-   "category": "remote_payload",
-   "commitment": "301ad5eb026965bb0cac78a8000aa7b8b4639966d6b46677c40a5a7b95d1951a",
-   "batch": "commitments/2026-12-17/190258.txt",
-   "reported": null
-  },
-  {
    "id": "f3719ec7ce2e9d028e37c4549f0edc331dc4f6c71e93aad2fca1fd0b5febf323",
    "at": "2026-12-17T19:02:50.498Z",
    "category": "remote_payload",
@@ -207,26 +191,10 @@
    "reported": null
   },
   {
-   "id": "33efa511ccc2eae610982b4bf34a10ed3129ab61d3f6d55924a4c15d85a2ae90",
-   "at": "2026-12-17T19:03:33.651Z",
-   "category": "remote_payload",
-   "commitment": "dff4c929af3c0cdcbe1c79a7dd4d0f8a20e4d31f18921695b39191812c654e25",
-   "batch": "commitments/2026-12-17/190530.txt",
-   "reported": null
-  },
-  {
    "id": "51385c26488a63df38d843f26997c678a51e82c0e2841839b7b0c5da11306e6d",
    "at": "2026-12-17T19:03:33.652Z",
    "category": "remote_payload",
    "commitment": "5f4098cffd2f354cc95019f3bcfa500acf033286f2f98059dab5499850890b36",
-   "batch": "commitments/2026-12-17/190530.txt",
-   "reported": null
-  },
-  {
-   "id": "83baf10a90cce4e8f03d49496adfb14d2a6c7ecb3f094a81d1dd14f67308d972",
-   "at": "2026-12-17T19:04:41.546Z",
-   "category": "remote_payload",
-   "commitment": "b2f57794b100a37ee9fce4ea4e65fe3e589aabc68d4d49d75867ad544aa45ca0",
    "batch": "commitments/2026-12-17/190530.txt",
    "reported": null
   },
