@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:31:55.420Z",
+ "updated": "2026-12-17T19:42:08.176Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 88953,
-  "judged": 3662,
-  "flagged": 41,
+  "scanned": 89242,
+  "judged": 3683,
+  "flagged": 42,
   "retracted": 162,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 16,
@@ -17,30 +17,30 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 73,
+    "checked": 362,
     "byEcosystem": {
-     "npm": 47,
-     "crates": 7,
-     "huggingface": 5,
-     "rubygems": 1,
-     "pypi": 12,
-     "openvsx": 1
+     "npm": 207,
+     "crates": 58,
+     "huggingface": 17,
+     "rubygems": 6,
+     "pypi": 68,
+     "openvsx": 6
     },
-    "judgedByAI": 8,
-    "medianSecondsUploadToVerdict": 33,
-    "sample": 73
+    "judgedByAI": 29,
+    "medianSecondsUploadToVerdict": 32,
+    "sample": 357
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 79953,
-   "metaScore2": 47960,
-   "strongStaticRule": 323,
+   "scanned": 80242,
+   "metaScore2": 47981,
+   "strongStaticRule": 331,
    "registryFact": 60,
-   "judged": 3128,
-   "blockDecisionsBeforeGate": 1268,
+   "judged": 3149,
+   "blockDecisionsBeforeGate": 1269,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 58,
+   "ledger": 59,
    "confirmed": 16,
    "retracted": 162
   }
@@ -245,6 +245,14 @@
    "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
    "batch": "commitments/2026-12-17/191448.txt",
    "reported": "https://github.com/ossf/malicious-packages/pull/1978"
+  },
+  {
+   "id": "2e8dae651b03774a1517a248d8152d789221348c38894ef6def63a306e0494eb",
+   "at": "2026-12-17T19:40:50.712Z",
+   "category": "remote_payload",
+   "commitment": "97138c51297e3ffe6e2c383a3995983f0a1afe63388b998ba9679e928dcfe44e",
+   "batch": "commitments/2026-12-17/194157.txt",
+   "reported": null
   }
  ],
  "revealed": [
