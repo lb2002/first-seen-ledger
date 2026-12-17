@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T12:21:52.882Z",
+ "updated": "2026-12-17T13:20:49.007Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 66577,
-  "judged": 2423,
-  "flagged": 28,
+  "scanned": 70080,
+  "judged": 2573,
+  "flagged": 29,
   "retracted": 152,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 6,
@@ -17,14 +17,14 @@
   "unstampedConfirmed": 4,
   "funnel": {
    "countedSince": null,
-   "scanned": 57577,
-   "metaScore2": 37145,
-   "strongStaticRule": 213,
-   "registryFact": 42,
-   "judged": 1889,
-   "blockDecisionsBeforeGate": 1213,
-   "alreadyRemovedByRegistry": 32695,
-   "ledger": 35,
+   "scanned": 61080,
+   "metaScore2": 39334,
+   "strongStaticRule": 229,
+   "registryFact": 43,
+   "judged": 2039,
+   "blockDecisionsBeforeGate": 1225,
+   "alreadyRemovedByRegistry": 34695,
+   "ledger": 36,
    "confirmed": 11,
    "retracted": 152
   }
@@ -164,6 +164,14 @@
    "category": "remote_payload",
    "commitment": "ce74b8ba128243ce7a3da588d2197a91bba7a5d5f03a177cceff1118f0e7e1c5",
    "batch": "commitments/2026-12-17/122143.txt",
+   "reported": null
+  },
+  {
+   "id": "a3db0a4ba9f4d9db2501eeae3fe469affabd5239c2742a60cceea3eebacd7057",
+   "at": "2026-12-17T13:16:34.690Z",
+   "category": "remote_payload",
+   "commitment": "9d22dce2429c51ce1c56b18df51544dd3c460cfc623ed17947e5d7a6c5b8ff0b",
+   "batch": "commitments/2026-12-17/132046.txt",
    "reported": null
   }
  ],
