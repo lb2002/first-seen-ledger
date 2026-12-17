@@ -44,7 +44,7 @@
   .stats h3 { grid-column: 1 / -1; margin: 8px 0 -4px; font-size: 13px; text-transform: uppercase; letter-spacing:.04em; color: var(--muted); }
   .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; } .chips span { font-size:12px; padding:2px 6px; border-radius:6px; border:1px solid var(--line); color: var(--muted); }
   header > div { min-width: 0; flex: 1; }
-  @media (max-width: 600px) { header { flex-direction: column; gap: 10px; } .cta a { flex: 1 1 auto; text-align: center; } header { align-items:flex-start; } header img { width:44px; height:44px; } h1 { font-size: 21px; } .stat b { font-size: 21px; } th, td { padding: 7px 8px; } main { padding: 20px 14px 48px; } }
+  @media (max-width: 600px) { header { display: block; } header img { margin-bottom: 8px; } h1 { overflow-wrap: anywhere; } .cta a { white-space: normal; } .cli { max-width: calc(100vw - 28px); } .cta a { flex: 1 1 auto; text-align: center; } header { align-items:flex-start; } header img { width:44px; height:44px; } h1 { font-size: 21px; } .stat b { font-size: 21px; } th, td { padding: 7px 8px; } main { padding: 20px 14px 48px; } }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -170,7 +170,7 @@ async function load() {
   const provenLeads = (feed.revealed || []).filter(r => provenLead(r) > 0);
   const statHtml = (value, label, extra = '') => `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span>${extra}</div>`;
   document.getElementById('stats').innerHTML = [
-    `<h3>Today (UTC${td && !(s.days || {})[day] ? ', last full day' : ''})</h3>`,
+    `<h3>Today (UTC${td && !(s.days || {})[day] ? ', last day counted' : Object.keys(s.days || {}).length < 2 ? ', counted since the monitor restart' : ''})</h3>`,
     statHtml(td ? td.checked.toLocaleString('en') : '–', 'new releases checked', chips),
     statHtml(fmtDur(td?.medianSecondsUploadToVerdict), 'median time from upload to verdict'),
     statHtml(td ? td.judgedByAI.toLocaleString('en') : '–', 'risky ones reviewed by the AI judge'),
