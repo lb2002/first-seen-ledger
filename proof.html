@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Seen: proof for one find</title>
+<link rel="icon" href="assets/first-seen-logo-144.png">
+<style>
+  :root { --bg:#fbfbfa; --fg:#1c1d1f; --muted:#6b6f76; --line:#e4e4e1; --card:#fff; --accent:#0b6e4f; --warn:#a15c00; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141517; --fg:#ececea; --muted:#9a9ea6; --line:#2a2c30; --card:#1b1c1f; --accent:#4cc79a; --warn:#e0a24a; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+  a { color: var(--accent); } .muted { color: var(--muted); } .ok { color: var(--accent); } .warn { color: var(--warn); }
+  code, .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+  h1 { font-size: 24px; margin: 8px 0 4px; }
+  .verdict { margin: 20px 0; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 17px; }
+  .verdict.ok { border-color: var(--accent); } .verdict.warn { border-color: var(--warn); }
+  ol.tl { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  ol.tl li { position: relative; padding: 0 0 18px 20px; }
+  ol.tl li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+  ol.tl li.p::before { background: var(--accent); } ol.tl li.x::before { background: var(--warn); }
+  .t { font-family: var(--mono); font-size: 13px; } .what { font-weight: 600; } .how { color: var(--muted); font-size: 13.5px; }
+  button { font: inherit; padding: 6px 10px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; cursor: pointer; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">← all finds</a>
+  <h1 id="title">Loading…</h1>
+  <div class="muted" id="sub"></div>
+  <div class="verdict" id="verdict"></div>
+  <h2 style="font-size:17px">Timeline (UTC)</h2>
+  <ol class="tl" id="tl"></ol>
+  <h2 style="font-size:17px">Check it yourself</h2>
+  <p class="how">Green dots are independent proofs: a Bitcoin block (merkle root checked at two explorers) or a timestamp signed by DigiCert or Sectigo. Our own clock is shown in grey and proves nothing by itself.</p>
+  <pre id="cmd"></pre>
+</main>
+<script src="ots-browser.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').replace(/\.\d+Z$|Z$/, '') : '–';
+const dur = ms => { const a = Math.abs(ms), s = a / 1000; const t = s < 120 ? `${Math.round(s)} s` : s < 7200 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`; return t; };
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems' };
+
+async function registryTime(r) {
+  try {
+    if (r.ecosystem === 'pypi') { const j = await (await fetch(`https://pypi.org/pypi/${encodeURIComponent(r.name)}/${encodeURIComponent(r.version)}/json`)).json(); return j.urls?.[0]?.upload_time_iso_8601 || null; }
+    if (r.ecosystem === 'npm') { const j = await (await fetch(`https://registry.npmjs.org/${r.name.replace('/', '%2f')}`)).json(); return j.time?.[r.version] || null; }
+    if (r.ecosystem === 'crates') { const j = await (await fetch(`https://crates.io/api/v1/crates/${encodeURIComponent(r.name)}/${encodeURIComponent(r.version)}`)).json(); return j.version?.created_at || null; }
+  } catch {}
+  return null;
+}
+async function osvInfo(r) {
+  const out = [];
+  for (const id of r.osv_ids || []) {
+    try { const j = await (await fetch(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`)).json(); out.push({ id, published: j.published, aliases: j.aliases || [] }); } catch { out.push({ id }); }
+  }
+  return out;
+}
+
+async function main() {
+  const q = new URLSearchParams(location.search);
+  const feed = await (await fetch('feed.json', { cache: 'no-store' })).json();
+  let proofs = {}; try { for (const b of (await (await fetch('proofs.json', { cache: 'no-store' })).json()).batches) proofs[b.batch] = b; } catch {}
+  const key = q.get('c') || q.get('p') || '';
+  const r = (feed.revealed || []).find(x => x.commitment === key || `${x.ecosystem}:${x.name}@${x.version}` === key);
+  if (!r) {
+    const open = (feed.flags || []).find(f => f.commitment === key);
+    $('title').textContent = open ? 'Open find (still hashed)' : 'Not found';
+    $('verdict').innerHTML = open ? `Flagged ${esc(fmt(open.at))} UTC and stamped in batch <code>${esc(open.batch || 'pending')}</code>. The package name is revealed only after OSV confirms the find.` : 'No revealed find with this id. <a href="./">See all finds</a>.';
+    return;
+  }
+  document.title = `First Seen proof: ${r.ecosystem}:${r.name}@${r.version}`;
+  $('title').textContent = `${r.ecosystem}:${r.name}@${r.version}`;
+  $('sub').innerHTML = `${esc(r.category || '')} · commitment <code>${esc(r.commitment)}</code>`;
+  const [uploaded, osv] = await Promise.all([r.uploaded_at || registryTime(r), osvInfo(r)]);
+  const pb = proofs[r.batch] || {};
+  const pubs = osv.map(o => o.published).filter(Boolean).sort();
+  const pub = pubs[0] || r.earliest_public;
+  // commitment check in the browser
+  let hashOk = false;
+  try {
+    const salt = new Uint8Array(r.salt.match(/../g).map(x => parseInt(x, 16))), line = new TextEncoder().encode(r.line);
+    const buf = new Uint8Array(salt.length + line.length); buf.set(salt); buf.set(line, salt.length);
+    hashOk = hex(await crypto.subtle.digest('SHA-256', buf)) === r.commitment;
+  } catch {}
+  let inBatch = false;
+  if (r.batch) try { inBatch = (await (await fetch(r.batch, { cache: 'no-store' })).text()).split('\n').includes(r.commitment); } catch {}
+
+  const ev = [];
+  if (uploaded) ev.push({ t: uploaded, cls: '', what: `Uploaded to ${r.ecosystem}`, how: 'registry time' });
+  ev.push({ t: r.flagged_at, cls: '', what: 'Flagged by First Seen', how: `monitor clock${uploaded ? `, ${dur(Date.parse(r.flagged_at) - Date.parse(uploaded))} after upload` : ''}; commitment ${hashOk ? '<span class="ok">✓ recomputed in your browser</span>' : '<span class="warn">✗ does not match</span>'}` });
+  const proofsList = [];
+  for (const [n, t] of Object.entries(pb.tsa || {})) {
+    const who = n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n;
+    ev.push({ t, cls: 'p', what: `Signed timestamp by ${who}`, how: `RFC 3161 token <a href="${esc(r.batch)}.${esc(n)}.tsr">${esc(n)}.tsr</a>, check with <code>openssl ts -verify</code>` });
+    proofsList.push([who, t]);
+  }
+  if (pb.bitcoin?.verified) {
+    ev.push({ t: pb.bitcoin.block_time, cls: 'p', what: `Bitcoin block <a href="https://mempool.space/block/${esc(pb.bitcoin.block_hash)}">${esc(pb.bitcoin.height)}</a>`, how: `OpenTimestamps proof <a href="${esc(r.batch)}.ots">.ots</a>, merkle root confirmed by ${esc((pb.bitcoin.verified_by || []).join(' + '))} · <button id="btc">check in Bitcoin now</button> <span id="btcOut"></span>` });
+    proofsList.push(['Bitcoin', pb.bitcoin.block_time]);
+  } else if (r.batch) ev.push({ t: null, cls: '', what: 'Bitcoin confirmation pending', how: 'OpenTimestamps calendars usually confirm within a few hours' });
+  for (const o of osv) ev.push({ t: o.published, cls: 'x', what: `Advisory <a href="https://osv.dev/vulnerability/${encodeURIComponent(o.id)}">${esc(o.id)}</a>${o.aliases?.length ? ' (' + o.aliases.map(esc).join(', ') + ')' : ''} published`, how: 'live from api.osv.dev' });
+  ev.sort((a, b) => (a.t ? Date.parse(a.t) : Infinity) - (b.t ? Date.parse(b.t) : Infinity));
+  $('tl').innerHTML = ev.map(e => `<li class="${e.cls}"><div class="t">${esc(fmt(e.t))}</div><div class="what">${e.what}</div><div class="how">${e.how}</div></li>`).join('');
+
+  const valid = hashOk && inBatch;
+  const best = proofsList.sort((a, b) => Date.parse(a[1]) - Date.parse(b[1]))[0];
+  const v = $('verdict');
+  if (!r.batch || !valid) { v.className = 'verdict warn'; v.innerHTML = r.batch ? 'The commitment does not match its batch: <b>no proof</b>.' : '<b>No time proof.</b> This find was flagged before the ledger kept pending flags on disk, and a restart dropped it before its batch.'; }
+  else if (best && pub && Date.parse(best[1]) < Date.parse(pub)) { v.className = 'verdict ok'; v.innerHTML = `<b>Lead proven: ${dur(Date.parse(pub) - Date.parse(best[1]))} before the first public advisory.</b><br><span class="how">${esc(best[0])} timestamp ${esc(fmt(best[1]))} vs advisory ${esc(fmt(pub))}.</span>`; }
+  else if (best) { v.className = 'verdict'; v.innerHTML = `<b>Existence proven, lead not proven.</b> The earliest independent timestamp (${esc(best[0])}, ${esc(fmt(best[1]))}) is ${dur(Date.parse(best[1]) - Date.parse(pub))} after the advisory.`; }
+  else { v.className = 'verdict'; v.innerHTML = 'Stamped; waiting for the first independent timestamp to confirm.'; }
+  if (r.reported_by_us || r.own_report) v.innerHTML += '<br><span class="how">We filed the report that led to this advisory, so the lead is not independent of us.</span>';
+
+  $('cmd').textContent = `curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs\nnode verify.mjs ${r.ecosystem}:${r.name}`;
+  const b = $('btc');
+  if (b) b.addEventListener('click', async () => {
+    const out = $('btcOut'); out.textContent = 'checking…';
+    try {
+      const [o, f] = await Promise.all([r.batch + '.ots', r.batch].map(async u => (await fetch(u, { cache: 'no-store' })).arrayBuffer()));
+      const res = await OTS.verify(o, f);
+      out.innerHTML = res.ok ? `<span class="ok">✓ block ${res.height}, ${esc(fmt(res.time))}, ${esc(res.hosts.join(' + '))}</span>` : esc(res.why);
+    } catch (e) { out.textContent = 'cannot check here: ' + e.message; }
+  });
+}
+main().catch(e => { $('title').textContent = 'Error'; $('verdict').textContent = e.message; });
+</script>
+</body>
+</html>

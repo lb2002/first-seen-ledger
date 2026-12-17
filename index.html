@@ -179,7 +179,7 @@ async function load() {
     return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td>
       <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${fmt(r.earliest_public)}</td>
       <td class="num">${r.lead_hours != null ? esc(r.lead_hours) + ' h' : '–'}</td><td>${ids}</td>
-      <td>${stamp}<br><a href="#" data-i="${i}" class="verify">verify</a> <span id="v${i}"></span></td></tr>`;
+      <td><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Proof page →</b></a><br>${stamp}<br><a href="#" data-i="${i}" class="verify">verify</a> <span id="v${i}"></span></td></tr>`;
   }).join('');
   tb.querySelectorAll('a.vbtc').forEach(a => a.addEventListener('click', async e => {
     e.preventDefault();
