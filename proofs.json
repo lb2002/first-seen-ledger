@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-17T22:04:05.958Z",
+ "updated": "2026-12-17T22:24:37.895Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
   "upgraded": 0,
   "restamped": 0,
-  "pending": 6,
+  "pending": 7,
   "bitcoin": 48,
   "verified": 48,
   "failed": 0,
   "stale": 0,
-  "batches": 54
+  "batches": 55
  },
  "batches": [
   {
@@ -1139,6 +1139,22 @@
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-17/221911.txt",
+   "sha256": "63c9d3af22c808e93e908a4e921e64a0f0af957f503bd672c34b81a0b774a09b",
+   "created": "2026-12-17T22:19:11.789Z",
+   "tsa": {
+    "digicert": "2026-12-17T22:19:15Z",
+    "sectigo": "2026-12-17T22:19:11Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
    "status": "pending"
