@@ -36,11 +36,14 @@ const OTS = (() => {
     for (const a of btc) {
       const root = h([...a.msg].reverse()); const seen = [];
       for (const api of ['https://mempool.space/api', 'https://blockstream.info/api']) {
-        try { const id = (await (await fetch(`${api}/block-height/${a.height}`)).text()).trim(); const j = await (await fetch(`${api}/block/${id}`)).json(); seen.push({ host: new URL(api).host, match: j.merkle_root === root, time: j.timestamp, id }); } catch {}
+        for (let k = 0; k < 2; k++) {
+          try { const id = (await (await fetch(`${api}/block-height/${a.height}`)).text()).trim(); const j = await (await fetch(`${api}/block/${id}`)).json(); seen.push({ host: new URL(api).host, match: j.merkle_root === root, time: j.timestamp, id }); break; } catch {}
+        }
       }
-      if (seen.length && seen.every(s => s.match)) return { ok: true, height: a.height, time: new Date(seen[0].time * 1000).toISOString(), hosts: seen.map(s => s.host) };
+      if (seen.some(s => !s.match)) return { ok: false, why: `${seen.filter(s => !s.match).map(s => s.host).join(', ')} reports a different merkle root: proof NOT confirmed` };
+      if (seen.length) return { ok: true, partial: seen.length < 2, height: a.height, time: new Date(seen[0].time * 1000).toISOString(), hosts: seen.map(s => s.host) };
     }
-    return { ok: false, why: 'explorers did not confirm the merkle root' };
+    return { ok: false, why: 'block explorers unreachable right now, try again later' };
   }
   return { verify };
 })();

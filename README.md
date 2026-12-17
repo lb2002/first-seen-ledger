@@ -3,27 +3,47 @@
 Public proof of *when* First Seen flagged a malicious package. Every flag is committed as a salted SHA-256 hash the
 moment it is raised; the package name is revealed only after OSV confirms the find.
 
-## Check a find yourself (one command, Node 18+, no install)
+## How to verify
+
+**In 30 seconds, in the browser:** open the [finds page](https://lb2002.github.io/first-seen-ledger/), click
+*Proof page* next to a find. It shows upload, our flag, the signed and Bitcoin timestamps and the advisory on one
+timeline, recomputes the commitment in your browser, and *check in Bitcoin now* asks two block explorers live.
+It says **Lead proven** only when an independent timestamp is earlier than the first public advisory.
+
+**From a terminal (Node 18+, nothing to install):**
 
 ```sh
-curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs && node verify.mjs pyhrev99
+curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs
+node verify.mjs pyhrev99        # one package; --all for every revealed find; --batches for every batch proof
 ```
 
-`node verify.mjs --all` checks every revealed find, `node verify.mjs --batches` lists every batch proof.
-It runs the same checks inside a clone of this repository, reading the local files.
-
-What it checks, without trusting us:
+It checks, without trusting us:
 
 1. **Commitment**: `sha256(salt || record)` equals the published commitment (the record holds package, version, flag time).
-2. **Batch**: that commitment is a line of a batch file under `commitments/`.
+2. **Batch**: the commitment is a line of a batch file under `commitments/`.
 3. **Bitcoin** (trustless): the batch's `.ots` OpenTimestamps proof leads to a Bitcoin block whose merkle root
-   **mempool.space and blockstream.info both confirm**. The block time is the latest moment the batch can have existed.
-4. **RFC 3161** (seconds-precise): signed timestamp tokens from DigiCert and Sectigo (`.digicert.tsr`, `.sectigo.tsr`),
-   verified with `openssl ts -verify` when OpenSSL is installed.
-5. **OSV**: the advisory's publish time, fetched live from api.osv.dev, and the proven lead.
+   mempool.space and blockstream.info report. The block time is the latest moment the batch can have existed.
+4. **RFC 3161** (to the second): tokens signed by DigiCert and Sectigo (`.digicert.tsr`, `.sectigo.tsr`), verified
+   with `openssl ts -verify` against your system's CA bundle when OpenSSL is installed.
+5. **Advisory time**: fetched live from api.osv.dev, then AHEAD (lead proven) or LATER (existence proven only).
 
-No Node? Drop the batch `.txt` and its `.ots` on [opentimestamps.org](https://opentimestamps.org), or run
-`ots verify commitments/<day>/<time>.txt.ots` with the official client.
+Without Node: drop a batch `.txt` and its `.ots` on [opentimestamps.org](https://opentimestamps.org), or run
+`openssl ts -verify -data <batch>.txt -in <batch>.txt.digicert.tsr -CAfile /etc/ssl/certs/ca-certificates.crt`.
+
+**When a service is down**, the checks degrade, never silently pass:
+
+| Down | What you see |
+|---|---|
+| one block explorer | Bitcoin OK from the other one, marked "other explorer unreachable"; run again for two |
+| both explorers | WAIT "block explorers unreachable"; the signed timestamps still verify offline |
+| an explorer disagrees | FAIL "reported a different merkle root: proof NOT confirmed" |
+| OpenTimestamps calendars | nothing to verify changes (calendars are only needed to upgrade new proofs) |
+| api.osv.dev | the advisory time is taken from the ledger and labelled as such |
+| OpenSSL missing | tokens are parsed and matched to the batch, signature marked "not checked" |
+| batch or proof edited | FAIL: the file no longer matches its proof |
+
+RustSec advisories carry only a date. Those count from 00:00 UTC of that day, so a same-day timestamp is never
+called a lead.
 
 ## Files
 

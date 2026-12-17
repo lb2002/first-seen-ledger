@@ -188,15 +188,19 @@ export async function verify(buf, data, { explorers = EXPLORERS, minExplorers = 
   for (const a of btc.sort((x, y) => x.height - y.height)) {
     const root = Buffer.from(a.msg).reverse().toString('hex'); // explorers show the merkle root byte-reversed
     const seen = [], errors = [];
-    for (const api of explorers) { try { seen.push(await blockFrom(api, a.height, fetchImpl, timeout)); } catch (e) { errors.push(e.message); } }
-    const agree = seen.filter(s => s.merkleRoot === root);
+    for (const api of explorers) {
+      for (let k = 1; k <= 2; k++) { try { seen.push(await blockFrom(api, a.height, fetchImpl, timeout)); break; } catch (e) { if (k === 2) errors.push(e.message); } }
+    }
+    const agree = seen.filter(s => s.merkleRoot === root), disagree = seen.filter(s => s.merkleRoot !== root);
     const res = { height: a.height, merkleRoot: root, explorers: seen.map(s => ({ api: s.api, match: s.merkleRoot === root, hash: s.hash })), errors, time: agree[0] && new Date(agree[0].time * 1000).toISOString(), blockHash: agree[0]?.hash };
-    res.ok = agree.length >= Math.min(minExplorers, explorers.length) && agree.length === seen.length;
+    // Any disagreement fails the check. If an explorer is down, one agreeing explorer still confirms, flagged as partial.
+    res.ok = agree.length > 0 && disagree.length === 0;
+    res.partial = res.ok && agree.length < Math.min(minExplorers, explorers.length);
     results.push(res);
-    if (res.ok) return { ok: true, height: a.height, time: res.time, blockHash: res.blockHash, merkleRoot: root, explorers: res.explorers, results, pending };
+    if (disagree.length) return { ok: false, reason: `${disagree.map(d => new URL(d.api).host).join(', ')} reported a different merkle root for block ${a.height}: proof NOT confirmed`, results, pending };
+    if (res.ok) return { ok: true, partial: res.partial, height: a.height, time: res.time, blockHash: res.blockHash, merkleRoot: root, explorers: res.explorers, errors, results, pending };
   }
-  const reached = results.some(r => r.explorers.length);
-  return { ok: false, reason: reached ? 'an explorer reported a different merkle root: proof NOT confirmed' : `block explorers unreachable (${results[0]?.errors[0] || 'network'}), try again`, results, pending };
+  return { ok: false, reason: `block explorers unreachable (${results[0]?.errors[0] || 'network'}), try again later`, results, pending };
 }
 
 // RFC 3161 trusted timestamps, as a second, independent and second-precise proof next to OpenTimestamps.
@@ -286,15 +290,21 @@ function opensslVerify(data, tsr) {
   } catch (e) { return e.code === 'ENOENT' ? 'signature not checked (openssl not installed)' : `signature check FAILED: ${String(e.stdout || '').trim().split('\n').pop() || String(e.stderr || e.message).trim().split('\n').pop()}`; }
 }
 
+// RustSec (and some other sources) publish a date only; OSV turns it into T12:00:00Z. For a lead claim we then
+// compare against the start of that day, so a same-day timestamp never counts as "ahead".
+const dateOnly = (id, t) => /^RUSTSEC-/.test(id) || /T(00|12):00:00(\.0+)?Z$/.test(t || '');
 async function osvPublished(ids) {
-  let first = null;
+  let first = null, coarse = false, reached = false;
   for (const id of ids || []) {
-    try {
-      const r = await fetch(`https://api.osv.dev/v1/vulns/${id}`); if (!r.ok) continue;
-      const j = await r.json(); if (!first || j.published < first) first = j.published;
-    } catch {}
+    let j = null;
+    for (let k = 1; k <= 2 && !j; k++) { try { const r = await fetch(`https://api.osv.dev/v1/vulns/${id}`); if (r.ok) j = await r.json(); else break; } catch {} }
+    if (!j) continue;
+    reached = true;
+    let t = j.published, c = dateOnly(id, t);
+    if (c) t = t.slice(0, 10) + 'T00:00:00Z';
+    if (!first || t < first) { first = t; coarse = c; }
   }
-  return first;
+  return reached ? { t: first, coarse } : null;
 }
 
 async function batchFor(digest) {
@@ -358,15 +368,18 @@ async function main() {
     const b = c === r.digest && await batchFor(c);
     if (!b) { console.log('FAIL commitment is not in any published batch (it was never stamped: flags from a monitor restart before 17 Dec were lost)'); failures++; continue; }
     console.log(`OK   commitment is line ${b.text.split('\n').indexOf(c) + 1} of ${b.rel}`);
+    const row = JSON.parse((await get('proofs.json')) || '{"batches":[]}').batches.find(x => x.batch === b.rel);
+    if (row?.restamped_at) console.log(`NOTE this batch got no proof when it was written; it was stamped late, at ${row.restamped_at}`);
     const v = await checkBatch(b.rel, b.text);
     const proven = [];
-    if (v.ots.ok) { console.log(`OK   Bitcoin: block ${v.ots.height} (${v.ots.blockHash.slice(0, 16)}...) mined ${v.ots.time}, merkle root confirmed by ${v.ots.explorers.map(e => new URL(e.api).host).join(' + ')}`); proven.push(['Bitcoin block', v.ots.time]); }
+    if (v.ots.ok) { console.log(`OK   Bitcoin: block ${v.ots.height} (${v.ots.blockHash.slice(0, 16)}...) mined ${v.ots.time}, merkle root confirmed by ${v.ots.explorers.filter(e => e.match).map(e => new URL(e.api).host).join(' + ')}${v.ots.partial ? ' (the other explorer was unreachable: run again for a two-explorer check)' : ''}`); proven.push(['Bitcoin block', v.ots.time]); }
     else console.log(`${/pending|unreachable/.test(v.ots.reason) ? 'WAIT' : 'FAIL'} Bitcoin: ${v.ots.reason}${v.calendars?.length ? ` (stamped at ${v.calendars.join(', ')})` : ''}`);
     for (const [n, t] of Object.entries(v.tsa)) { console.log(`${t.matches ? 'OK  ' : 'FAIL'} RFC 3161 ${n}: ${t.time}, ${t.sig}`); if (t.matches && !/FAILED/.test(t.sig)) proven.push([`${n} TSA`, t.time]); }
-    const pub = await osvPublished(r.osv_ids) || r.earliest_public;
+    const o = await osvPublished(r.osv_ids);
+    const pub = o?.t || r.earliest_public;
     if (pub) {
-      console.log(`     OSV ${(r.osv_ids || []).join(', ')} published ${pub} (live from api.osv.dev)`);
-      for (const [what, t] of proven) { const h = Number(hrs(t, pub)); console.log(h > 0 ? `AHEAD ${what} proves the flag existed ${h} h before the OSV advisory` : `LATER ${what} time is ${-h} h after the OSV advisory (proves existence, not the lead)`); }
+      console.log(`     OSV ${(r.osv_ids || []).join(', ')} published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub} ${o ? '(live from api.osv.dev)' : '(api.osv.dev unreachable: value copied from the ledger)'}`);
+      for (const [what, t] of proven) { const h = Number(hrs(t, pub)); console.log(h > 0 ? `AHEAD ${what} proves the flag existed ${h} h before the OSV advisory${o?.coarse ? ' (before the advisory date began)' : ''}` : o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${-h} h after the OSV advisory (proves existence, not the lead)`); }
     }
     if (!proven.length) failures++;
   }
