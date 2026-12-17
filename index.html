@@ -55,7 +55,7 @@
   <h2>Confirmed finds</h2>
   <p class="muted" id="confirmedLead">Loading…</p>
   <div class="scroll"><table id="confirmed"><thead><tr>
-    <th>Package</th><th>Flagged by First Seen (UTC)</th><th>First public advisory (UTC)</th><th class="num">Lead</th><th>Advisory</th><th>Proof</th>
+    <th>Package</th><th>Flagged by First Seen (UTC)</th><th>First public advisory (UTC)</th><th class="num">Lead (monitor clock)</th><th>Advisory</th><th>Proof</th>
   </tr></thead><tbody></tbody></table></div>
 
   <h2>Open finds (hashed until confirmed)</h2>
@@ -75,7 +75,7 @@
 
   <h2>How to read this page</h2>
   <ul class="notes">
-    <li><b>Lead</b> = time between First Seen's flag and the first public advisory in OSV.</li>
+    <li><b>Lead</b> = time between First Seen's flag (our monitor's clock) and the first public advisory in OSV. The Proof column shows what independent timestamps prove; for the 16 Dec finds the Bitcoin block came after the advisory, so they prove existence, not the lead.</li>
     <li><b>Proof</b>: click <i>verify</i> to recompute sha256(salt + record) in your browser and compare it with the commitment. The batch file holds that commitment; its <code>.ots</code> file is the OpenTimestamps proof in Bitcoin (check it at <a href="https://opentimestamps.org">opentimestamps.org</a>).</li>
     <li><b>Bitcoin</b> proves the batch existed before that block was mined. Public calendars batch their Bitcoin transactions, so the block is often 1 to 3 hours after the flag; <i>check in Bitcoin</i> walks the proof in your browser and asks mempool.space and blockstream.info for the block's merkle root.</li>
     <li><b>RFC 3161</b> tokens from DigiCert and Sectigo (batches from 17 Dec 2026 on) pin a batch to the second; verify them with <code>openssl ts -verify</code>.</li>
