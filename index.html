@@ -109,6 +109,14 @@
     <th>Package</th><th>Flagged by First Seen (UTC)</th><th>First public advisory (UTC)</th><th class="num">Lead (monitor clock)</th><th>Advisory</th><th>Proof</th>
   </tr></thead><tbody></tbody></table></div>
 
+  <div id="reportedWrap" hidden>
+  <h2>Reported by First Seen, not yet in OSV</h2>
+  <p class="muted">We filed a public OpenSSF report for these, so their names are public already. The signed timestamps prove when we flagged them; the lead is measured once an advisory appears.</p>
+  <div class="scroll"><table id="reported"><thead><tr>
+    <th>Package</th><th>Flagged (UTC)</th><th>Proven by</th><th>Our report</th><th>Proof</th>
+  </tr></thead><tbody></tbody></table></div>
+  </div>
+
   <h2>Open finds (hashed until confirmed)</h2>
   <p class="muted">These packages passed the ledger gate but have no public advisory yet. Each row is a salted hash; the name is revealed once OSV confirms it.</p>
   <div class="scroll"><table id="open"><thead><tr>
@@ -229,6 +237,17 @@ async function load() {
       out.innerHTML = h === r.commitment ? '<span class="ok">✓ matches</span>' : '<span class="warn">✗ mismatch</span>';
     } catch { out.textContent = 'cannot verify'; }
   }));
+
+  const rep = [...(feed.reported || [])].sort((a, b) => String(b.flagged_at).localeCompare(String(a.flagged_at)));
+  if (rep.length) {
+    document.getElementById('reportedWrap').hidden = false;
+    document.querySelector('#reported tbody').innerHTML = rep.map(r => {
+      const pb = proofs[r.batch] || {};
+      const ts = [...Object.entries(pb.tsa || {}).map(([n, t]) => `${n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : esc(n)} ${fmt(t)}`), pb.bitcoin?.verified ? `Bitcoin block ${esc(pb.bitcoin.height)}` : ''].filter(Boolean).join('<br>') || '<span class="muted">pending</span>';
+      return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td><td class="mono">${fmt(r.flagged_at)}</td><td>${ts}</td>
+        <td><a href="${esc(r.report_url)}">OpenSSF PR</a></td><td><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Proof page →</b></a></td></tr>`;
+    }).join('');
+  }
 
   const flags = [...(feed.flags || [])].sort((a, b) => String(b.at).localeCompare(String(a.at)));
   document.querySelector('#open tbody').innerHTML = flags.length ? flags.map(f => `<tr><td class="mono">${fmt(f.at)}</td><td>${esc(f.category && f.category !== 'none' ? f.category : '–')}</td>
