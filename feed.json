@@ -1,15 +1,15 @@
 {
  "version": 1,
- "updated": "2026-12-17T21:39:47.529Z",
+ "updated": "2026-12-17T21:40:58.650Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 93351,
-  "judged": 4037,
-  "flagged": 46,
-  "retracted": 166,
+  "scanned": 93379,
+  "judged": 4042,
+  "flagged": 33,
+  "retracted": 179,
   "retractedBeforeGate": 146,
-  "retractedAfterGate": 20,
+  "retractedAfterGate": 33,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 19,
   "medianLeadHours": 1,
@@ -17,32 +17,32 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 62468,
+    "checked": 62496,
     "byEcosystem": {
-     "npm": 42618,
-     "pypi": 6845,
+     "npm": 42630,
+     "pypi": 6856,
      "huggingface": 3704,
-     "crates": 7644,
+     "crates": 7649,
      "rubygems": 951,
      "openvsx": 706
     },
-    "judgedByAI": 2859,
+    "judgedByAI": 2864,
     "medianSecondsUploadToVerdict": 29,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 84351,
-   "metaScore2": 48462,
+   "scanned": 84379,
+   "metaScore2": 48468,
    "strongStaticRule": 368,
    "registryFact": 60,
-   "judged": 3503,
+   "judged": 3508,
    "blockDecisionsBeforeGate": 1284,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 67,
    "confirmed": 19,
-   "retracted": 166
+   "retracted": 179
   }
  },
  "flags": [
@@ -135,54 +135,6 @@
    "reported": null
   },
   {
-   "id": "5df5b36da587565c14dd9a533990c7aab15d44f7f394b62ffcec08682a467efe",
-   "at": "2026-12-17T18:47:56.770Z",
-   "category": "remote_payload",
-   "commitment": "2b4de806e05d0512de63724cd9e4722a89c1d350b58e5e4cfa969fec15ec5892",
-   "batch": "commitments/2026-12-17/185031.txt",
-   "reported": null
-  },
-  {
-   "id": "7d6c14a3bddda38fffe3d3a0967fce8d2b1aec11d91dbbc628f955b5d5422893",
-   "at": "2026-12-17T18:48:13.542Z",
-   "category": "remote_payload",
-   "commitment": "b4960e0c24f27f527c3fc7b6b49ae6886aab056007e865af9d700af387bbbda8",
-   "batch": "commitments/2026-12-17/185031.txt",
-   "reported": null
-  },
-  {
-   "id": "2de9450a9005c01e2604c6dd662c20efc548b298178b3df5b835b19a53d8ef15",
-   "at": "2026-12-17T18:48:49.123Z",
-   "category": "remote_payload",
-   "commitment": "513fb7b0eca6a35acf4fbcb6262c47c41796b7b0d1e5f02d926e35d293a326a7",
-   "batch": "commitments/2026-12-17/185031.txt",
-   "reported": null
-  },
-  {
-   "id": "27008a92b7547d1fa5a0082267e451b56b6e9d3c2b3ef63d44f84563f4a2cfe9",
-   "at": "2026-12-17T18:52:04.278Z",
-   "category": "remote_payload",
-   "commitment": "dacc6782216f0b3b50adf89167d159e29b5a9bc5ffde5d61fd815c3354127ec5",
-   "batch": "commitments/2026-12-17/185256.txt",
-   "reported": null
-  },
-  {
-   "id": "f3719ec7ce2e9d028e37c4549f0edc331dc4f6c71e93aad2fca1fd0b5febf323",
-   "at": "2026-12-17T19:02:50.498Z",
-   "category": "remote_payload",
-   "commitment": "332d6ad21cc9b89d1a29c14efe5eafd35ddf86f435dad266e7049abcaac4868a",
-   "batch": "commitments/2026-12-17/190422.txt",
-   "reported": null
-  },
-  {
-   "id": "51385c26488a63df38d843f26997c678a51e82c0e2841839b7b0c5da11306e6d",
-   "at": "2026-12-17T19:03:33.652Z",
-   "category": "remote_payload",
-   "commitment": "5f4098cffd2f354cc95019f3bcfa500acf033286f2f98059dab5499850890b36",
-   "batch": "commitments/2026-12-17/190530.txt",
-   "reported": null
-  },
-  {
    "id": "c65ad89d8f7bf431fabb4ab4c9ae36c5b91e0b77f464865e9155f7079aa73572",
    "at": "2026-12-17T19:12:13.955Z",
    "category": "none",
@@ -191,67 +143,11 @@
    "reported": null
   },
   {
-   "id": "2e8dae651b03774a1517a248d8152d789221348c38894ef6def63a306e0494eb",
-   "at": "2026-12-17T19:40:50.712Z",
-   "category": "remote_payload",
-   "commitment": "97138c51297e3ffe6e2c383a3995983f0a1afe63388b998ba9679e928dcfe44e",
-   "batch": "commitments/2026-12-17/194157.txt",
-   "reported": null
-  },
-  {
-   "id": "aabb17dea50807761938dce2b6dfed80505667191766ebaf12d0b52aab63e033",
-   "at": "2026-12-17T19:40:50.712Z",
-   "category": "remote_payload",
-   "commitment": "64009d9981aaf0bf8cf04be38ea5bf86304ffddec8b9d256251328c03ee42655",
-   "batch": "commitments/2026-12-17/194318.txt",
-   "reported": null
-  },
-  {
-   "id": "1ef6486ecdea4862be1f3101284409de84559f3afac573da95344b722f2e4a9d",
-   "at": "2026-12-17T19:41:30.051Z",
-   "category": "remote_payload",
-   "commitment": "502cd29a288d6a3f5a55ba6317ed9340e96fad741a81b74240c130461114a9d8",
-   "batch": "commitments/2026-12-17/194318.txt",
-   "reported": null
-  },
-  {
-   "id": "0eb6ee40dc18a5edbb4d3ff4f949fbdf9546109d77416643f7b8355121a4e9b2",
-   "at": "2026-12-17T19:43:56.341Z",
-   "category": "remote_payload",
-   "commitment": "7a0074d60a29069351c7951db53843a9d3712fa03377fd7fa159992803397417",
-   "batch": "commitments/2026-12-17/194536.txt",
-   "reported": null
-  },
-  {
-   "id": "a51b41768b94e33de98165eae4373bdb5503b3123697fcc87fb491c3b7a1ff11",
-   "at": "2026-12-17T19:43:56.341Z",
-   "category": "credential_theft",
-   "commitment": "e96dafa477d1d5ecd7918265135c4187ca9f617b0f98aad3e81ff4e3a13f9ee8",
-   "batch": "commitments/2026-12-17/194536.txt",
-   "reported": null
-  },
-  {
-   "id": "a40b436d5dda3d061a1ae37c172af09f5c6d4ef2fc22b7148cf0093a4c42bf55",
-   "at": "2026-12-17T20:14:33.471Z",
-   "category": "remote_payload",
-   "commitment": "068b831db6c9df14482ea8dfe1dc151b5017d279cb66772b2997f90b47fcfb40",
-   "batch": "commitments/2026-12-17/201538.txt",
-   "reported": null
-  },
-  {
    "id": "630f02c9b2d238c3dbbbcc9e09bade4f02fffbcd80e5973c6b5e6bd68525c7e6",
    "at": "2026-12-17T21:06:51.013Z",
    "category": "dep_confusion_probe",
    "commitment": "7980d0d788a9c66f734ce65c06621e67231e36974347cfe4797327bd5469c729",
    "batch": "commitments/2026-12-17/210717.txt",
-   "reported": null
-  },
-  {
-   "id": "a674935678a99d1fab01f11309d07455becc994903b096e008ae4b5730db32fb",
-   "at": "2026-12-17T21:14:08.310Z",
-   "category": "malicious",
-   "commitment": "ce5da8ff7987c25d0edf89b9abb1859c442081264d4ab87134a54d349cce36c4",
-   "batch": "commitments/2026-12-17/211553.txt",
    "reported": null
   },
   {
