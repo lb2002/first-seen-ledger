@@ -1,47 +1,47 @@
 {
  "version": 1,
- "updated": "2026-12-17T21:16:02.613Z",
+ "updated": "2026-12-17T21:23:33.211Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 92626,
-  "judged": 3987,
+  "scanned": 92882,
+  "judged": 4005,
   "flagged": 45,
   "retracted": 166,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 20,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 16,
-  "medianLeadHours": 0.9,
+  "confirmed": 19,
+  "medianLeadHours": 1,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 61737,
+    "checked": 61999,
     "byEcosystem": {
-     "npm": 42212,
-     "pypi": 6741,
-     "huggingface": 3650,
-     "crates": 7512,
-     "rubygems": 931,
-     "openvsx": 691
+     "npm": 42373,
+     "pypi": 6772,
+     "huggingface": 3667,
+     "crates": 7562,
+     "rubygems": 932,
+     "openvsx": 693
     },
-    "judgedByAI": 2809,
-    "medianSecondsUploadToVerdict": 30,
+    "judgedByAI": 2827,
+    "medianSecondsUploadToVerdict": 28,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 83626,
-   "metaScore2": 48376,
-   "strongStaticRule": 359,
+   "scanned": 83882,
+   "metaScore2": 48402,
+   "strongStaticRule": 366,
    "registryFact": 60,
-   "judged": 3453,
+   "judged": 3471,
    "blockDecisionsBeforeGate": 1284,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 66,
-   "confirmed": 16,
+   "confirmed": 19,
    "retracted": 166
   }
  },
@@ -135,22 +135,6 @@
    "reported": null
   },
   {
-   "id": "86da39e16741a7b03f60e9728835e73730f0509d143c95ce3c887526462ec587",
-   "at": "2026-12-17T18:08:35.189Z",
-   "category": "exfiltration",
-   "commitment": "63e2069cb844625c971a1739224196d00e8eeffb6e460d57aa2ecf8e2de12691",
-   "batch": "commitments/2026-12-17/180931.txt",
-   "reported": "https://github.com/ossf/malicious-packages/pull/1976"
-  },
-  {
-   "id": "654ee212fafd4e9fdfa92d14cde742dd15d3d22029ff1b717dee6fed461e6564",
-   "at": "2026-12-17T18:21:53.564Z",
-   "category": "exfiltration",
-   "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
-   "batch": "commitments/2026-12-17/182237.txt",
-   "reported": "https://github.com/ossf/malicious-packages/pull/1977"
-  },
-  {
    "id": "5df5b36da587565c14dd9a533990c7aab15d44f7f394b62ffcec08682a467efe",
    "at": "2026-12-17T18:47:56.770Z",
    "category": "remote_payload",
@@ -205,14 +189,6 @@
    "commitment": "d311ed1dc7c52004f23af3a5335b0ef76ac14c9d3efda096c559f0c41157d3e8",
    "batch": "commitments/2026-12-17/191334.txt",
    "reported": null
-  },
-  {
-   "id": "05b6444927a5dce131c2d89bf483f99c097e553aa014cc87310a45bfd5addf49",
-   "at": "2026-12-17T19:13:51.232Z",
-   "category": "backdoor",
-   "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
-   "batch": "commitments/2026-12-17/191448.txt",
-   "reported": "https://github.com/ossf/malicious-packages/pull/1978"
   },
   {
    "id": "2e8dae651b03774a1517a248d8152d789221348c38894ef6def63a306e0494eb",
@@ -279,50 +255,7 @@
    "reported": null
   }
  ],
- "reported": [
-  {
-   "ecosystem": "pypi",
-   "name": "pyhrev200",
-   "version": "1.0.0",
-   "uploaded_at": "2026-12-17T18:08:22.688Z",
-   "flagged_at": "2026-12-17T18:08:35.189Z",
-   "category": "exfiltration",
-   "report_url": "https://github.com/ossf/malicious-packages/pull/1976",
-   "reported_at": null,
-   "commitment": "63e2069cb844625c971a1739224196d00e8eeffb6e460d57aa2ecf8e2de12691",
-   "batch": "commitments/2026-12-17/180931.txt",
-   "salt": "a367743666bdaa6394893a3be1cd10f6",
-   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T18:08:35.189Z\",\"package\":\"pyhrev200\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
-  },
-  {
-   "ecosystem": "pypi",
-   "name": "pyhrev201",
-   "version": "1.0.0",
-   "uploaded_at": "2026-12-17T18:21:44.884Z",
-   "flagged_at": "2026-12-17T18:21:53.564Z",
-   "category": "exfiltration",
-   "report_url": "https://github.com/ossf/malicious-packages/pull/1977",
-   "reported_at": null,
-   "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
-   "batch": "commitments/2026-12-17/182237.txt",
-   "salt": "9d5b1d6aca0c5ba67bb48b7e5060ba46",
-   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T18:21:53.564Z\",\"package\":\"pyhrev201\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
-  },
-  {
-   "ecosystem": "pypi",
-   "name": "pysyshelper201",
-   "version": "1.0.4",
-   "uploaded_at": null,
-   "flagged_at": "2026-12-17T19:13:51.232Z",
-   "category": "backdoor",
-   "report_url": "https://github.com/ossf/malicious-packages/pull/1978",
-   "reported_at": "2026-12-17T19:15:20.411Z",
-   "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
-   "batch": "commitments/2026-12-17/191448.txt",
-   "salt": "99aa921b3651beda7a8662931abeccbb",
-   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T19:13:51.232Z\",\"package\":\"pysyshelper201\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
-  }
- ],
+ "reported": [],
  "revealed": [
   {
    "ecosystem": "pypi",
@@ -611,6 +544,60 @@
    "batch": "commitments/2026-12-17/095808.txt",
    "salt": "40be55e6f94937e905d6489421208623",
    "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-crypto\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev200",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-17T18:08:22.688Z",
+   "flagged_at": "2026-12-17T18:08:35.189Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1976",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22004"
+   ],
+   "earliest_public": "2026-12-17T20:06:15Z",
+   "lead_hours": 2,
+   "commitment": "63e2069cb844625c971a1739224196d00e8eeffb6e460d57aa2ecf8e2de12691",
+   "batch": "commitments/2026-12-17/180931.txt",
+   "salt": "a367743666bdaa6394893a3be1cd10f6",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T18:08:35.189Z\",\"package\":\"pyhrev200\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev201",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-17T18:21:44.884Z",
+   "flagged_at": "2026-12-17T18:21:53.564Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1977",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22005"
+   ],
+   "earliest_public": "2026-12-17T20:06:24Z",
+   "lead_hours": 1.7,
+   "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
+   "batch": "commitments/2026-12-17/182237.txt",
+   "salt": "9d5b1d6aca0c5ba67bb48b7e5060ba46",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T18:21:53.564Z\",\"package\":\"pyhrev201\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pysyshelper201",
+   "version": "1.0.4",
+   "uploaded_at": null,
+   "flagged_at": "2026-12-17T19:13:51.232Z",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1978",
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22006"
+   ],
+   "earliest_public": "2026-12-17T20:02:41Z",
+   "lead_hours": 0.8,
+   "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
+   "batch": "commitments/2026-12-17/191448.txt",
+   "salt": "99aa921b3651beda7a8662931abeccbb",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T19:13:51.232Z\",\"package\":\"pysyshelper201\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
   }
  ]
 }
