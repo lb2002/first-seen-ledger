@@ -59,6 +59,15 @@
   .hero li span { color:var(--muted); font-size:12.5px; }
   .hero li.proof { border-color: var(--accent); }
   .hero li.proof b { color: var(--accent); }
+  .leads { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  .lrow { display:grid; grid-template-columns: minmax(150px, 230px) 1fr; gap:4px 14px; padding:8px 0; border-bottom:1px solid var(--line); align-items:center; }
+  .lrow:last-child { border-bottom:0; }
+  .lrow .pk { font-size:13.5px; } .lrow .pk a { color: var(--fg); text-decoration:none; font-weight:600; }
+  .lrow .bar { position:relative; height:14px; }
+  .lrow .bar i { position:absolute; left:0; top:0; bottom:0; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px; }
+  .lrow .bar span { position:absolute; top:-2px; font-size:13px; font-weight:600; font-variant-numeric: tabular-nums; white-space:nowrap; padding-left:6px; }
+  .lrow .how { grid-column: 2; color:var(--muted); font-size:12.5px; }
+  @media (max-width: 600px) { .lrow { grid-template-columns: 1fr; } .lrow .how { grid-column: 1; } }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -118,6 +127,12 @@
   document.querySelectorAll('#try a[data-n]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('fs-eco').value = 'npm'; $('fs-name').value = a.dataset.n; $('fs-ver').value = a.dataset.v; check('npm', a.dataset.n, a.dataset.v); }));
 })();
 </script>
+
+  <div id="leadsWrap" hidden>
+  <h2>Proven leads over OSV</h2>
+  <p class="muted" id="leadsSum"></p>
+  <div class="leads" id="leads" role="list"></div>
+  </div>
 
   <h2>Confirmed finds</h2>
   <p class="muted" id="confirmedLead">Loading…</p>
@@ -207,6 +222,34 @@ function hero() {
   el.hidden = false;
 }
 
+// Timeline of every lead proven by an independent timestamp; grows by itself as finds are confirmed.
+function leadsTimeline() {
+  const nm = n => n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n;
+  const rows = (feed.revealed || []).map(r => {
+    const pb = proofs[r.batch]; if (!pb || !r.earliest_public) return null;
+    const coarse = (r.osv_ids || []).some(id => /^RUSTSEC-/.test(id)) || /T(00|12):00:00(\.0+)?Z$/.test(r.earliest_public);
+    const pub = Date.parse(coarse ? r.earliest_public.slice(0, 10) + 'T00:00:00Z' : r.earliest_public);
+    const tsa = Object.entries(pb.tsa || {}).map(([n, t]) => [nm(n), Date.parse(t)]).sort((a, b) => a[1] - b[1]);
+    const btc = pb.bitcoin?.verified ? Date.parse(pb.bitcoin.block_time) : null;
+    const all = [...tsa, btc && ['Bitcoin block ' + pb.bitcoin.height, btc]].filter(Boolean).sort((a, b) => a[1] - b[1]);
+    if (!all.length || all[0][1] >= pub) return null;
+    return { r, pub, coarse, best: all[0], lead: Math.floor((pub - all[0][1]) / 6e4), btcLead: btc && btc < pub ? Math.floor((pub - btc) / 6e4) : null, signers: tsa.filter(x => x[1] < pub).map(x => x[0]) };
+  }).filter(Boolean).sort((a, b) => String(a.r.flagged_at).localeCompare(String(b.r.flagged_at)));
+  if (!rows.length) return;
+  const max = Math.max(...rows.map(x => x.lead)), m = x => x >= 120 ? (x / 60).toFixed(1) + ' h' : x + ' min';
+  const leads = rows.map(x => x.lead).sort((a, b) => a - b), med = leads[Math.floor((leads.length - 1) / 2)];
+  document.getElementById('leadsSum').textContent = `${rows.length} find${rows.length > 1 ? 's' : ''} where a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block) is older than the first public advisory. Longest ${m(max)}, median ${m(med)}. Bar = how long before the advisory the earliest independent proof was made.`;
+  const t = s => new Date(s).toISOString().slice(11, 16);
+  document.getElementById('leads').innerHTML = rows.map(x => {
+    const w = Math.max(2, Math.round(x.lead / max * 78));
+    const tip = `${x.r.ecosystem}:${x.r.name}@${x.r.version}: ${x.best[0]} ${t(x.best[1])} UTC, advisory ${(x.r.osv_ids || []).join(', ')} ${x.coarse ? x.r.earliest_public.slice(0, 10) + ' (date only)' : t(x.pub) + ' UTC'}, lead ${m(x.lead)}`;
+    const how = `${esc(x.signers.join(' + ') || x.best[0])} ${t(x.best[1])} → ${esc((x.r.osv_ids || [])[0] || 'advisory')} ${x.coarse ? 'dated ' + esc(x.r.earliest_public.slice(0, 10)) : t(x.pub)} UTC` + (x.btcLead != null ? ` · Bitcoin block ${esc(proofs[x.r.batch].bitcoin.height)} also earlier (${m(x.btcLead)}; block times are set by miners, so treat small Bitcoin margins as corroboration)` : '');
+    return `<div class="lrow" role="listitem" title="${esc(tip)}"><div class="pk"><a href="proof.html?c=${encodeURIComponent(x.r.commitment)}">${esc(x.r.ecosystem)}:${esc(x.r.name)}@${esc(x.r.version)}</a><br><span class="muted">${fmt(x.r.flagged_at).slice(0, 10)}</span></div>
+      <div class="bar" aria-label="${esc(tip)}"><i style="width:${w}%"></i><span style="left:${w}%">${m(x.lead)}</span></div><div class="how">${how}</div></div>`;
+  }).join('');
+  document.getElementById('leadsWrap').hidden = false;
+}
+
 function stat(value, label) { return `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`; }
 
 async function load() {
@@ -233,6 +276,7 @@ async function load() {
   feed.revealed = [...(feed.revealed || []), ...(feed.reported || []).filter(r => r.liveOsv && !(feed.revealed || []).some(x => x.commitment === r.commitment))];
   feed.reported = (feed.reported || []).filter(r => !r.liveOsv);
   try { hero(); } catch (e) { console.warn('hero', e); }
+  try { leadsTimeline(); } catch (e) { console.warn('leads', e); }
   const provenLeads = (feed.revealed || []).filter(r => provenLead(r) > 0);
   const statHtml = (value, label, extra = '') => `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span>${extra}</div>`;
   document.getElementById('stats').innerHTML = [

@@ -113,7 +113,7 @@ async function main() {
     proofsList.push([who, t]);
   }
   if (pb.bitcoin?.verified) {
-    ev.push({ t: pb.bitcoin.block_time, cls: 'p', what: `Bitcoin block <a href="https://mempool.space/block/${esc(pb.bitcoin.block_hash)}">${esc(pb.bitcoin.height)}</a>`, how: `OpenTimestamps proof <a href="${esc(r.batch)}.ots">.ots</a>, merkle root confirmed by ${esc((pb.bitcoin.verified_by || []).join(' + '))} · <button id="btc">check in Bitcoin now</button> <span id="btcOut"></span>` });
+    ev.push({ t: pb.bitcoin.block_time, cls: 'p', what: `Bitcoin block <a href="https://mempool.space/block/${esc(pb.bitcoin.block_hash)}">${esc(pb.bitcoin.height)}</a>`, how: `block time is set by the miner and can be off by up to about 2 h; OpenTimestamps proof <a href="${esc(r.batch)}.ots">.ots</a>, merkle root confirmed by ${esc((pb.bitcoin.verified_by || []).join(' + '))} · <button id="btc">check in Bitcoin now</button> <span id="btcOut"></span>` });
     proofsList.push(['Bitcoin', pb.bitcoin.block_time]);
   } else if (r.batch) ev.push({ t: null, cls: '', what: 'Bitcoin confirmation pending', how: 'OpenTimestamps calendars usually confirm within a few hours' });
   if (pb.restamped_at) ev.push({ t: pb.restamped_at, cls: 'x', what: 'Batch stamped late', how: 'this batch got no proof when it was written (all calendars failed); its proofs date from this moment' });
