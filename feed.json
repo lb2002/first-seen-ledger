@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T21:42:00.900Z",
+ "updated": "2026-12-17T21:44:17.218Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 93408,
-  "judged": 4045,
-  "flagged": 34,
+  "scanned": 93477,
+  "judged": 4051,
+  "flagged": 35,
   "retracted": 179,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 33,
@@ -17,30 +17,30 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 62525,
+    "checked": 62594,
     "byEcosystem": {
-     "npm": 42642,
-     "pypi": 6861,
-     "huggingface": 3704,
-     "crates": 7659,
-     "rubygems": 952,
-     "openvsx": 707
+     "npm": 42685,
+     "pypi": 6874,
+     "huggingface": 3705,
+     "crates": 7669,
+     "rubygems": 953,
+     "openvsx": 708
     },
-    "judgedByAI": 2867,
+    "judgedByAI": 2873,
     "medianSecondsUploadToVerdict": 29,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 84408,
-   "metaScore2": 48473,
-   "strongStaticRule": 369,
+   "scanned": 84477,
+   "metaScore2": 48485,
+   "strongStaticRule": 372,
    "registryFact": 61,
-   "judged": 3511,
-   "blockDecisionsBeforeGate": 1284,
+   "judged": 3517,
+   "blockDecisionsBeforeGate": 1285,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 68,
+   "ledger": 69,
    "confirmed": 19,
    "retracted": 179
   }
@@ -164,6 +164,14 @@
    "category": "dep_confusion_probe",
    "commitment": "2192740c2768e221dbb9dd5e04f60f2c2bae36d50246ccded4aa0d85db3773dc",
    "batch": "commitments/2026-12-17/214158.txt",
+   "reported": null
+  },
+  {
+   "id": "66c2a7d8460c9f0dd5d595f15f58620461b2a95e2ebda4f4b7774ace4e5b022f",
+   "at": "2026-12-17T21:42:24.582Z",
+   "category": "exfiltration",
+   "commitment": "ecf30d8e91c4faee8ecf52fd2da6d1fcb0c275c73b513bfc1d4950c65884eb89",
+   "batch": "commitments/2026-12-17/214400.txt",
    "reported": null
   }
  ],
