@@ -1,15 +1,15 @@
 {
  "version": 1,
- "updated": "2026-12-17T22:03:53.739Z",
+ "updated": "2026-12-17T22:10:06.167Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 94157,
-  "judged": 4096,
-  "flagged": 35,
-  "retracted": 180,
+  "scanned": 94401,
+  "judged": 4103,
+  "flagged": 34,
+  "retracted": 181,
   "retractedBeforeGate": 146,
-  "retractedAfterGate": 34,
+  "retractedAfterGate": 35,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 19,
   "medianLeadHours": 1,
@@ -17,32 +17,32 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 63326,
+    "checked": 63570,
     "byEcosystem": {
-     "npm": 43140,
-     "pypi": 6982,
-     "huggingface": 3737,
-     "crates": 7776,
-     "rubygems": 975,
-     "openvsx": 716
+     "npm": 43292,
+     "pypi": 7008,
+     "huggingface": 3757,
+     "crates": 7813,
+     "rubygems": 981,
+     "openvsx": 719
     },
-    "judgedByAI": 2923,
-    "medianSecondsUploadToVerdict": 30,
+    "judgedByAI": 2930,
+    "medianSecondsUploadToVerdict": 29,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 85157,
-   "metaScore2": 48584,
-   "strongStaticRule": 375,
+   "scanned": 85401,
+   "metaScore2": 48601,
+   "strongStaticRule": 376,
    "registryFact": 61,
-   "judged": 3562,
+   "judged": 3569,
    "blockDecisionsBeforeGate": 1286,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 70,
    "confirmed": 19,
-   "retracted": 180
+   "retracted": 181
   }
  },
  "flags": [
@@ -156,14 +156,6 @@
    "category": "dep_confusion_probe",
    "commitment": "2192740c2768e221dbb9dd5e04f60f2c2bae36d50246ccded4aa0d85db3773dc",
    "batch": "commitments/2026-12-17/214158.txt",
-   "reported": null
-  },
-  {
-   "id": "66c2a7d8460c9f0dd5d595f15f58620461b2a95e2ebda4f4b7774ace4e5b022f",
-   "at": "2026-12-17T21:42:24.582Z",
-   "category": "exfiltration",
-   "commitment": "ecf30d8e91c4faee8ecf52fd2da6d1fcb0c275c73b513bfc1d4950c65884eb89",
-   "batch": "commitments/2026-12-17/214400.txt",
    "reported": null
   },
   {
