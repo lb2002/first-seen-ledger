@@ -1,0 +1,564 @@
+{
+ "version": 1,
+ "updated": "2026-12-17T19:13:48.162Z",
+ "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
+ "stats": {
+  "since": "2026-12-16T13:29:41.828Z",
+  "scanned": 88440,
+  "judged": 3615,
+  "flagged": 50,
+  "retracted": 152,
+  "retractedBeforeGate": 146,
+  "retractedAfterGate": 6,
+  "gateSince": "2026-12-16T17:30:00Z",
+  "confirmed": 16,
+  "medianLeadHours": 0.9,
+  "reportsFiledByUs": 9,
+  "unstampedConfirmed": 4,
+  "funnel": {
+   "countedSince": null,
+   "scanned": 79440,
+   "metaScore2": 47905,
+   "strongStaticRule": 319,
+   "registryFact": 60,
+   "judged": 3081,
+   "blockDecisionsBeforeGate": 1267,
+   "alreadyRemovedByRegistry": 41927,
+   "ledger": 57,
+   "confirmed": 16,
+   "retracted": 152
+  }
+ },
+ "flags": [
+  {
+   "id": "71cd5b3e631b19b8bed5c0659df44127ae0cd27d0433ece3a3735e41bbdad41c",
+   "at": "2026-12-16T19:35:50.375Z",
+   "category": "other",
+   "commitment": "ef0c4ca5a0ca3c96e94dbb0b2882ec3518dd4c47fa4ec3bed57c0161cc07e98c",
+   "batch": "commitments/2026-12-16/194413.txt",
+   "reported": null
+  },
+  {
+   "id": "0ddcaa383b492b883bf5744e1e74fe2c672e50a9a4c3476501aab4f5728e0912",
+   "at": "2026-12-16T19:56:02.311Z",
+   "category": "remote_payload",
+   "commitment": "ff31b87cddd56b8eeb4199e07c4fff2766fd7b27c98b8db23626ecccb71c3766",
+   "batch": "commitments/2026-12-17/042657.txt",
+   "reported": null
+  },
+  {
+   "id": "1cf2e3afd78790d5c824a5abef77137c3331847af5e70a25a4b7cddae05cf5f3",
+   "at": "2026-12-16T20:11:28.266Z",
+   "category": "exfiltration",
+   "commitment": "e2b67bb47f112b4260c62c398fc322009efedb4d86b6fc9cf85491d809c1743a",
+   "batch": "commitments/2026-12-16/201706.txt",
+   "reported": null
+  },
+  {
+   "id": "b286573c3d54592da1f23e5de51e2045d8fd5bd3fd5dfd57daac4836c416082f",
+   "at": "2026-12-17T01:50:48.593Z",
+   "category": "other",
+   "commitment": "808eea259ef3a0db245dfa597da4312903c9de4f92ace7c6196e4c361cb78d19",
+   "batch": "commitments/2026-12-17/015708.txt",
+   "reported": null
+  },
+  {
+   "id": "4c1291027227119362bab66e511278e5f801ec7fe1622447aac8d8f073edf6d7",
+   "at": "2026-12-17T01:50:48.753Z",
+   "category": "remote_payload",
+   "commitment": "0d8800557a0010bea04118771c24825865f71951cea90583b981879d2e4ebacf",
+   "batch": "commitments/2026-12-17/015708.txt",
+   "reported": null
+  },
+  {
+   "id": "7d48de75202b396eacd2bf8857afcafd1ca96279cd081aeb6e6b3c982a984aa2",
+   "at": "2026-12-17T02:42:45.668Z",
+   "category": "remote_payload",
+   "commitment": "5d18940588eba8e3fb51dbad3ae1ce6a2f1ba88dee221396bf38a841bc1e9619",
+   "batch": "commitments/2026-12-17/024502.txt",
+   "reported": null
+  },
+  {
+   "id": "7c43ff51613608f148e51fe4e30d6771bdd72ff8d064047cb7103ed301f0c0d3",
+   "at": "2026-12-17T06:41:10.977Z",
+   "category": "remote_payload",
+   "commitment": "58dc620b5096690594d822c93843dc2c67f18a9b4deddf2a1af4bfcd985e48b5",
+   "batch": "commitments/2026-12-17/064447.txt",
+   "reported": null
+  },
+  {
+   "id": "0f900ff0bf578aaf244b4649dbbf32f49175840f2af2379358cfbddcb3ef6a1f",
+   "at": "2026-12-17T07:07:11.966Z",
+   "category": "none",
+   "commitment": "43a7c17a95f69718d822394e61ee936318245c0227b7d28cc7ac8f31ce7b4a35",
+   "batch": "commitments/2026-12-17/071754.txt",
+   "reported": null
+  },
+  {
+   "id": "bb8687a14ed9f3384fcd120f40043bd7a4e3fb36db484fb95d7d18719a08a226",
+   "at": "2026-12-17T07:07:11.848Z",
+   "category": "remote_payload",
+   "commitment": "5fc69f98394d7eacfbcbb8214771206534a1c0ce8eea2314bc11cceb612507f6",
+   "batch": "commitments/2026-12-17/071754.txt",
+   "reported": null
+  },
+  {
+   "id": "eb2203b9ec3bc6a870b540a22ce40d975d3bc6060d92c4b0fdab5fcf1f3bcc02",
+   "at": "2026-12-17T09:55:40.118Z",
+   "category": "remote_payload",
+   "commitment": "dcec0679ef2695dadca50fd18590d46e3efb8664a5d4a2f39d216515217d8e73",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "reported": null
+  },
+  {
+   "id": "744a21840dc895a6fc4c6493c10ced7da5c28f0970b875d0d6fcd90eeb4507d2",
+   "at": "2026-12-17T11:47:41.493Z",
+   "category": "remote_payload",
+   "commitment": "63e640308b4064cd9e2a15360984facd649145d987ed43d4eb2673f1592eedcb",
+   "batch": "commitments/2026-12-17/115553.txt",
+   "reported": null
+  },
+  {
+   "id": "ff3dc2d349412906856b70f403b3259b038cba5a176b5e3b76ac52ca2a1b943b",
+   "at": "2026-12-17T12:13:54.692Z",
+   "category": "remote_payload",
+   "commitment": "ce74b8ba128243ce7a3da588d2197a91bba7a5d5f03a177cceff1118f0e7e1c5",
+   "batch": "commitments/2026-12-17/122143.txt",
+   "reported": null
+  },
+  {
+   "id": "a3db0a4ba9f4d9db2501eeae3fe469affabd5239c2742a60cceea3eebacd7057",
+   "at": "2026-12-17T13:16:34.690Z",
+   "category": "remote_payload",
+   "commitment": "9d22dce2429c51ce1c56b18df51544dd3c460cfc623ed17947e5d7a6c5b8ff0b",
+   "batch": "commitments/2026-12-17/132046.txt",
+   "reported": null
+  },
+  {
+   "id": "ae09922a559895afe584851e29fd00e5ff3bf32a316efc6e08fc7fd708abc8dd",
+   "at": "2026-12-17T15:01:46.663Z",
+   "category": "none",
+   "commitment": "a0ea1fbfde86006ee1b9336a836a456e192b7af2d2fe6bf3ecbca5c076c8f26b",
+   "batch": "commitments/2026-12-17/151229.txt",
+   "reported": null
+  },
+  {
+   "id": "e551b03a5c010c2d8eae19cbe607eb9d950477da4a9f69087d1eae2e8821f343",
+   "at": "2026-12-17T15:06:13.247Z",
+   "category": "none",
+   "commitment": "acf563da32b25abf677c35e35fe028fc06cbdc81ef19c91d1fb30bd7e0745b53",
+   "batch": "commitments/2026-12-17/151229.txt",
+   "reported": null
+  },
+  {
+   "id": "02ae6fc8d7bbd7b4e17aa76161087608df5337a7310cc87bdb62c4e0e0bdf3f2",
+   "at": "2026-12-17T15:31:05.919Z",
+   "category": "none",
+   "commitment": "7d3978dd35fd5aa78c59e5660960a076eb2e6c2cbb10a3c0a2ceffa91c410a4b",
+   "batch": "commitments/2026-12-17/154544.txt",
+   "reported": null
+  },
+  {
+   "id": "a3a5f4245d72a7611adb55180b8d50600679f3560c1ecfaeb6d1114af82a2b43",
+   "at": "2026-12-17T16:47:08.389Z",
+   "category": "remote_payload",
+   "commitment": "6177debe80304edcc565f092f72b3de4ab8877de3c185c566550af671d177a3a",
+   "batch": "commitments/2026-12-17/164910.txt",
+   "reported": null
+  },
+  {
+   "id": "241908018a85ed6afc1d38996fb3227579cddae524e7627fac0ddd41024fb4d6",
+   "at": "2026-12-17T16:47:24.610Z",
+   "category": "remote_payload",
+   "commitment": "a5c4628450d8fb7983e540efc930d3ee0f25d1ec2fefca84116320f8999a1a58",
+   "batch": "commitments/2026-12-17/164910.txt",
+   "reported": null
+  },
+  {
+   "id": "be8670677ff538a91be4affa0bd9f95cf0925e3b8b0c9e60fd9b0ab64c0f4e96",
+   "at": "2026-12-17T17:13:51.055Z",
+   "category": "exfiltration",
+   "commitment": "78b7e93121df2e4fa1b21dde44abf77f1466b3b4b439c4f3793e8eecb70ec0f6",
+   "batch": "commitments/2026-12-17/171510.txt",
+   "reported": null
+  },
+  {
+   "id": "189d40107a23ddb3234d78eadd428d0107e9b8e55251c5e215e1597d3a1fbb55",
+   "at": "2026-12-17T17:38:17.711Z",
+   "category": "none",
+   "commitment": "a9c304ea7a33d1eba3813c5abddb2e447d959f349a5d28794bbcc8d238bc3e1e",
+   "batch": "commitments/2026-12-17/173922.txt",
+   "reported": null
+  },
+  {
+   "id": "86da39e16741a7b03f60e9728835e73730f0509d143c95ce3c887526462ec587",
+   "at": "2026-12-17T18:08:35.189Z",
+   "category": "exfiltration",
+   "commitment": "63e2069cb844625c971a1739224196d00e8eeffb6e460d57aa2ecf8e2de12691",
+   "batch": "commitments/2026-12-17/180931.txt",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1976"
+  },
+  {
+   "id": "654ee212fafd4e9fdfa92d14cde742dd15d3d22029ff1b717dee6fed461e6564",
+   "at": "2026-12-17T18:21:53.564Z",
+   "category": "exfiltration",
+   "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
+   "batch": "commitments/2026-12-17/182237.txt",
+   "reported": "https://github.com/ossf/malicious-packages/pull/1977"
+  },
+  {
+   "id": "efd208be3171dbe7a8589381a5903681e3cc136e5521e324c612b3bd6edbd100",
+   "at": "2026-12-17T18:24:26.434Z",
+   "category": "remote_payload",
+   "commitment": "8f72cc5154bfc9701de23fdecc4730d09dbf4330dc01339f163bc98af6f64834",
+   "batch": "commitments/2026-12-17/182515.txt",
+   "reported": null
+  },
+  {
+   "id": "fd2ec830f6def719bc71896c742862db38bbfe6a2f21cf6b6c2f04d628b29002",
+   "at": "2026-12-17T18:47:37.764Z",
+   "category": "remote_payload",
+   "commitment": "2c94852f2dda3347d5f820841531922df830ce939ae087ec12450447f1ea0630",
+   "batch": "commitments/2026-12-17/184819.txt",
+   "reported": null
+  },
+  {
+   "id": "5df5b36da587565c14dd9a533990c7aab15d44f7f394b62ffcec08682a467efe",
+   "at": "2026-12-17T18:47:56.770Z",
+   "category": "remote_payload",
+   "commitment": "2b4de806e05d0512de63724cd9e4722a89c1d350b58e5e4cfa969fec15ec5892",
+   "batch": "commitments/2026-12-17/185031.txt",
+   "reported": null
+  },
+  {
+   "id": "7d6c14a3bddda38fffe3d3a0967fce8d2b1aec11d91dbbc628f955b5d5422893",
+   "at": "2026-12-17T18:48:13.542Z",
+   "category": "remote_payload",
+   "commitment": "b4960e0c24f27f527c3fc7b6b49ae6886aab056007e865af9d700af387bbbda8",
+   "batch": "commitments/2026-12-17/185031.txt",
+   "reported": null
+  },
+  {
+   "id": "2de9450a9005c01e2604c6dd662c20efc548b298178b3df5b835b19a53d8ef15",
+   "at": "2026-12-17T18:48:49.123Z",
+   "category": "remote_payload",
+   "commitment": "513fb7b0eca6a35acf4fbcb6262c47c41796b7b0d1e5f02d926e35d293a326a7",
+   "batch": "commitments/2026-12-17/185031.txt",
+   "reported": null
+  },
+  {
+   "id": "27008a92b7547d1fa5a0082267e451b56b6e9d3c2b3ef63d44f84563f4a2cfe9",
+   "at": "2026-12-17T18:52:04.278Z",
+   "category": "remote_payload",
+   "commitment": "dacc6782216f0b3b50adf89167d159e29b5a9bc5ffde5d61fd815c3354127ec5",
+   "batch": "commitments/2026-12-17/185256.txt",
+   "reported": null
+  },
+  {
+   "id": "d4ff19541c9f79b04b1c0da2fb9394465affc8baa70fb475809d48c2d1b1c424",
+   "at": "2026-12-17T19:02:25.089Z",
+   "category": "remote_payload",
+   "commitment": "301ad5eb026965bb0cac78a8000aa7b8b4639966d6b46677c40a5a7b95d1951a",
+   "batch": "commitments/2026-12-17/190258.txt",
+   "reported": null
+  },
+  {
+   "id": "f3719ec7ce2e9d028e37c4549f0edc331dc4f6c71e93aad2fca1fd0b5febf323",
+   "at": "2026-12-17T19:02:50.498Z",
+   "category": "remote_payload",
+   "commitment": "332d6ad21cc9b89d1a29c14efe5eafd35ddf86f435dad266e7049abcaac4868a",
+   "batch": "commitments/2026-12-17/190422.txt",
+   "reported": null
+  },
+  {
+   "id": "33efa511ccc2eae610982b4bf34a10ed3129ab61d3f6d55924a4c15d85a2ae90",
+   "at": "2026-12-17T19:03:33.651Z",
+   "category": "remote_payload",
+   "commitment": "dff4c929af3c0cdcbe1c79a7dd4d0f8a20e4d31f18921695b39191812c654e25",
+   "batch": "commitments/2026-12-17/190530.txt",
+   "reported": null
+  },
+  {
+   "id": "51385c26488a63df38d843f26997c678a51e82c0e2841839b7b0c5da11306e6d",
+   "at": "2026-12-17T19:03:33.652Z",
+   "category": "remote_payload",
+   "commitment": "5f4098cffd2f354cc95019f3bcfa500acf033286f2f98059dab5499850890b36",
+   "batch": "commitments/2026-12-17/190530.txt",
+   "reported": null
+  },
+  {
+   "id": "83baf10a90cce4e8f03d49496adfb14d2a6c7ecb3f094a81d1dd14f67308d972",
+   "at": "2026-12-17T19:04:41.546Z",
+   "category": "remote_payload",
+   "commitment": "b2f57794b100a37ee9fce4ea4e65fe3e589aabc68d4d49d75867ad544aa45ca0",
+   "batch": "commitments/2026-12-17/190530.txt",
+   "reported": null
+  },
+  {
+   "id": "c65ad89d8f7bf431fabb4ab4c9ae36c5b91e0b77f464865e9155f7079aa73572",
+   "at": "2026-12-17T19:12:13.955Z",
+   "category": "none",
+   "commitment": "d311ed1dc7c52004f23af3a5335b0ef76ac14c9d3efda096c559f0c41157d3e8",
+   "batch": "commitments/2026-12-17/191334.txt",
+   "reported": null
+  }
+ ],
+ "revealed": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev99",
+   "version": "0.0.1",
+   "flagged_at": "2026-12-16T19:00:54.987Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21934"
+   ],
+   "earliest_public": "2026-12-16T20:23:36Z",
+   "lead_hours": 1.4,
+   "commitment": "4085be04af3256462d6fa29cd259e4fa72de79bf60df1f0b8e6d5e2d3ef34c96",
+   "batch": "commitments/2026-12-16/190658.txt",
+   "salt": "e184e075dbb24f42a13204e85c81c15b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:00:54.987Z\",\"package\":\"pyhrev99\",\"verdict\":\"malicious\",\"version\":\"0.0.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev100",
+   "version": "0.0.1",
+   "flagged_at": "2026-12-16T19:06:58.777Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21932"
+   ],
+   "earliest_public": "2026-12-16T20:23:54Z",
+   "lead_hours": 1.3,
+   "commitment": "3c25eb013fcebcde0f5bb40b0dadc41bfa72e7baec037ab7efa6ccb725fc4d93",
+   "batch": null,
+   "salt": "67795e2aff1fa2e9e98c18db0754aaf9",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:06:58.777Z\",\"package\":\"pyhrev100\",\"verdict\":\"malicious\",\"version\":\"0.0.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.1",
+   "flagged_at": "2026-12-16T19:11:31.585Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 1.2,
+   "commitment": "5ef049f9cc779c37f835e725c5d3c763bcc05fa3efb4a95510d59822bc39d1bf",
+   "batch": "commitments/2026-12-16/192101.txt",
+   "salt": "2c09af7a3d2d7d93fe903fa6651f05d6",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:11:31.585Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev102",
+   "version": "0.0.1",
+   "flagged_at": "2026-12-16T19:21:01.919Z",
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-21943"
+   ],
+   "earliest_public": "2026-12-16T20:33:35Z",
+   "lead_hours": 1.2,
+   "commitment": "c0baaaaf7df1287570a39155f1981ce085f4a1ca940e143a90206e94fe3aeb0b",
+   "batch": "commitments/2026-12-16/193319.txt",
+   "salt": "7de0b3e99cb96d02e2ee37b23efbe9c1",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:21:01.919Z\",\"package\":\"pyhrev102\",\"verdict\":\"malicious\",\"version\":\"0.0.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.2",
+   "flagged_at": "2026-12-16T19:25:28.801Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 1,
+   "commitment": "b4124db889e1990bb7cb7e9bb87e75a0bf494d4932d0c26f489db997527a0e3d",
+   "batch": "commitments/2026-12-16/193319.txt",
+   "salt": "2b3713c61a3842eea80a9cb4364ee4da",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:25:28.801Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.2\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.3",
+   "flagged_at": "2026-12-16T19:31:13.573Z",
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.9,
+   "commitment": "6d242e12144276f561212f82f1b37b64a159b4bd37876c63d0fbf225d947f4a8",
+   "batch": "commitments/2026-12-16/193319.txt",
+   "salt": "d5ff5d90de8dce8aca54fe00a854c04e",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:31:13.573Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.3\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.4",
+   "flagged_at": "2026-12-16T19:42:12.720Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.7,
+   "commitment": "fed715ed52779b276f34f0928e79abe7f9d7cfe73b67f19dbd82e056a4485c88",
+   "batch": "commitments/2026-12-16/194413.txt",
+   "salt": "5b8b935df730e9afaf0f402ec7891cc3",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:42:12.720Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.4\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.5",
+   "flagged_at": "2026-12-16T19:45:52.501Z",
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.6,
+   "commitment": "3547cbaf1f64d091887db4059d29222bf219c392a0a789712f085a19082c4d3a",
+   "batch": null,
+   "salt": "75b83e10e17071af37cf79b4d246f143",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:45:52.501Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.5\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.6",
+   "flagged_at": "2026-12-16T19:49:13.432Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.6,
+   "commitment": "b13b44850886a92d3af49880bb934f04764b7fd5e478c8d85e24023a9c617226",
+   "batch": null,
+   "salt": "a397d4e0079134e271878fbb55beea02",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:49:13.432Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.6\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.7",
+   "flagged_at": "2026-12-16T19:55:52.355Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.5,
+   "commitment": "d9be0d1c47d2d354bf5e53a9d42f8dbe66b6b2bf435cff6c44666d45540a2caf",
+   "batch": null,
+   "salt": "14d4c533d27e1866eb4a5c82890fa87c",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:55:52.355Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.7\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev101",
+   "version": "0.0.8",
+   "flagged_at": "2026-12-16T20:09:51.291Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-21933"
+   ],
+   "earliest_public": "2026-12-16T20:23:47Z",
+   "lead_hours": 0.2,
+   "commitment": "58cb359cce79bd54949d46b3a1cd8ade876f962ca09606422e041d4a703fcc0d",
+   "batch": "commitments/2026-12-16/201706.txt",
+   "salt": "b11378334a0590d48fbd67ee4b3a3ace",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T20:09:51.291Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.8\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.594Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0689"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "8e523e17bf2c2fc98b36864688e74f60b8a885ecc6aa86aeb3cd930060893f2e",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "cc50d283f25e0e7c9c6317c15515776f",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.594Z\",\"package\":\"numkeys\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-types",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.595Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0688"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "08bf075cfac4abe186b480298c794c7548b8067e5a2b598eec0656918b90154c",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "67b5b4dd8af182f7a8658cff4c3fc51d",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-types\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-core",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.594Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0690"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "58b50f4a44dd3dbedbf22d38799f9932611a6a045df6383c2fd36db241889947",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "cd960f10f40c8e03a5eb201b9e626f22",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.594Z\",\"package\":\"numkeys-core\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-client",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.595Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0686"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "b8af27dd05e2239b8633e47a7e0f552a0b040affe494b344822c3d21cd8ea6c5",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "08dcb148f54b24628494c610a8df0272",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-client\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-crypto",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.595Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0687"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "ce58b0b651d3dcb28a469a0a27db7d0cfe5f65746689ff50ede87738c14f8b99",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "40be55e6f94937e905d6489421208623",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-crypto\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  }
+ ]
+}
