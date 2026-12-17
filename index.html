@@ -103,7 +103,7 @@ async function load() {
     stat(s.confirmed ?? 0, 'finds confirmed by OSV'),
     stat(s.medianLeadHours != null ? `${s.medianLeadHours} h` : '–', 'median lead before OSV'),
     stat(open, 'open finds (hashed)'),
-    stat(s.retracted ?? 0, 'flags withdrawn as false alarms'),
+    stat(s.retractedAfterGate ?? s.retracted ?? 0, `false alarms withdrawn since the precision gate (${s.retractedBeforeGate ?? 0} more in the first 4 hours, before it)`),
   ].join('');
   document.getElementById('updated').textContent = `Feed updated ${fmt(feed.updated)} UTC, monitor running since ${fmt(s.since)} UTC`;
 
