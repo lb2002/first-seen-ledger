@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-17T16:48:07.812Z",
+ "updated": "2026-12-17T16:55:58.796Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 2,
-  "restamped": 1,
-  "pending": 2,
+  "upgraded": 0,
+  "restamped": 0,
+  "pending": 3,
   "bitcoin": 28,
   "verified": 28,
   "failed": 0,
   "stale": 0,
-  "batches": 30
+  "batches": 31
  },
  "batches": [
   {
@@ -519,6 +519,10 @@
    "batch": "commitments/2026-12-17/151229.txt",
    "sha256": "ae7f14ed18585a757fa7744e19c41025dc2933767661245a301088337a1c9962",
    "created": "2026-12-17T15:12:29.861Z",
+   "tsa": {
+    "digicert": "2026-12-17T16:55:45Z",
+    "sectigo": "2026-12-17T16:55:45Z"
+   },
    "calendars": [
     "https://finney.calendar.eternitywall.com"
    ],
@@ -528,6 +532,10 @@
    "batch": "commitments/2026-12-17/154544.txt",
    "sha256": "1bf64719d5193ada9034503620ff740d019ea2a1e73efd4b65e856b221ea4d47",
    "created": "2026-12-17T15:45:44.142Z",
+   "tsa": {
+    "digicert": "2026-12-17T16:55:47Z",
+    "sectigo": "2026-12-17T16:55:48Z"
+   },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org"
    ],
@@ -543,6 +551,22 @@
     "verified_at": "2026-12-17T16:48:07.812Z"
    },
    "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-17/164910.txt",
+   "sha256": "0e75d17444b26a60a04197b1aa49afc84d0d05507980fe7d522010f7346854b0",
+   "created": "2026-12-17T16:49:10.293Z",
+   "tsa": {
+    "digicert": "2026-12-17T16:55:48Z",
+    "sectigo": "2026-12-17T16:55:52Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
   }
  ]
 }
