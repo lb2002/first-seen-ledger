@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-17T21:39:58.562Z",
+ "updated": "2026-12-17T21:48:56.205Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 0,
+  "upgraded": 1,
   "restamped": 0,
-  "pending": 4,
-  "bitcoin": 47,
-  "verified": 47,
+  "pending": 5,
+  "bitcoin": 48,
+  "verified": 48,
   "failed": 0,
   "stale": 0,
-  "batches": 51
+  "batches": 53
  },
  "batches": [
   {
@@ -537,7 +537,18 @@
    "calendars": [
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 980586,
+    "block_time": "2026-12-17T20:55:39.000Z",
+    "block_hash": "000000000000000000014c929854db705e001a584d944bee51d7d0abe998aa35",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-17T21:48:51.286Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2026-12-17/154544.txt",
@@ -1085,6 +1096,35 @@
     "https://bob.btc.calendar.opentimestamps.org",
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-17/214158.txt",
+   "sha256": "07b2df6e67f6cba9f8253152561533c5f9511ac6851c10b23a0f1f4dbaa84538",
+   "created": "2026-12-17T21:41:58.704Z",
+   "tsa": {
+    "digicert": "2026-12-17T21:41:58Z",
+    "sectigo": "2026-12-17T21:41:58Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-17/214400.txt",
+   "sha256": "36664964b883f86aa4a13e02c36a851638773f449b92b0090765ec01beeed7d6",
+   "created": "2026-12-17T21:44:00.950Z",
+   "tsa": {
+    "digicert": "2026-12-17T21:44:05Z",
+    "sectigo": "2026-12-17T21:44:05Z"
+   },
+   "calendars": [
+    "https://bob.btc.calendar.opentimestamps.org"
    ],
    "status": "pending"
   }
