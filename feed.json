@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:45:44.602Z",
+ "updated": "2026-12-17T20:01:43.002Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 89387,
-  "judged": 3701,
+  "scanned": 90086,
+  "judged": 3733,
   "flagged": 46,
   "retracted": 162,
   "retractedBeforeGate": 146,
@@ -17,27 +17,27 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 507,
+    "checked": 59187,
     "byEcosystem": {
-     "npm": 291,
-     "crates": 75,
-     "huggingface": 32,
-     "rubygems": 6,
-     "pypi": 95,
-     "openvsx": 8
+     "npm": 40881,
+     "pypi": 6374,
+     "huggingface": 3477,
+     "crates": 7214,
+     "rubygems": 586,
+     "openvsx": 655
     },
-    "judgedByAI": 47,
-    "medianSecondsUploadToVerdict": 32,
-    "sample": 500
+    "judgedByAI": 2555,
+    "medianSecondsUploadToVerdict": 31,
+    "sample": 1184
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 80387,
-   "metaScore2": 47989,
-   "strongStaticRule": 341,
+   "scanned": 81086,
+   "metaScore2": 48068,
+   "strongStaticRule": 343,
    "registryFact": 60,
-   "judged": 3167,
+   "judged": 3199,
    "blockDecisionsBeforeGate": 1273,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 63,
@@ -285,6 +285,50 @@
    "commitment": "e96dafa477d1d5ecd7918265135c4187ca9f617b0f98aad3e81ff4e3a13f9ee8",
    "batch": "commitments/2026-12-17/194536.txt",
    "reported": null
+  }
+ ],
+ "reported": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev200",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-17T18:08:22.688Z",
+   "flagged_at": "2026-12-17T18:08:35.189Z",
+   "category": "exfiltration",
+   "report_url": "https://github.com/ossf/malicious-packages/pull/1976",
+   "reported_at": null,
+   "commitment": "63e2069cb844625c971a1739224196d00e8eeffb6e460d57aa2ecf8e2de12691",
+   "batch": "commitments/2026-12-17/180931.txt",
+   "salt": "a367743666bdaa6394893a3be1cd10f6",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T18:08:35.189Z\",\"package\":\"pyhrev200\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev201",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-17T18:21:44.884Z",
+   "flagged_at": "2026-12-17T18:21:53.564Z",
+   "category": "exfiltration",
+   "report_url": "https://github.com/ossf/malicious-packages/pull/1977",
+   "reported_at": null,
+   "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
+   "batch": "commitments/2026-12-17/182237.txt",
+   "salt": "9d5b1d6aca0c5ba67bb48b7e5060ba46",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T18:21:53.564Z\",\"package\":\"pyhrev201\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pysyshelper201",
+   "version": "1.0.4",
+   "uploaded_at": null,
+   "flagged_at": "2026-12-17T19:13:51.232Z",
+   "category": "backdoor",
+   "report_url": "https://github.com/ossf/malicious-packages/pull/1978",
+   "reported_at": "2026-12-17T19:15:20.411Z",
+   "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
+   "batch": "commitments/2026-12-17/191448.txt",
+   "salt": "99aa921b3651beda7a8662931abeccbb",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T19:13:51.232Z\",\"package\":\"pysyshelper201\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
   }
  ],
  "revealed": [
