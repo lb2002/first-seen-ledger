@@ -36,7 +36,7 @@
   <p class="how">Green dots are independent proofs: a Bitcoin block (merkle root checked at two explorers) or a timestamp signed by DigiCert or Sectigo. Our own clock is shown in grey and proves nothing by itself.</p>
   <pre id="cmd"></pre>
 </main>
-<script src="ots-browser.js"></script>
+<script src="ots-browser.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

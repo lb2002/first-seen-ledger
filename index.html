@@ -64,6 +64,41 @@
     <th>Flagged (UTC)</th><th>Category</th><th>Commitment</th><th>Bitcoin timestamp</th>
   </tr></thead><tbody></tbody></table></div>
 
+<section id="try">
+  <h2>Check a package</h2>
+  <p class="muted">Same engine as the Jira and Bitbucket apps. Only the name and version are sent.</p>
+  <form id="fs-form" class="check">
+    <select id="fs-eco"><option value="npm">npm</option><option value="pypi">PyPI</option><option value="crates">crates.io</option><option value="rubygems">RubyGems</option><option value="openvsx">Open VSX</option></select>
+    <input id="fs-name" placeholder="package, e.g. left-pad" required style="flex:1;min-width:12rem">
+    <input id="fs-ver" placeholder="version (latest)" style="width:9rem">
+    <button type="submit">Check</button>
+  </form>
+  <p style="font-size:.9em">Examples: <a href="#" data-n="f0-errors" data-v="3.1.0">f0-errors 3.1.0</a> (real malware) · <a href="#" data-n="left-pad" data-v="1.3.0">left-pad 1.3.0</a> (clean)</p>
+  <div id="fs-out" aria-live="polite"></div>
+</section>
+<script>
+(() => {
+  const URL_ = 'https://40876ed7-60aa-4523-b5e8-397bf15fd809.hello.atlassian-dev.net/x1/0mhfA3d88BIC00C9ypTyMmcQjO0';
+  const $ = id => document.getElementById(id), out = $('fs-out');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const color = { block: '#c9372c', warn: '#b65c02', pass: '#1f845a' };
+  async function check(eco, name, version) {
+    out.innerHTML = '<p>Reading the package code (new packages take up to 20 seconds)…</p>';
+    const q = new URLSearchParams({ op: 'check', eco, name }); if (version) q.set('version', version);
+    try {
+      const r = await fetch(`${URL_}?${q}`), j = await r.json();
+      if (!r.ok) { out.innerHTML = `<p>${esc(j.error || 'HTTP ' + r.status)}</p>`; return; }
+      out.innerHTML = `<p><strong style="color:${color[j.decision] || '#333'};text-transform:uppercase">${esc(j.decision)}</strong> <code>${esc(j.package)}</code></p>
+        <p>${esc(j.headline)}</p>
+        ${(j.evidence || []).length ? '<ul>' + j.evidence.map(e => `<li><code>${esc(e.file)}:${esc(e.line)}</code> ${esc(e.why)}</li>`).join('') + '</ul>' : ''}
+        <p style="font-size:.85em;color:#666">${j.ai_reviewed ? 'Reviewed by Claude; every cited line was checked against the real archive.' : esc(j.note || '')}</p>`;
+    } catch (e) { out.innerHTML = `<p>Could not reach the check service (${esc(e.message)}). Try <code>npx first-seen</code>.</p>`; }
+  }
+  $('fs-form').addEventListener('submit', e => { e.preventDefault(); check($('fs-eco').value, $('fs-name').value.trim(), $('fs-ver').value.trim()); });
+  document.querySelectorAll('#try a[data-n]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('fs-eco').value = 'npm'; $('fs-name').value = a.dataset.n; $('fs-ver').value = a.dataset.v; check('npm', a.dataset.n, a.dataset.v); }));
+})();
+</script>
+
   <h2>Is my package on the list?</h2>
   <p class="muted">First the browser hashes the name and looks it up in the public feed (nothing is sent). Then you can run a full First Seen check of that version: registry facts, code rules, OSV and, within a daily budget, the AI review.</p>
   <div class="check">
@@ -86,7 +121,7 @@
 
   <footer>Data: <a href="feed.json">feed.json</a> · <a href="proofs.json">proofs.json</a> · <a href="verify.mjs">verify.mjs</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/revealed">revealed records</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/commitments">commitment batches</a> · Code: MIT · <span id="updated"></span></footer>
 </main>
-<script src="ots-browser.js"></script>
+<script src="ots-browser.js?v=2"></script>
 <script>
 const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').slice(0, 16) : '–';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
