@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-17T20:15:49.634Z",
+ "updated": "2026-12-17T20:37:04.264Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 90648,
-  "judged": 3792,
+  "scanned": 91224,
+  "judged": 3888,
   "flagged": 43,
   "retracted": 166,
   "retractedBeforeGate": 146,
@@ -17,28 +17,28 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 59759,
+    "checked": 60335,
     "byEcosystem": {
-     "npm": 41189,
-     "pypi": 6439,
-     "huggingface": 3497,
-     "crates": 7283,
-     "rubygems": 688,
-     "openvsx": 663
+     "npm": 41538,
+     "pypi": 6495,
+     "huggingface": 3568,
+     "crates": 7323,
+     "rubygems": 746,
+     "openvsx": 665
     },
-    "judgedByAI": 2614,
-    "medianSecondsUploadToVerdict": 31,
-    "sample": 1738
+    "judgedByAI": 2710,
+    "medianSecondsUploadToVerdict": 37,
+    "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 81648,
-   "metaScore2": 48127,
-   "strongStaticRule": 345,
+   "scanned": 82224,
+   "metaScore2": 48251,
+   "strongStaticRule": 349,
    "registryFact": 60,
-   "judged": 3258,
-   "blockDecisionsBeforeGate": 1276,
+   "judged": 3354,
+   "blockDecisionsBeforeGate": 1281,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 64,
    "confirmed": 16,
