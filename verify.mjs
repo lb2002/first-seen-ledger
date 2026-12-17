@@ -307,6 +307,21 @@ async function osvPublished(ids) {
   return reached ? { t: first, coarse } : null;
 }
 
+// Live OSV lookup by package/version for finds that have no advisory id in the ledger yet (e.g. ones we reported).
+const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
+async function osvLookup(line) {
+  const ecosystem = OSV_ECO[line.ecosystem]; if (!ecosystem) return null;
+  for (let k = 1; k <= 2; k++) {
+    try {
+      const r = await fetch('https://api.osv.dev/v1/query', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ package: { ecosystem, name: line.package }, version: line.version }) });
+      if (!r.ok) continue;
+      const vs = ((await r.json()).vulns || []).filter(v => /^(MAL-|RUSTSEC-)/.test(v.id));
+      return vs.map(v => ({ id: v.id, credits: (v.credits || []).map(c => c.name).filter(Boolean) }));
+    } catch {}
+  }
+  return null;
+}
+
 async function batchFor(digest) {
   // Batches are listed in proofs.json; fall back to the feed's batch field.
   const proofs = JSON.parse((await get('proofs.json')) || '{"batches":[]}').batches.map(b => b.batch);
@@ -352,7 +367,8 @@ async function findings(filter) {
 
 async function main() {
   const arg = process.argv[2];
-  if (!arg) { console.log('usage: node verify.mjs <package> | --all | --batches'); process.exit(1); }
+  if (!arg || arg === '--help' || arg === '-h') { console.log('usage: node verify.mjs <package | eco:package | package@version> | --all | --batches\nChecks First Seen ledger proofs against Bitcoin (two explorers), RFC 3161 tokens (DigiCert, Sectigo) and OSV, without trusting First Seen.'); process.exit(arg ? 0 : 1); }
+  if (arg.startsWith('-') && !['--all', '--batches'].includes(arg)) { console.log(`unknown option ${arg}; try --help`); process.exit(1); }
   if (arg === '--batches') {
     const p = JSON.parse((await get('proofs.json')) || 'null');
     if (!p) { console.log('proofs.json not published yet'); process.exit(1); }
@@ -378,6 +394,14 @@ async function main() {
     if (v.ots.ok) { console.log(`OK   Bitcoin: block ${v.ots.height} (${v.ots.blockHash.slice(0, 16)}...) mined ${v.ots.time}, merkle root confirmed by ${v.ots.explorers.filter(e => e.match).map(e => new URL(e.api).host).join(' + ')}${v.ots.partial ? ' (the other explorer was unreachable: run again for a two-explorer check)' : ''}`); proven.push(['Bitcoin block', v.ots.time]); }
     else console.log(`${/pending|unreachable/.test(v.ots.reason) ? 'WAIT' : 'FAIL'} Bitcoin: ${v.ots.reason}${v.calendars?.length ? ` (stamped at ${v.calendars.join(', ')})` : ''}`);
     for (const [n, t] of Object.entries(v.tsa)) { console.log(`${t.matches ? 'OK  ' : 'FAIL'} RFC 3161 ${n}: ${t.time}, ${t.sig}`); if (t.matches && !/FAILED/.test(t.sig)) proven.push([`${n} TSA`, t.time]); }
+    if (!(r.osv_ids || []).length) {
+      const found = await osvLookup(line);
+      if (found?.length) {
+        r.osv_ids = found.map(f => f.id);
+        const cr = [...new Set(found.flatMap(f => f.credits))];
+        console.log(`     found live in OSV: ${r.osv_ids.join(', ')}${cr.length ? ` (credited to ${cr.join(', ')})` : ''}${r.reported ? `; our own report was ${r.reported}` : ''}`);
+      } else if (found === null && r.reported) console.log('     api.osv.dev unreachable: cannot tell whether an advisory exists yet, run again later');
+    }
     if (r.reported && !(r.osv_ids || []).length) {
       console.log(`     not in OSV yet; our public report ${r.reported}${r.reported_at ? ` filed ${r.reported_at}` : ''}`);
       for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}; the lead is measured once an advisory appears`);
@@ -388,7 +412,7 @@ async function main() {
     const pub = o?.t || r.earliest_public;
     if (pub) {
       console.log(`     OSV ${(r.osv_ids || []).join(', ')} published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub} ${o ? '(live from api.osv.dev)' : '(api.osv.dev unreachable: value copied from the ledger)'}`);
-      for (const [what, t] of proven) { const h = Number(hrs(t, pub)); console.log(h > 0 ? `AHEAD ${what} proves the flag existed ${h} h before the OSV advisory${o?.coarse ? ' (before the advisory date began)' : ''}` : o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${-h} h after the OSV advisory (proves existence, not the lead)`); }
+      for (const [what, t] of proven) { const h = Number(hrs(t, pub)); console.log(h > 0 ? `AHEAD ${what} proves the flag existed ${h} h (${Math.floor((Date.parse(pub) - Date.parse(t)) / 6e4)} min) before the OSV advisory${o?.coarse ? ' (before the advisory date began)' : ''}` : o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${-h} h after the OSV advisory (proves existence, not the lead)`); }
     }
     if (!proven.length) failures++;
   }
