@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-17T18:36:21.264Z",
+ "updated": "2026-12-17T18:41:10.552Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 87225,
-  "judged": 3513,
+  "scanned": 87396,
+  "judged": 3524,
   "flagged": 39,
   "retracted": 152,
   "retractedBeforeGate": 146,
@@ -17,11 +17,11 @@
   "unstampedConfirmed": 4,
   "funnel": {
    "countedSince": null,
-   "scanned": 78225,
-   "metaScore2": 47780,
-   "strongStaticRule": 304,
+   "scanned": 78396,
+   "metaScore2": 47802,
+   "strongStaticRule": 305,
    "registryFact": 46,
-   "judged": 2979,
+   "judged": 2990,
    "blockDecisionsBeforeGate": 1261,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 46,
@@ -244,7 +244,7 @@
    "category": "exfiltration",
    "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
    "batch": "commitments/2026-12-17/182237.txt",
-   "reported": null
+   "reported": "https://github.com/ossf/malicious-packages/pull/1977"
   },
   {
    "id": "efd208be3171dbe7a8589381a5903681e3cc136e5521e324c612b3bd6edbd100",
