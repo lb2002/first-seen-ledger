@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:43:36.884Z",
+ "updated": "2026-12-17T19:45:44.553Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 89316,
-  "judged": 3691,
-  "flagged": 44,
+  "scanned": 89387,
+  "judged": 3701,
+  "flagged": 46,
   "retracted": 162,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 16,
@@ -17,30 +17,30 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 436,
+    "checked": 507,
     "byEcosystem": {
-     "npm": 250,
-     "crates": 69,
-     "huggingface": 22,
+     "npm": 291,
+     "crates": 75,
+     "huggingface": 32,
      "rubygems": 6,
-     "pypi": 81,
+     "pypi": 95,
      "openvsx": 8
     },
-    "judgedByAI": 37,
+    "judgedByAI": 47,
     "medianSecondsUploadToVerdict": 32,
-    "sample": 430
+    "sample": 500
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 80316,
-   "metaScore2": 47982,
-   "strongStaticRule": 335,
+   "scanned": 80387,
+   "metaScore2": 47989,
+   "strongStaticRule": 341,
    "registryFact": 60,
-   "judged": 3157,
-   "blockDecisionsBeforeGate": 1271,
+   "judged": 3167,
+   "blockDecisionsBeforeGate": 1273,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 61,
+   "ledger": 63,
    "confirmed": 16,
    "retracted": 162
   }
@@ -268,6 +268,22 @@
    "category": "remote_payload",
    "commitment": "502cd29a288d6a3f5a55ba6317ed9340e96fad741a81b74240c130461114a9d8",
    "batch": "commitments/2026-12-17/194318.txt",
+   "reported": null
+  },
+  {
+   "id": "0eb6ee40dc18a5edbb4d3ff4f949fbdf9546109d77416643f7b8355121a4e9b2",
+   "at": "2026-12-17T19:43:56.341Z",
+   "category": "remote_payload",
+   "commitment": "7a0074d60a29069351c7951db53843a9d3712fa03377fd7fa159992803397417",
+   "batch": "commitments/2026-12-17/194536.txt",
+   "reported": null
+  },
+  {
+   "id": "a51b41768b94e33de98165eae4373bdb5503b3123697fcc87fb491c3b7a1ff11",
+   "at": "2026-12-17T19:43:56.341Z",
+   "category": "credential_theft",
+   "commitment": "e96dafa477d1d5ecd7918265135c4187ca9f617b0f98aad3e81ff4e3a13f9ee8",
+   "batch": "commitments/2026-12-17/194536.txt",
    "reported": null
   }
  ],
