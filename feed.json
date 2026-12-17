@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T20:10:12.145Z",
+ "updated": "2026-12-17T20:15:49.547Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 90439,
-  "judged": 3769,
-  "flagged": 42,
+  "scanned": 90648,
+  "judged": 3792,
+  "flagged": 43,
   "retracted": 166,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 20,
@@ -17,30 +17,30 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 59550,
+    "checked": 59759,
     "byEcosystem": {
-     "npm": 41063,
-     "pypi": 6412,
-     "huggingface": 3488,
-     "crates": 7266,
-     "rubygems": 660,
-     "openvsx": 661
+     "npm": 41189,
+     "pypi": 6439,
+     "huggingface": 3497,
+     "crates": 7283,
+     "rubygems": 688,
+     "openvsx": 663
     },
-    "judgedByAI": 2591,
+    "judgedByAI": 2614,
     "medianSecondsUploadToVerdict": 31,
-    "sample": 1530
+    "sample": 1738
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 81439,
-   "metaScore2": 48089,
-   "strongStaticRule": 344,
+   "scanned": 81648,
+   "metaScore2": 48127,
+   "strongStaticRule": 345,
    "registryFact": 60,
-   "judged": 3235,
-   "blockDecisionsBeforeGate": 1273,
+   "judged": 3258,
+   "blockDecisionsBeforeGate": 1276,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 63,
+   "ledger": 64,
    "confirmed": 16,
    "retracted": 166
   }
@@ -252,6 +252,14 @@
    "category": "credential_theft",
    "commitment": "e96dafa477d1d5ecd7918265135c4187ca9f617b0f98aad3e81ff4e3a13f9ee8",
    "batch": "commitments/2026-12-17/194536.txt",
+   "reported": null
+  },
+  {
+   "id": "a40b436d5dda3d061a1ae37c172af09f5c6d4ef2fc22b7148cf0093a4c42bf55",
+   "at": "2026-12-17T20:14:33.471Z",
+   "category": "remote_payload",
+   "commitment": "068b831db6c9df14482ea8dfe1dc151b5017d279cb66772b2997f90b47fcfb40",
+   "batch": "commitments/2026-12-17/201538.txt",
    "reported": null
   }
  ],
