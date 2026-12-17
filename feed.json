@@ -1,31 +1,31 @@
 {
  "version": 1,
- "updated": "2026-12-17T18:53:11.527Z",
+ "updated": "2026-12-17T18:54:48.860Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 87787,
-  "judged": 3564,
+  "scanned": 87829,
+  "judged": 3570,
   "flagged": 44,
   "retracted": 152,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 6,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 11,
+  "confirmed": 16,
   "medianLeadHours": 0.9,
   "reportsFiledByUs": 9,
   "unstampedConfirmed": 4,
   "funnel": {
    "countedSince": null,
-   "scanned": 78787,
-   "metaScore2": 47845,
+   "scanned": 78829,
+   "metaScore2": 47853,
    "strongStaticRule": 309,
    "registryFact": 52,
-   "judged": 3030,
+   "judged": 3036,
    "blockDecisionsBeforeGate": 1265,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 51,
-   "confirmed": 11,
+   "confirmed": 16,
    "retracted": 152
   }
  },
@@ -100,46 +100,6 @@
    "category": "remote_payload",
    "commitment": "5fc69f98394d7eacfbcbb8214771206534a1c0ce8eea2314bc11cceb612507f6",
    "batch": "commitments/2026-12-17/071754.txt",
-   "reported": null
-  },
-  {
-   "id": "c2f55ac5f2e868a131e53c9d59d7598429df151763e78a0c817494a35ff3dff1",
-   "at": "2026-12-17T09:51:41.594Z",
-   "category": "exfiltration",
-   "commitment": "8e523e17bf2c2fc98b36864688e74f60b8a885ecc6aa86aeb3cd930060893f2e",
-   "batch": "commitments/2026-12-17/095808.txt",
-   "reported": null
-  },
-  {
-   "id": "4bd938f1f4a8db2f8eabbe6f308f23c2d674ef0ebdfe8066d8af293795808473",
-   "at": "2026-12-17T09:51:41.595Z",
-   "category": "exfiltration",
-   "commitment": "08bf075cfac4abe186b480298c794c7548b8067e5a2b598eec0656918b90154c",
-   "batch": "commitments/2026-12-17/095808.txt",
-   "reported": null
-  },
-  {
-   "id": "82084f0235255d98d3b3d16587ef0a1f8bbc9816457b489882fd84e17d0c25c1",
-   "at": "2026-12-17T09:51:41.594Z",
-   "category": "exfiltration",
-   "commitment": "58b50f4a44dd3dbedbf22d38799f9932611a6a045df6383c2fd36db241889947",
-   "batch": "commitments/2026-12-17/095808.txt",
-   "reported": null
-  },
-  {
-   "id": "d2cbd6353a49134a0b05a4168edf17082807312e34fccb57185d25cabef98c83",
-   "at": "2026-12-17T09:51:41.595Z",
-   "category": "exfiltration",
-   "commitment": "b8af27dd05e2239b8633e47a7e0f552a0b040affe494b344822c3d21cd8ea6c5",
-   "batch": "commitments/2026-12-17/095808.txt",
-   "reported": null
-  },
-  {
-   "id": "08248d44dcea59b50f80ff39d575b704d9f21366181ab1d561f36336d919f94a",
-   "at": "2026-12-17T09:51:41.595Z",
-   "category": "exfiltration",
-   "commitment": "ce58b0b651d3dcb28a469a0a27db7d0cfe5f65746689ff50ede87738c14f8b99",
-   "batch": "commitments/2026-12-17/095808.txt",
    "reported": null
   },
   {
@@ -471,6 +431,86 @@
    "batch": "commitments/2026-12-16/201706.txt",
    "salt": "b11378334a0590d48fbd67ee4b3a3ace",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T20:09:51.291Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.8\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.594Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0689"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "8e523e17bf2c2fc98b36864688e74f60b8a885ecc6aa86aeb3cd930060893f2e",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "cc50d283f25e0e7c9c6317c15515776f",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.594Z\",\"package\":\"numkeys\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-types",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.595Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0688"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "08bf075cfac4abe186b480298c794c7548b8067e5a2b598eec0656918b90154c",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "67b5b4dd8af182f7a8658cff4c3fc51d",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-types\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-core",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.594Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0690"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "58b50f4a44dd3dbedbf22d38799f9932611a6a045df6383c2fd36db241889947",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "cd960f10f40c8e03a5eb201b9e626f22",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.594Z\",\"package\":\"numkeys-core\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-client",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.595Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0686"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "b8af27dd05e2239b8633e47a7e0f552a0b040affe494b344822c3d21cd8ea6c5",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "08dcb148f54b24628494c610a8df0272",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-client\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "ecosystem": "crates",
+   "name": "numkeys-crypto",
+   "version": "1.1.0",
+   "flagged_at": "2026-12-17T09:51:41.595Z",
+   "category": "exfiltration",
+   "osv_ids": [
+    "RUSTSEC-2026-0687"
+   ],
+   "earliest_public": "2026-12-17T12:00:00Z",
+   "lead_hours": null,
+   "commitment": "ce58b0b651d3dcb28a469a0a27db7d0cfe5f65746689ff50ede87738c14f8b99",
+   "batch": "commitments/2026-12-17/095808.txt",
+   "salt": "40be55e6f94937e905d6489421208623",
+   "line": "{\"ecosystem\":\"crates\",\"flagged_at\":\"2026-12-17T09:51:41.595Z\",\"package\":\"numkeys-crypto\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
   }
  ]
 }
