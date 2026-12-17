@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-17T19:03:22.454Z",
+ "updated": "2026-12-17T19:04:30.852Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 88128,
-  "judged": 3586,
-  "flagged": 46,
+  "scanned": 88171,
+  "judged": 3588,
+  "flagged": 47,
   "retracted": 152,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 6,
@@ -17,14 +17,14 @@
   "unstampedConfirmed": 4,
   "funnel": {
    "countedSince": null,
-   "scanned": 79128,
-   "metaScore2": 47877,
+   "scanned": 79171,
+   "metaScore2": 47881,
    "strongStaticRule": 311,
-   "registryFact": 54,
-   "judged": 3052,
-   "blockDecisionsBeforeGate": 1265,
+   "registryFact": 55,
+   "judged": 3054,
+   "blockDecisionsBeforeGate": 1266,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 53,
+   "ledger": 54,
    "confirmed": 16,
    "retracted": 152
   }
@@ -267,6 +267,14 @@
    "at": "2026-12-17T19:02:50.498Z",
    "category": "remote_payload",
    "commitment": "332d6ad21cc9b89d1a29c14efe5eafd35ddf86f435dad266e7049abcaac4868a",
+   "batch": "commitments/2026-12-17/190422.txt",
+   "reported": null
+  },
+  {
+   "id": "33efa511ccc2eae610982b4bf34a10ed3129ab61d3f6d55924a4c15d85a2ae90",
+   "at": "2026-12-17T19:03:33.651Z",
+   "category": "remote_payload",
+   "commitment": "dff4c929af3c0cdcbe1c79a7dd4d0f8a20e4d31f18921695b39191812c654e25",
    "batch": null,
    "reported": null
   }
