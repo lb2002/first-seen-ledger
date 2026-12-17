@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Seen: confirmed malware finds</title>
+<link rel="icon" href="assets/first-seen-logo-144.png">
+<style>
+  :root { --bg:#fbfbfa; --fg:#1c1d1f; --muted:#6b6f76; --line:#e4e4e1; --card:#fff; --accent:#0b6e4f; --warn:#a15c00; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141517; --fg:#ececea; --muted:#9a9ea6; --line:#2a2c30; --card:#1b1c1f; --accent:#4cc79a; --warn:#e0a24a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display:flex; gap:16px; align-items:center; }
+  header img { width:56px; height:56px; border-radius:12px; }
+  h1 { font-size: 26px; margin:0; }
+  h2 { font-size: 18px; margin: 36px 0 8px; }
+  p.lead { color:var(--muted); margin: 4px 0 0; max-width: 760px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:24px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat b { display:block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .stat span { color:var(--muted); font-size: 13px; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { border-bottom:0; }
+  td.num { text-align:right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code, .mono { font-family: var(--mono); font-size: 12.5px; }
+  a { color: var(--accent); }
+  .ok { color: var(--accent); font-weight:600; }
+  .warn { color: var(--warn); }
+  .muted { color: var(--muted); }
+  .scroll { overflow-x:auto; }
+  .check { display:flex; gap:8px; flex-wrap: wrap; margin-top: 8px; }
+  .check select, .check input, .check button { font: inherit; padding: 8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); }
+  .check input { flex: 1 1 260px; }
+  .check button { background: var(--accent); color: #fff; border-color: var(--accent); cursor:pointer; }
+  #checkOut { margin-top: 10px; min-height: 1.5em; }
+  ul.notes { color: var(--muted); padding-left: 18px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="assets/first-seen-logo-144.png" alt="">
+    <div>
+      <h1>First Seen: malware found before the advisories</h1>
+      <p class="lead">First Seen watches new releases on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face. When it finds malware, it publishes a salted hash first and timestamps it in Bitcoin. The package name is shown here only after OSV confirms the find, so no author is accused by mistake.</p>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Confirmed finds</h2>
+  <p class="muted" id="confirmedLead">Loading…</p>
+  <div class="scroll"><table id="confirmed"><thead><tr>
+    <th>Package</th><th>Flagged by First Seen (UTC)</th><th>First public advisory (UTC)</th><th class="num">Lead</th><th>Advisory</th><th>Proof</th>
+  </tr></thead><tbody></tbody></table></div>
+
+  <h2>Open finds (hashed until confirmed)</h2>
+  <p class="muted">These packages passed the ledger gate but have no public advisory yet. Each row is a salted hash; the name is revealed once OSV confirms it.</p>
+  <div class="scroll"><table id="open"><thead><tr>
+    <th>Flagged (UTC)</th><th>Category</th><th>Commitment</th><th>Bitcoin timestamp</th>
+  </tr></thead><tbody></tbody></table></div>
+
+  <h2>Is my package on the list?</h2>
+  <p class="muted">The check runs in your browser: it hashes the name and looks it up in the public feed. Nothing is sent anywhere.</p>
+  <div class="check">
+    <select id="eco"><option>npm</option><option>pypi</option><option>crates</option><option>rubygems</option><option>openvsx</option><option>huggingface</option></select>
+    <input id="pkg" placeholder="name@version, e.g. left-pad@1.3.0" autocomplete="off">
+    <button id="go">Check</button>
+  </div>
+  <div id="checkOut"></div>
+
+  <h2>How to read this page</h2>
+  <ul class="notes">
+    <li><b>Lead</b> = time between First Seen's flag and the first public advisory in OSV.</li>
+    <li><b>Proof</b>: click <i>verify</i> to recompute sha256(salt + record) in your browser and compare it with the commitment. The batch file holds that commitment; its <code>.ots</code> file is the OpenTimestamps proof in Bitcoin (check it at <a href="https://opentimestamps.org">opentimestamps.org</a>).</li>
+    <li>Some early finds have <b>no Bitcoin stamp</b>: a monitor restart dropped them before their hourly batch. They are marked as such.</li>
+    <li>Reports to OpenSSF that we filed ourselves are counted separately. OSV entries can come from other researchers too.</li>
+  </ul>
+
+  <footer>Data: <a href="feed.json">feed.json</a> · <a href="revealed/">revealed records</a> · <a href="commitments/">commitment batches</a> · Code: MIT · <span id="updated"></span></footer>
+</main>
+<script>
+const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').slice(0, 16) : '–';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const fromHex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+async function sha256(bytes) { return hex(await crypto.subtle.digest('SHA-256', bytes)); }
+let feed;
+
+function stat(value, label) { return `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`; }
+
+async function load() {
+  feed = await (await fetch('feed.json', { cache: 'no-store' })).json();
+  const s = feed.stats || {};
+  const open = (feed.flags || []).length;
+  document.getElementById('stats').innerHTML = [
+    stat((s.scanned ?? 0).toLocaleString('en'), 'releases scanned'),
+    stat((s.judged ?? 0).toLocaleString('en'), 'reviewed by the AI judge'),
+    stat(s.confirmed ?? 0, 'finds confirmed by OSV'),
+    stat(s.medianLeadHours != null ? `${s.medianLeadHours} h` : '–', 'median lead before OSV'),
+    stat(open, 'open finds (hashed)'),
+    stat(s.retracted ?? 0, 'flags withdrawn as false alarms'),
+  ].join('');
+  document.getElementById('updated').textContent = `Feed updated ${fmt(feed.updated)} UTC, monitor running since ${fmt(s.since)} UTC`;
+
+  const rev = [...(feed.revealed || [])].sort((a, b) => String(b.flagged_at).localeCompare(String(a.flagged_at)));
+  document.getElementById('confirmedLead').textContent = rev.length
+    ? `${rev.length} releases flagged before any public advisory and later confirmed as malware by OSV.`
+    : 'No confirmed finds yet.';
+  const tb = document.querySelector('#confirmed tbody');
+  tb.innerHTML = rev.map((r, i) => {
+    const ids = (r.osv_ids || []).map(id => `<a href="https://osv.dev/vulnerability/${encodeURIComponent(id)}">${esc(id)}</a>`).join(', ') || '–';
+    const stamp = r.batch ? `<a href="${esc(r.batch)}">batch</a> · <a href="${esc(r.batch)}.ots">.ots</a>` : '<span class="warn">no Bitcoin stamp</span>';
+    return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td>
+      <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${fmt(r.earliest_public)}</td>
+      <td class="num">${r.lead_hours != null ? esc(r.lead_hours) + ' h' : '–'}</td><td>${ids}</td>
+      <td>${stamp}<br><a href="#" data-i="${i}" class="verify">verify</a> <span id="v${i}"></span></td></tr>`;
+  }).join('');
+  tb.querySelectorAll('a.verify').forEach(a => a.addEventListener('click', async e => {
+    e.preventDefault();
+    const r = rev[+a.dataset.i], out = document.getElementById('v' + a.dataset.i);
+    try {
+      const salt = fromHex(r.salt), line = new TextEncoder().encode(r.line);
+      const buf = new Uint8Array(salt.length + line.length); buf.set(salt); buf.set(line, salt.length);
+      const h = await sha256(buf);
+      out.innerHTML = h === r.commitment ? '<span class="ok">✓ matches</span>' : '<span class="warn">✗ mismatch</span>';
+    } catch { out.textContent = 'cannot verify'; }
+  }));
+
+  const flags = [...(feed.flags || [])].sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  document.querySelector('#open tbody').innerHTML = flags.length ? flags.map(f => `<tr><td class="mono">${fmt(f.at)}</td><td>${esc(f.category || '')}</td>
+    <td class="mono" title="${esc(f.commitment)}">${esc(String(f.commitment).slice(0, 16))}…</td>
+    <td>${f.batch ? `<a href="${esc(f.batch)}.ots">stamped</a>` : '<span class="muted">waiting for the next hourly batch</span>'}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="muted">No open finds right now.</td></tr>';
+}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const out = document.getElementById('checkOut');
+  const eco = document.getElementById('eco').value, raw = document.getElementById('pkg').value.trim();
+  const at = raw.lastIndexOf('@');
+  if (at <= 0) { out.textContent = 'Please type name@version.'; return; }
+  const name = raw.slice(0, at), version = raw.slice(at + 1);
+  const id = await sha256(new TextEncoder().encode(`first-seen:v1:${eco}:${name}@${version}`));
+  const r = (feed.revealed || []).find(x => x.ecosystem === eco && x.name === name && x.version === version);
+  if (r) out.innerHTML = `<span class="warn"><b>Confirmed malware.</b></span> Flagged ${fmt(r.flagged_at)} UTC, advisory ${esc((r.osv_ids || []).join(', '))}. Remove it.`;
+  else if ((feed.flags || []).some(f => f.id === id)) out.innerHTML = '<span class="warn"><b>Open First Seen find.</b></span> Not yet confirmed by OSV. Do not install it until it is resolved.';
+  else out.innerHTML = '<span class="ok">Not on the list.</span> <span class="muted">That only means First Seen has no find for this exact version; for a full check run <code>npx first-seen</code> or the Jira/Bitbucket app.</span>';
+});
+document.getElementById('pkg').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
+load().catch(e => { document.getElementById('confirmedLead').textContent = 'Could not load feed.json: ' + e.message; });
+</script>
+</body>
+</html>
