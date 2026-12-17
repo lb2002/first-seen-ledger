@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-17T22:29:00.117Z",
+ "updated": "2026-12-17T22:39:12.667Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 95069,
-  "judged": 4150,
+  "scanned": 95423,
+  "judged": 4164,
   "flagged": 36,
   "retracted": 181,
   "retractedBeforeGate": 146,
@@ -17,27 +17,27 @@
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 64250,
+    "checked": 64604,
     "byEcosystem": {
-     "npm": 43718,
-     "pypi": 7101,
-     "huggingface": 3811,
-     "crates": 7906,
-     "rubygems": 988,
-     "openvsx": 726
+     "npm": 43942,
+     "pypi": 7147,
+     "huggingface": 3838,
+     "crates": 7952,
+     "rubygems": 993,
+     "openvsx": 732
     },
-    "judgedByAI": 2977,
-    "medianSecondsUploadToVerdict": 27,
+    "judgedByAI": 2991,
+    "medianSecondsUploadToVerdict": 26,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 86069,
-   "metaScore2": 48693,
-   "strongStaticRule": 382,
-   "registryFact": 61,
-   "judged": 3616,
+   "scanned": 86423,
+   "metaScore2": 48782,
+   "strongStaticRule": 384,
+   "registryFact": 63,
+   "judged": 3630,
    "blockDecisionsBeforeGate": 1288,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 72,
