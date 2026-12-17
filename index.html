@@ -169,7 +169,13 @@ async function load() {
     const ahead = t => t && pub ? (Date.parse(t) < pub ? ` <span class="ok">(${((pub - Date.parse(t)) / 36e5).toFixed(1)} h before OSV)</span>` : ` <span class="muted">(after OSV)</span>`) : '';
     const btc = pb?.bitcoin?.verified ? `Bitcoin block <a href="https://mempool.space/block/${esc(pb.bitcoin.block_hash)}">${esc(pb.bitcoin.height)}</a>, ${fmt(pb.bitcoin.block_time)}${ahead(pb.bitcoin.block_time)}` : pb ? '<span class="muted">Bitcoin confirmation pending</span>' : '';
     const tsaTimes = pb?.tsa ? Object.entries(pb.tsa).map(([n, t]) => `${esc(n)} ${fmt(t)}${ahead(t)}`).join('<br>') : '';
-    const stamp = r.batch ? `${btc}${tsaTimes ? '<br>RFC 3161: ' + tsaTimes : ''}<br><a href="${esc(r.batch)}">batch</a> · <a href="${esc(r.batch)}.ots">.ots</a> · <a href="#" data-i="${i}" class="vbtc">check in Bitcoin</a> <span id="b${i}"></span>` : '<span class="warn">no time proof</span> <span class="muted">(dropped by a restart before its batch)</span>';
+    // A lead counts as proven only if an independent timestamp (Bitcoin block verified at two explorers, or a signed
+    // RFC 3161 token from DigiCert/Sectigo) is earlier than the first public advisory.
+    const proofTimes = [pb?.bitcoin?.verified && ['Bitcoin', pb.bitcoin.block_time], ...Object.entries(pb?.tsa || {}).map(([n, t]) => [n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n, t])].filter(x => x && x[1]);
+    const best = proofTimes.sort((a, b) => Date.parse(a[1]) - Date.parse(b[1]))[0];
+    const provenMin = best && pub ? Math.floor((pub - Date.parse(best[1])) / 6e4) : null;
+    const proven = provenMin > 0 ? `<div class="ok"><b>Lead proven: ${provenMin >= 120 ? (provenMin / 60).toFixed(1) + ' h' : provenMin + ' min'} before OSV</b> (${esc(best[0])} timestamp)</div>` : (proofTimes.length ? '<div class="muted">Existence proven, lead not proven (proof time is after the advisory)</div>' : '');
+    const stamp = r.batch ? `${proven}${btc}${tsaTimes ? '<br>RFC 3161: ' + tsaTimes : ''}<br><a href="${esc(r.batch)}">batch</a> · <a href="${esc(r.batch)}.ots">.ots</a> · <a href="#" data-i="${i}" class="vbtc">check in Bitcoin</a> <span id="b${i}"></span>` : '<span class="warn">no time proof</span> <span class="muted">(dropped by a restart before its batch)</span>';
     return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td>
       <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${fmt(r.earliest_public)}</td>
       <td class="num">${r.lead_hours != null ? esc(r.lead_hours) + ' h' : '–'}</td><td>${ids}</td>
