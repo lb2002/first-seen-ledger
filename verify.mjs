@@ -238,17 +238,20 @@ export function inspect(tsr, digest) {
 }
 
 /** Ask each TSA for a token; returns { name: Buffer } for the ones that granted it. */
-export async function timestamp(data, { tsas = TSAS, fetchImpl = fetch, timeout = 15000 } = {}) {
+export async function timestamp(data, { tsas = TSAS, fetchImpl = fetch, timeout = 15000, tries = 3 } = {}) {
   const { digest, der: body } = request(data);
   const out = {}, errors = [];
   await Promise.all(Object.entries(tsas).map(async ([name, url]) => {
-    try {
+    for (let k = 1; k <= tries; k++) try {
       const r = await fetchImpl(url, { method: 'POST', body, headers: { 'Content-Type': 'application/timestamp-query', Accept: 'application/timestamp-reply' }, signal: AbortSignal.timeout(timeout), redirect: 'follow' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const tsr = Buffer.from(await r.arrayBuffer()), info = inspect(tsr, digest);
       if (!info.granted || !info.matches || !info.genTime) throw new Error(`token rejected (status ${info.status})`);
-      out[name] = tsr;
-    } catch (e) { errors.push(`${name}: ${e.message}`); }
+      out[name] = tsr; return;
+    } catch (e) {
+      if (k === tries) errors.push(`${name}: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ''}`);
+      else await new Promise(r => setTimeout(r, 2000 * k));
+    }
   }));
   return { tokens: out, errors };
 }
@@ -280,7 +283,7 @@ function opensslVerify(data, tsr) {
     if (!ca) return 'not checked (no CA bundle found)';
     execFileSync('openssl', ['ts', '-verify', '-data', join(d, 'b'), '-in', join(d, 't'), '-CAfile', ca], { stdio: 'pipe' });
     return 'signature verified by openssl';
-  } catch (e) { return e.code === 'ENOENT' ? 'signature not checked (openssl not installed)' : `signature check FAILED: ${String(e.stderr || e.message).trim().split('\n')[0]}`; }
+  } catch (e) { return e.code === 'ENOENT' ? 'signature not checked (openssl not installed)' : `signature check FAILED: ${String(e.stdout || '').trim().split('\n').pop() || String(e.stderr || e.message).trim().split('\n').pop()}`; }
 }
 
 async function osvPublished(ids) {
@@ -299,7 +302,9 @@ async function batchFor(digest) {
   const proofs = JSON.parse((await get('proofs.json')) || '{"batches":[]}').batches.map(b => b.batch);
   const feed = JSON.parse((await get('feed.json')) || '{}');
   const hint = [...(feed.revealed || []), ...(feed.flags || [])].find(f => f.commitment === digest)?.batch;
-  for (const rel of [hint, ...proofs].filter(Boolean)) {
+  // Inside a clone, also scan every batch file, so a batch newer than the last hourly proofs.json is found too.
+  const scanned = local ? readdirSync('commitments').flatMap(d => readdirSync(join('commitments', d)).filter(f => f.endsWith('.txt')).map(f => `commitments/${d}/${f}`)) : [];
+  for (const rel of [...new Set([hint, ...proofs, ...scanned].filter(Boolean))]) {
     const text = await get(rel); if (text && text.split('\n').includes(digest)) return { rel, text };
   }
   return null;
@@ -356,7 +361,7 @@ async function main() {
     const v = await checkBatch(b.rel, b.text);
     const proven = [];
     if (v.ots.ok) { console.log(`OK   Bitcoin: block ${v.ots.height} (${v.ots.blockHash.slice(0, 16)}...) mined ${v.ots.time}, merkle root confirmed by ${v.ots.explorers.map(e => new URL(e.api).host).join(' + ')}`); proven.push(['Bitcoin block', v.ots.time]); }
-    else console.log(`WAIT Bitcoin: ${v.ots.reason}${v.calendars?.length ? ` (stamped at ${v.calendars.join(', ')})` : ''}`);
+    else console.log(`${/pending|unreachable/.test(v.ots.reason) ? 'WAIT' : 'FAIL'} Bitcoin: ${v.ots.reason}${v.calendars?.length ? ` (stamped at ${v.calendars.join(', ')})` : ''}`);
     for (const [n, t] of Object.entries(v.tsa)) { console.log(`${t.matches ? 'OK  ' : 'FAIL'} RFC 3161 ${n}: ${t.time}, ${t.sig}`); if (t.matches && !/FAILED/.test(t.sig)) proven.push([`${n} TSA`, t.time]); }
     const pub = await osvPublished(r.osv_ids) || r.earliest_public;
     if (pub) {
