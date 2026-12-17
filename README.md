@@ -10,6 +10,12 @@ moment it is raised; the package name is revealed only after OSV confirms the fi
 timeline, recomputes the commitment in your browser, and *check in Bitcoin now* asks two block explorers live.
 It says **Lead proven** only when an independent timestamp is earlier than the first public advisory.
 
+**Every proof at once, no install:** [verify.html](https://lb2002.github.io/first-seen-ledger/verify.html?run) checks all
+published finds in your browser: commitment hash and batch, both RFC 3161 tokens (CMS signature and certificate
+chain up to the DigiCert Trusted Root G4 / USERTrust RSA root keys, via WebCrypto), Bitcoin at two explorers, and the
+advisory time live from OSV. Validity periods and revocation of the TSA certificates are checked only by `verify.mjs`
+(openssl).
+
 **From a terminal (Node 18+, nothing to install):**
 
 ```sh

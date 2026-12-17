@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Seen: verify every proof in your browser</title>
+<link rel="icon" href="assets/first-seen-logo-144.png">
+<meta property="og:title" content="First Seen: verify every proof in your browser">
+<meta property="og:description" content="One click checks every published First Seen find: hash, batch, DigiCert and Sectigo signatures up to their root keys, Bitcoin at two explorers, and the OSV advisory time.">
+<style>
+  :root { --bg:#fbfbfa; --fg:#1c1d1f; --muted:#6b6f76; --line:#e4e4e1; --card:#fff; --accent:#0b6e4f; --warn:#a15c00; --bad:#b3261e; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141517; --fg:#ececea; --muted:#9a9ea6; --line:#2a2c30; --card:#1b1c1f; --accent:#4cc79a; --warn:#e0a24a; --bad:#f2827a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  p.lead { color:var(--muted); margin: 0 0 16px; max-width: 800px; }
+  button { font: inherit; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.6; cursor: default; }
+  #summary { margin: 16px 0; padding: 12px 16px; border-radius: 10px; border:1px solid var(--line); background: var(--card); font-size: 16px; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { border-bottom:0; }
+  .ok { color: var(--accent); font-weight:600; } .warn { color: var(--warn); } .bad { color: var(--bad); font-weight:600; } .muted { color: var(--muted); }
+  .scroll { overflow-x:auto; }
+  code { font-family: var(--mono); font-size: 12.5px; }
+  ul { color: var(--muted); padding-left: 18px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">← all finds</a>
+  <h1>Verify every proof in your browser</h1>
+  <p class="lead">No install, no Node. This page downloads the public ledger from this repository and checks every published find itself. It trusts nothing First Seen says: hashes are recomputed here, signatures are checked with your browser's crypto, Bitcoin blocks come from two public explorers and advisory times come live from OSV.</p>
+  <button id="run">Check all proofs</button> <span class="muted" id="prog"></span>
+  <div id="summary" hidden></div>
+  <div class="scroll"><table id="t" hidden><thead><tr>
+    <th>Find</th><th>Hash in batch</th><th>DigiCert</th><th>Sectigo</th><th>Bitcoin</th><th>Advisory (live)</th><th>Result</th>
+  </tr></thead><tbody></tbody></table></div>
+  <h2 style="font-size:17px;margin-top:28px">What each column checks</h2>
+  <ul>
+    <li><b>Hash in batch</b>: sha256(salt ‖ finding) equals the published commitment, and that commitment is a line of the batch file.</li>
+    <li><b>DigiCert / Sectigo</b>: the RFC 3161 token is for exactly this batch file, its CMS signature verifies, and the certificate chain inside it verifies up to a root key copied from the OS trust store (DigiCert Trusted Root G4, USERTrust RSA CA). Validity periods and revocation are not checked here; <code>openssl ts -verify</code> in <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">verify.mjs</a> does that.</li>
+    <li><b>Bitcoin</b>: the OpenTimestamps proof leads to a block whose merkle root mempool.space and blockstream.info both report. Block times are set by miners and can be off by about 2 h, so they count as corroboration.</li>
+    <li><b>Result</b>: "lead proven" only if an independent timestamp is older than the first public advisory. Date-only advisories (RustSec) count from 00:00 UTC.</li>
+  </ul>
+  <p class="muted">Same checks from a terminal: <code>curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs &amp;&amp; node verify.mjs --all</code></p>
+</main>
+<script src="ots-browser.js?v=2"></script>
+<script src="tsa-browser.js?v=1"></script>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hm = t => t ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') : '–';
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
+const m = x => x >= 120 ? (x / 60).toFixed(1) + ' h' : x + ' min';
+const fetchBuf = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return new Uint8Array(await r.arrayBuffer()); };
+async function osv(r) {
+  let ids = r.osv_ids || [];
+  if (!ids.length && OSV_ECO[r.ecosystem]) {
+    const j = await (await fetch('https://api.osv.dev/v1/query', { method: 'POST', body: JSON.stringify({ package: { ecosystem: OSV_ECO[r.ecosystem], name: r.name }, version: r.version }) })).json();
+    ids = (j.vulns || []).map(v => v.id).filter(id => /^(MAL-|RUSTSEC-)/.test(id));
+  }
+  const out = [];
+  for (const id of ids) { const j = await (await fetch(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`)).json(); const coarse = /^RUSTSEC-/.test(id) || /T(00|12):00:00(\.0+)?Z$/.test(j.published || ''); out.push({ id, t: coarse ? j.published.slice(0, 10) + 'T00:00:00Z' : j.published, coarse }); }
+  return out.sort((a, b) => a.t.localeCompare(b.t));
+}
+document.getElementById('run').addEventListener('click', async () => {
+  const btn = document.getElementById('run'), prog = document.getElementById('prog'), tb = document.querySelector('#t tbody');
+  btn.disabled = true; tb.innerHTML = ''; document.getElementById('t').hidden = false;
+  const feed = await (await fetch('feed.json', { cache: 'no-store' })).json();
+  const rows = [...(feed.revealed || []), ...(feed.reported || [])].sort((a, b) => String(b.flagged_at).localeCompare(String(a.flagged_at)));
+  const batchCache = {};
+  const tally = { n: rows.length, hash: 0, tsa: 0, btc: 0, lead: 0, fail: 0, leads: [] };
+  for (const [i, r] of rows.entries()) {
+    prog.textContent = `checking ${i + 1} of ${rows.length}…`;
+    const cells = { hash: '', dc: '', sc: '', btc: '', adv: '', res: '' };
+    let proofs = [], bad = false;
+    try {
+      const salt = Uint8Array.from(r.salt.match(/../g), x => parseInt(x, 16)), line = new TextEncoder().encode(r.line);
+      const buf = new Uint8Array(salt.length + line.length); buf.set(salt); buf.set(line, salt.length);
+      const hashOk = hex(await crypto.subtle.digest('SHA-256', buf)) === r.commitment;
+      if (!r.batch) { cells.hash = hashOk ? '<span class="warn">hash ✓, never stamped</span>' : '<span class="bad">✗ hash</span>'; }
+      else {
+        const b = batchCache[r.batch] ||= await (async () => {
+          const data = await fetchBuf(r.batch), out = { data, tsa: {} };
+          for (const n of ['digicert', 'sectigo']) { try { out.tsa[n] = await TSA.verify(await fetchBuf(`${r.batch}.${n}.tsr`), data); } catch (e) { out.tsa[n] = { missing: true, why: e.message }; } }
+          try { out.btc = await OTS.verify(await fetchBuf(r.batch + '.ots'), data); } catch (e) { out.btc = { ok: false, why: e.message }; }
+          return out;
+        })();
+        const inBatch = new TextDecoder().decode(b.data).split('\n').includes(r.commitment);
+        cells.hash = hashOk && inBatch ? '<span class="ok">✓</span>' : `<span class="bad">✗ ${hashOk ? 'not in batch' : 'hash mismatch'}</span>`;
+        bad = !(hashOk && inBatch);
+        if (hashOk) tally.hash++;
+        for (const [n, key] of [['DigiCert', 'digicert'], ['Sectigo', 'sectigo']]) {
+          const v = b.tsa[key];
+          const c = v.missing ? '<span class="muted">no token</span>' : v.ok ? `<span class="ok">✓ ${hm(v.genTime)}</span><br><span class="muted">${esc(v.signer?.CN || '')} → ${esc(v.chain?.root || '')}</span>` : `<span class="bad">✗ ${esc(v.why)}</span>`;
+          if (key === 'digicert') cells.dc = c; else cells.sc = c;
+          if (v.ok && !bad) proofs.push([n, v.genTime]);
+        }
+        if (proofs.length) tally.tsa++;
+        cells.btc = b.btc.ok ? `<span class="ok">✓ block ${b.btc.height}</span><br><span class="muted">${hm(b.btc.time)} · ${esc(b.btc.hosts.join(' + '))}${b.btc.partial ? ' (one explorer unreachable)' : ''}</span>` : `<span class="muted">${esc(b.btc.why || 'pending')}</span>`;
+        if (b.btc.ok && !bad) { proofs.push(['Bitcoin', new Date(b.btc.time).toISOString()]); tally.btc++; }
+      }
+      const adv = await osv(r).catch(() => null);
+      cells.adv = adv === null ? '<span class="muted">OSV unreachable</span>' : adv.length ? `<a href="https://osv.dev/vulnerability/${encodeURIComponent(adv[0].id)}">${esc(adv[0].id)}</a><br><span class="muted">${adv[0].coarse ? adv[0].t.slice(0, 10) + ' (date only)' : hm(adv[0].t)}</span>` : '<span class="muted">not in OSV yet</span>';
+      proofs.sort((a, b) => a[1].localeCompare(b[1]));
+      const best = proofs.find(p => p[0] !== 'Bitcoin') || proofs[0];
+      if (bad) { cells.res = '<span class="bad">✗ proof invalid</span>'; tally.fail++; }
+      else if (!proofs.length) cells.res = r.batch ? '<span class="muted">waiting for a timestamp</span>' : '<span class="warn">no time proof</span>';
+      else if (adv?.length) {
+        const pub = Date.parse(adv[0].t), first = proofs[0], lead = Math.floor((pub - Date.parse(first[1])) / 6e4);
+        // The claim uses the earliest signed TSA time when one beats the advisory; Bitcoin alone counts too but is marked.
+        const tsaFirst = proofs.filter(p => p[0] !== 'Bitcoin')[0], tl = tsaFirst ? Math.floor((pub - Date.parse(tsaFirst[1])) / 6e4) : null;
+        if (tl > 0) { cells.res = `<span class="ok">lead proven: ${m(tl)}</span><br><span class="muted">${esc(tsaFirst[0])} signature before the advisory</span>`; tally.lead++; tally.leads.push(tl); }
+        else if (lead > 0) { cells.res = `<span class="ok">lead ${m(lead)} (Bitcoin only)</span><br><span class="muted">block time is miner-set</span>`; tally.lead++; tally.leads.push(lead); }
+        else cells.res = `<span class="muted">existence proven, after the advisory</span>`;
+      } else cells.res = `<span class="ok">flag proven ${hm(best[1])}</span><br><span class="muted">lead measured once an advisory appears</span>`;
+    } catch (e) { cells.res = `<span class="bad">✗ ${esc(e.message)}</span>`; tally.fail++; }
+    tb.insertAdjacentHTML('beforeend', `<tr><td><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b></a><br><span class="muted">flagged ${hm(r.flagged_at)} (our clock)</span></td><td>${cells.hash}</td><td>${cells.dc}</td><td>${cells.sc}</td><td>${cells.btc}</td><td>${cells.adv}</td><td>${cells.res}</td></tr>`);
+  }
+  prog.textContent = `done, ${new Date().toISOString().slice(11, 19)} UTC`;
+  const s = document.getElementById('summary'); s.hidden = false;
+  const lmax = tally.leads.length ? Math.max(...tally.leads) : null;
+  s.innerHTML = `${tally.fail ? `<span class="bad">${tally.fail} proof(s) failed.</span> ` : '<span class="ok">✓ No proof failed.</span> '}${tally.n} finds checked: ${tally.tsa} with valid DigiCert/Sectigo signatures, ${tally.btc} in a Bitcoin block confirmed by public explorers, <b>${tally.lead} with a lead over the first OSV advisory proven by these timestamps</b>${lmax ? ` (longest ${m(lmax)})` : ''}.`;
+  btn.disabled = false; btn.textContent = 'Check again';
+});
+if (new URLSearchParams(location.search).has('run')) document.getElementById('run').click();
+</script>
+</body>
+</html>

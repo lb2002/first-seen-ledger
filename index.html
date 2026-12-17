@@ -83,6 +83,7 @@
         <a class="primary" href="https://developer.atlassian.com/console/install/7ea712b8-3475-4b74-9913-e279b1eb5fa7?signature=AYABeHBif0DCp1fza4fkQRXEKsQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBhg4moM5vmYEz6Z%2F4Qo%2FJZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDI%2Bmd8X1LDNIhVmZvgIBEIA7bwqkB%2BHb7QeyXPP0GSi%2F2aAi54mTRNbniLN0VqKmdR7fNhWVj6qLE9dTBvOPsl4VXv3dZ7mutECCj6QAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFVjA%2F1MoMXYB9sTiCq7LknAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMKnx%2BQ%2B3CfOt3ekXqAgEQgDtx52OsN66C6lnAzOzLi%2BKQJVfqCoYO%2FTvLXOn9TuYv4wcpppofYrs6LrifIA5hVJHVUKi9fnQev0UCjgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdQBccczRCPHZFrW%2Bii5JvMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwrdYP7%2BjC4lL3YfUQCARCAO%2F1Cu4N2Cwf1Dq4FkjuE%2FH48LqlQ5KjskynjLlHpYnHLM3aWbeT4mh%2FDvWegbjftfHpS0UT3dlbaDg9pAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHzBftrdCoqRj5phcvaIvvD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI7mE8HDvAlzoZfgyRs98AinW4EYn3aMBKgjCzjw1ZWHh72t3vJeqZLVt%2BNAxFZr30tb5pJxDrv%2FncWHMr73W5C05M%3D&product=bitbucket">Install for Bitbucket (merge check)</a>
         <a href="#try">Check a package</a>
         <a href="https://www.npmjs.com/package/first-seen">CLI on npm</a>
+        <a href="verify.html?run">Verify all proofs (browser)</a>
         <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">How to verify</a>
       </div>
       <div class="cli">npx first-seen npm:f0-errors@3.1.0 &nbsp;<span class="muted"># real malware: BLOCK with the cited code lines</span></div>
@@ -218,7 +219,7 @@ function hero() {
   ].filter(Boolean);
   el.innerHTML = `<h2>Proof in 30 seconds: ${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)} <span class="muted" style="font-weight:400">(${esc(r.category || 'malware')}, ${fmt(r.flagged_at).slice(0, 10)}, UTC)</span></h2>
     <ol>${steps.map(([b, t, c]) => `<li class="${c}"><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
-    <div><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Open the proof page →</b></a> <span class="muted">or in a terminal:</span> <code>curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs &amp;&amp; node verify.mjs ${esc(r.ecosystem)}:${esc(r.name)}</code></div>`;
+    <div><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Open the proof page →</b></a> · <a href="verify.html?run"><b>check every proof in your browser</b></a> <span class="muted">· or in a terminal:</span> <code>curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs &amp;&amp; node verify.mjs ${esc(r.ecosystem)}:${esc(r.name)}</code></div>`;
   el.hidden = false;
 }
 
