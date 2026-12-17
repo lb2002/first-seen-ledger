@@ -81,7 +81,7 @@
     <li>Reports to OpenSSF that we filed ourselves are counted separately. OSV entries can come from other researchers too.</li>
   </ul>
 
-  <footer>Data: <a href="feed.json">feed.json</a> · <a href="revealed/">revealed records</a> · <a href="commitments/">commitment batches</a> · Code: MIT · <span id="updated"></span></footer>
+  <footer>Data: <a href="feed.json">feed.json</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/revealed">revealed records</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/commitments">commitment batches</a> · Code: MIT · <span id="updated"></span></footer>
 </main>
 <script>
 const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').slice(0, 16) : '–';
@@ -132,7 +132,7 @@ async function load() {
   }));
 
   const flags = [...(feed.flags || [])].sort((a, b) => String(b.at).localeCompare(String(a.at)));
-  document.querySelector('#open tbody').innerHTML = flags.length ? flags.map(f => `<tr><td class="mono">${fmt(f.at)}</td><td>${esc(f.category || '')}</td>
+  document.querySelector('#open tbody').innerHTML = flags.length ? flags.map(f => `<tr><td class="mono">${fmt(f.at)}</td><td>${esc(f.category && f.category !== 'none' ? f.category : '–')}</td>
     <td class="mono" title="${esc(f.commitment)}">${esc(String(f.commitment).slice(0, 16))}…</td>
     <td>${f.batch ? `<a href="${esc(f.batch)}.ots">stamped</a>` : '<span class="muted">waiting for the next hourly batch</span>'}</td></tr>`).join('')
     : '<tr><td colspan="4" class="muted">No open finds right now.</td></tr>';
