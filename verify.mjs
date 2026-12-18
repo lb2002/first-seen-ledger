@@ -358,7 +358,7 @@ async function findings(filter) {
   const rows = [];
   if (local) { for (const m of readdirSync('revealed').filter(f => f.endsWith('.jsonl'))) for (const l of readFileSync(join('revealed', m), 'utf8').split('\n')) if (l.trim()) rows.push(JSON.parse(l)); }
   const feed = JSON.parse((await get('feed.json')) || '{}');
-  if (!local) for (const r of feed.revealed || []) rows.push({ digest: r.commitment, salt: r.salt, line: r.line, osv_ids: r.osv_ids, earliest_public: r.earliest_public });
+  if (!local) for (const r of feed.revealed || []) rows.push({ digest: r.commitment, salt: r.salt, line: r.line, osv_ids: r.osv_ids, earliest_public: r.earliest_public, confirmed_by: r.confirmed_by, hub_disabled_seen_at: r.hub_disabled_seen_at });
   // Reported by us (public OpenSSF PR) but not yet in OSV: shown with its proof, no lead yet.
   for (const r of feed.reported || []) if (!rows.some(x => x.digest === r.commitment)) rows.push({ digest: r.commitment, salt: r.salt, line: r.line, osv_ids: [], reported: r.report_url, reported_at: r.reported_at });
   const want = l => !filter || l.package === filter || `${l.ecosystem}:${l.package}` === filter || `${l.package}@${l.version}` === filter;
@@ -394,9 +394,23 @@ async function main() {
     if (v.ots.ok) { console.log(`OK   Bitcoin: block ${v.ots.height} (${v.ots.blockHash.slice(0, 16)}...) mined ${v.ots.time}, merkle root confirmed by ${v.ots.explorers.filter(e => e.match).map(e => new URL(e.api).host).join(' + ')}${v.ots.partial ? ' (the other explorer was unreachable: run again for a two-explorer check)' : ''}`); proven.push(['Bitcoin block', v.ots.time]); }
     else console.log(`${/pending|unreachable/.test(v.ots.reason) ? 'WAIT' : 'FAIL'} Bitcoin: ${v.ots.reason}${v.calendars?.length ? ` (stamped at ${v.calendars.join(', ')})` : ''}`);
     for (const [n, t] of Object.entries(v.tsa)) { console.log(`${t.matches ? 'OK  ' : 'FAIL'} RFC 3161 ${n}: ${t.time}, ${t.sig}`); if (t.matches && !/FAILED/.test(t.sig)) proven.push([`${n} TSA`, t.time]); }
+    if (r.confirmed_by && !(r.osv_ids || []).length) {
+      // Hugging Face: no advisory database; the Hub disabling the repo is the confirmation and carries no lead time
+      console.log(`     confirmed by ${r.confirmed_by}${r.hub_disabled_seen_at ? ` (monitor saw the repo disabled at ${r.hub_disabled_seen_at})` : ''}; no advisory, so no lead is claimed`);
+      for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}`);
+      if (!proven.length) failures++;
+      continue;
+    }
     if (r.reported && !(r.osv_ids || []).length) {
       console.log(`     not in OSV yet; our public report ${r.reported}${r.reported_at ? ` filed ${r.reported_at}` : ''}`);
       for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}; the lead is measured once an advisory appears`);
+      if (!proven.length) failures++;
+      continue;
+    }
+    if (r.confirmed_by && !(r.osv_ids || []).length) {
+      // Hugging Face takedown: the Hub disabled the repo. No advisory exists, so no lead time is claimed.
+      console.log(`     confirmed by ${r.confirmed_by} (repo disabled, first seen by our monitor at ${r.hub_disabled_seen_at || 'unknown'}); no advisory, so no lead is claimed`);
+      for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}`);
       if (!proven.length) failures++;
       continue;
     }

@@ -234,7 +234,8 @@ function hero() {
     [`${tm(r.flagged_at)}`, `flagged by First Seen${up ? ', ' + rel(r.flagged_at) : ''} (our clock)`, ''],
     [`${tm(r.proofAt[1])}`, `signed by ${names || r.proofAt[0]}${up ? ', ' + rel(r.proofAt[1]) : ''}: independent proof`, 'proof'],
     r.kind === 'reported' ? ['reported', `public OpenSSF report filed${r.reported_at ? ' ' + tm(r.reported_at) : ''}`, ''] : null,
-    r.kind === 'revealed' ? [r.lead > 0 ? mm(r.lead) + ' ahead' : fmt(r.earliest_public).slice(11), r.lead > 0 ? `before the ${r.l2?.mainIsPublic ? 'public OSV advisory' : 'OSV advisory'} (${(r.osv_ids || [])[0] || ''})${r.l2?.mainIsPublic ? (r.l2.ana > 0 ? `; ${mm(r.l2.ana)} before OpenSSF's automated analysis (OSV published)` : "; about as fast as OpenSSF's automated analysis (OSV published)") : ''}` : 'OSV advisory', r.lead > 0 ? 'proof' : '']
+    r.kind === 'revealed' && r.confirmed_by && !r.earliest_public ? ['taken down', `${r.confirmed_by} (repo disabled, seen ${fmt(r.hub_disabled_seen_at)}); no advisory, so no lead is claimed`, '']
+      : r.kind === 'revealed' ? [r.lead > 0 ? mm(r.lead) + ' ahead' : fmt(r.earliest_public).slice(11), r.lead > 0 ? `before the ${r.l2?.mainIsPublic ? 'public OSV advisory' : 'OSV advisory'} (${(r.osv_ids || [])[0] || ''})${r.l2?.mainIsPublic ? (r.l2.ana > 0 ? `; ${mm(r.l2.ana)} before OpenSSF's automated analysis (OSV published)` : "; about as fast as OpenSSF's automated analysis (OSV published)") : ''}` : 'OSV advisory', r.lead > 0 ? 'proof' : '']
       : ['not in OSV yet', 'lead is measured once an advisory appears', ''],
   ].filter(Boolean);
   el.innerHTML = `<h2>Proof in 30 seconds: ${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)} <span class="muted" style="font-weight:400">(${esc(r.category || 'malware')}, ${fmt(r.flagged_at).slice(0, 10)}, UTC)</span></h2>
@@ -319,7 +320,7 @@ async function load() {
     statHtml(fmtDur(td?.medianSecondsUploadToVerdict), 'median time from upload to verdict'),
     statHtml(td ? td.judgedByAI.toLocaleString('en') : '–', 'risky ones reviewed by the AI judge'),
     '<h3>Since the monitor started</h3>',
-    statHtml(Math.max(s.confirmed ?? 0, (feed.revealed || []).length), 'finds confirmed by OSV / RustSec'),
+    statHtml(Math.max(s.confirmed ?? 0, (feed.revealed || []).length), 'finds confirmed (OSV, RustSec or Hugging Face takedown)'),
     statHtml(provenLeads.length, 'with a lead proven by an independent timestamp'),
     statHtml(medPub != null ? (medPub < 1 ? `${Math.round(medPub * 60)} min` : `${medPub.toFixed(1)} h`) : '–', 'median lead before the public OSV advisory (monitor clock)'),
     statHtml((feed.reported || []).length, 'reported by us, waiting for OSV'),
@@ -330,11 +331,12 @@ async function load() {
 
   const rev = [...(feed.revealed || [])].sort((a, b) => String(b.flagged_at).localeCompare(String(a.flagged_at)));
   document.getElementById('confirmedLead').textContent = rev.length
-    ? `${rev.length} releases flagged before any public advisory and later confirmed as malware by OSV.`
+    ? `${rev.length} releases flagged before any public advisory and later confirmed as malware by OSV or RustSec, or taken down by Hugging Face.`
     : 'No confirmed finds yet.';
   const tb = document.querySelector('#confirmed tbody');
   tb.innerHTML = rev.map((r, i) => {
-    const ids = (r.osv_ids || []).map(id => `<a href="https://osv.dev/vulnerability/${encodeURIComponent(id)}">${esc(id)}</a>`).join(', ') || '–';
+    const hub = r.confirmed_by ? `${esc(r.confirmed_by)}<br><span class="muted">repo disabled, seen ${fmt(r.hub_disabled_seen_at)}; no advisory, no lead claimed</span>` : '';
+    const ids = hub || (r.osv_ids || []).map(id => `<a href="https://osv.dev/vulnerability/${encodeURIComponent(id)}">${esc(id)}</a>`).join(', ') || '–';
     const coarse = (r.osv_ids || []).some(id => /^RUSTSEC-/.test(id)) || /T(00|12):00:00(\.0+)?Z$/.test(r.earliest_public || '');
     const pb = proofs[r.batch], at = advTimes(r), pub = at ? at.main : NaN;
     const ahead = t => t && pub ? (Date.parse(t) < pub ? ` <span class="ok">(${(m => m < 60 ? m + ' min' : (m / 60).toFixed(1) + ' h')(Math.floor((pub - Date.parse(t)) / 6e4))} before ${at?.mainIsPublic ? 'public ' : ''}OSV)</span>` : ` <span class="muted">(after OSV)</span>`) : '';
@@ -346,10 +348,10 @@ async function load() {
     const best = proofTimes.sort((a, b) => Date.parse(a[1]) - Date.parse(b[1]))[0];
     const provenMin = best && pub ? Math.floor((pub - Date.parse(best[1])) / 6e4) : null;
     const anaMin = best && at ? Math.floor((at.ana - Date.parse(best[1])) / 6e4) : null;
-    const proven = provenMin > 0 ? `<div class="ok"><b>Lead proven: ${mm(provenMin)} before the ${at.mainIsPublic ? 'public ' : ''}OSV advisory</b> (${esc(best[0])} timestamp)${at.mainIsPublic ? `<br><span class="muted">vs OpenSSF's automated analysis (OSV published): ${anaMin > 0 ? mm(anaMin) + ' ahead' : 'about the same time'}</span>` : ''}</div>` : (proofTimes.length ? '<div class="muted">Existence proven, lead not proven (proof time is after the advisory)</div>' : '');
+    const proven = provenMin > 0 ? `<div class="ok"><b>Lead proven: ${mm(provenMin)} before the ${at.mainIsPublic ? 'public ' : ''}OSV advisory</b> (${esc(best[0])} timestamp)${at.mainIsPublic ? `<br><span class="muted">vs OpenSSF's automated analysis (OSV published): ${anaMin > 0 ? mm(anaMin) + ' ahead' : 'about the same time'}</span>` : ''}</div>` : (proofTimes.length ? (at ? '<div class="muted">Existence proven, lead not proven (proof time is after the advisory)</div>' : `<div class="ok"><b>Flag proven</b> (${esc(best[0])} timestamp ${fmt(best[1])})</div>`) : '');
     const stamp = r.batch ? `${proven}${btc}${tsaTimes ? '<br>RFC 3161: ' + tsaTimes : ''}<br><a href="${esc(r.batch)}">batch</a> · <a href="${esc(r.batch)}.ots">.ots</a> · <a href="#" data-i="${i}" class="vbtc">check in Bitcoin</a> <span id="b${i}"></span>` : '<span class="warn">no time proof</span> <span class="muted">(dropped by a restart before its batch)</span>';
     return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td>
-      <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${at?.mainIsPublic ? fmt(new Date(at.pub).toISOString()) : fmt(r.earliest_public) + (at?.coarse ? ' <span class="muted">(date only)</span>' : '')}${at?.mainIsPublic ? `<br><span class="muted">OSV published ${fmt(r.earliest_public)} (${r.firstSource === 'ossf-package-analysis' ? 'OpenSSF analysis' : 'earliest detection'})</span>` : ''}</td>
+      <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${!at ? '–' : at?.mainIsPublic ? fmt(new Date(at.pub).toISOString()) : fmt(r.earliest_public) + (at?.coarse ? ' <span class="muted">(date only)</span>' : '')}${at?.mainIsPublic ? `<br><span class="muted">OSV published ${fmt(r.earliest_public)} (${r.firstSource === 'ossf-package-analysis' ? 'OpenSSF analysis' : 'earliest detection'})</span>` : ''}</td>
       <td class="num">${at && !at.coarse ? (x => x < 60 ? Math.max(0, x) + ' min' : (x / 60).toFixed(1) + ' h')(Math.round((at.main - Date.parse(r.flagged_at)) / 6e4)) + (at.mainIsPublic ? `<br><span class="muted">${(x => x < 60 ? Math.max(0, x) + ' min' : (x / 60).toFixed(1) + ' h')(Math.round((at.ana - Date.parse(r.flagged_at)) / 6e4))} vs analysis</span>` : '') : '–'}</td><td>${ids}</td>
       <td><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Proof page →</b></a><br>${stamp}<br><a href="#" data-i="${i}" class="verify">verify</a> <span id="v${i}"></span></td></tr>`;
   }).join('');

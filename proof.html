@@ -125,6 +125,7 @@ async function main() {
   if (!osvLive && (r.osv_ids || []).length) ev.push({ t: pub, cls: 'x', what: `Advisory ${esc(r.osv_ids.join(', '))} (time copied from the ledger)`, how: 'api.osv.dev unreachable right now; reload to fetch it live' });
   if (mainIsPublic && pubMain) ev.push({ t: pubMain, cls: 'x', what: `Advisory ${esc((osv[0] || {}).id || (r.osv_ids || [])[0] || '')} becomes public in OSV`, how: 'import time of its first source; this is the moment users could see it. OSV dates the advisory earlier, to the first detection (below)' });
   for (const o of osv.filter(o => o.published)) ev.push({ t: o.published, cls: 'x', what: `Advisory <a href="https://osv.dev/vulnerability/${encodeURIComponent(o.id)}">${esc(o.id)}</a>${o.aliases?.length ? ' (' + o.aliases.map(esc).join(', ') + ')' : ''} ${o.coarse ? 'published (date only)' : 'dated by OSV (earliest detection' + (o.firstSource ? ', ' + esc(o.firstSource) : '') + ')'}`, how: o.published ? `live from api.osv.dev and ossf/malicious-packages, earliest copy wins${o.coarse ? '; the source gives a day, counted from 00:00 UTC' : ''}` : 'api.osv.dev unreachable right now' });
+  if (r.confirmed_by && r.hub_disabled_seen_at) ev.push({ t: r.hub_disabled_seen_at, cls: 'x', what: `${esc(r.confirmed_by)}: repository disabled`, how: 'first seen by our monitor; Hugging Face publishes no time for takedowns' });
   if (r.reported && !reportedOnly && /^https:/.test(r.report_url || r.reported)) ev.push({ t: r.reported_at, cls: "", what: `Our public report: <a href="${esc(r.report_url || r.reported)}">OpenSSF PR</a>`, how: 'filed by First Seen' });
   ev.sort((a, b) => (a.t ? Date.parse(a.t) : Infinity) - (b.t ? Date.parse(b.t) : Infinity));
   $('tl').innerHTML = ev.map(e => `<li class="${e.cls}"><div class="t">${esc(fmt(e.t))}</div><div class="what">${e.what}</div><div class="how">${e.how}</div></li>`).join('');
@@ -132,7 +133,11 @@ async function main() {
   const valid = hashOk && inBatch;
   const best = proofsList.sort((a, b) => Date.parse(a[1]) - Date.parse(b[1]))[0];
   const v = $('verdict');
-  if (reportedOnly && r.batch && valid) {
+  if (r.confirmed_by && !(r.osv_ids || []).length && r.batch && valid) {
+    v.className = best ? 'verdict ok' : 'verdict';
+    v.innerHTML = `${best ? `<b>Flag proven at ${esc(fmt(best[1]))} UTC</b> (${esc(best[0])} timestamp).` : 'Stamped; waiting for the first independent timestamp.'} <b>Confirmed by a ${esc(r.confirmed_by)}</b>: the Hub disabled the repository (seen by our monitor at ${esc(fmt(r.hub_disabled_seen_at))} UTC). There is no advisory, so no lead time is claimed.`;
+  }
+  else if (reportedOnly && r.batch && valid) {
     v.className = best ? 'verdict ok' : 'verdict';
     v.innerHTML = best ? `<b>Flag proven at ${esc(fmt(best[1]))} UTC</b> (${esc(best[0])} timestamp). Not in OSV yet: the lead is measured once an advisory appears.` : 'Stamped; waiting for the first independent timestamp.';
     ev.push({ t: r.reported_at, cls: '', what: `Our public report: <a href="${esc(r.report_url)}">OpenSSF PR</a>`, how: 'filed by First Seen' });

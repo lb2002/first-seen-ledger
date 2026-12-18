@@ -10,6 +10,8 @@ const ADV = (() => {
   const coarseOf = (id, t) => /^RUSTSEC-/.test(id) || /T(00|12):00:00(\.0+)?Z$/.test(t || '');
   // ids: advisory ids from the ledger (may be empty: then OSV is asked by package/version).
   async function lookup(r) {
+    // Confirmed by a Hugging Face takedown: there is no advisory to look up.
+    if (r.confirmed_by && !(r.osv_ids || []).length) return [];
     let ids = r.osv_ids || [], reached = false;
     if (!ids.length && ECO[r.ecosystem]) {
       try {
