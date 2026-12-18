@@ -52,6 +52,8 @@
   header > div { min-width: 0; flex: 1; }
   @media (max-width: 600px) { header { display: block; } header img { margin-bottom: 8px; } h1 { overflow-wrap: anywhere; } .cta a { white-space: normal; } .cli { max-width: calc(100vw - 28px); } .cta a { flex: 1 1 auto; text-align: center; } header { align-items:flex-start; } header img { width:44px; height:44px; } h1 { font-size: 21px; } .stat b { font-size: 21px; } th, td { padding: 7px 8px; } main { padding: 20px 14px 48px; } }
   .headline { margin:12px 0 0; padding:10px 14px; border-radius:10px; background:var(--card); border:1px solid var(--accent); font-size:15.5px; max-width: 820px; }
+  ol.judge { margin: 12px 0 4px; padding-left: 22px; max-width: 820px; font-size: .95em; }
+  ol.judge li { margin: 4px 0; }
   .headline b.big { color: var(--accent); }
   .hero { margin-top:22px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; }
   .hero h2 { margin:0 0 4px; font-size:16px; }
@@ -89,6 +91,11 @@
         <a href="verify.html?run">Verify all proofs (browser)</a>
         <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">How to verify</a>
       </div>
+      <ol class="judge" aria-label="Try it in three steps">
+        <li><b>Install</b> both apps with the buttons above. In Bitbucket, turn the check on per repository: <i>Repository settings → Merge checks → First Seen</i>.</li>
+        <li><b>Open a pull request</b> that adds real malware, e.g. <code>"f0-errors": "3.1.0"</code> in <code>package.json</code>. First Seen fails the merge check and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. (Locking the merge button needs Bitbucket Premium's required checks.)</li>
+        <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
+      </ol>
       <div class="cli">npx first-seen npm:f0-errors@3.1.0 &nbsp;<span class="muted"># real malware: BLOCK with the cited code lines</span></div>
     </div>
   </header>
@@ -331,7 +338,8 @@ async function load() {
 
   const rev = [...(feed.revealed || [])].sort((a, b) => String(b.flagged_at).localeCompare(String(a.flagged_at)));
   document.getElementById('confirmedLead').textContent = rev.length
-    ? `${rev.length} releases flagged before any public advisory and later confirmed as malware by OSV or RustSec, or taken down by Hugging Face.`
+    ? (() => { const hub = rev.filter(r => r.confirmed_by).length, nob = rev.filter(r => !r.batch).length;
+        return `${rev.length} releases flagged by First Seen and later confirmed as malware: ${rev.length - hub} by an OSV or RustSec advisory${hub ? `, ${hub} by a Hugging Face takedown (repo disabled; no advisory, so no lead claimed)` : ''}. ${rev.length - nob} have independent timestamps (DigiCert/Sectigo signatures and/or a Bitcoin block)${nob ? `; ${nob} early ones have none (lost in a monitor restart on 16 Dec)` : ''}.`; })()
     : 'No confirmed finds yet.';
   const tb = document.querySelector('#confirmed tbody');
   tb.innerHTML = rev.map((r, i) => {
