@@ -71,7 +71,7 @@ document.getElementById('run').addEventListener('click', async () => {
   try { feed = await (await tfetch('feed.json', { cache: 'no-store' })).json(); } catch (e) { prog.innerHTML = `<span class="bad">Could not load feed.json (${esc(e.message)}). Reload the page.</span>`; btn.disabled = false; return; }
   const rows = [...(feed.revealed || []), ...(feed.reported || [])].sort((a, b) => String(b.flagged_at).localeCompare(String(a.flagged_at)));
   const batchCache = {};
-  const tally = { n: rows.length, hash: 0, tsa: 0, btc: 0, lead: 0, fail: 0, leads: [], noproof: 0, net: 0 };
+  const tally = { n: rows.length, hash: 0, tsa: 0, btc: 0, lead: 0, fail: 0, leads: [], noproof: 0, net: 0, badTokens: 0 };
   for (const [i, r] of rows.entries()) {
     prog.textContent = `checking ${i + 1} of ${rows.length}…`;
     const cells = { hash: '', dc: '', sc: '', btc: '', adv: '', res: '' };
@@ -92,9 +92,13 @@ document.getElementById('run').addEventListener('click', async () => {
         cells.hash = hashOk && inBatch ? '<span class="ok">✓</span>' : `<span class="bad">✗ ${hashOk ? 'not in batch' : 'hash mismatch'}</span>`;
         bad = !(hashOk && inBatch);
         if (hashOk) tally.hash++;
+        // A token or .ots that does not fit the batch file means the file was changed after it was stamped.
+        const altered = Object.values(b.tsa).some(v => /different file/.test(v.why || '')) || /does not match/.test(b.btc.why || '');
+        if (altered) { bad = true; cells.altered = true; }
         for (const [n, key] of [['DigiCert', 'digicert'], ['Sectigo', 'sectigo']]) {
           const v = b.tsa[key];
-          const c = v.missing ? '<span class="muted">no token</span>' : v.ok ? `<span class="ok">✓ ${hm(v.genTime)}</span><br><span class="muted">${esc(v.signer?.CN || '')} → ${esc(v.chain?.root || '')}</span>` : `<span class="bad">✗ ${esc(v.why)}</span>`;
+          if (!v.missing && !v.ok && !altered) tally.badTokens++;
+          const c = v.missing ? '<span class="muted">no token published</span>' : v.ok ? `<span class="ok">✓ ${hm(v.genTime)}</span><br><span class="muted">${esc(v.signer?.CN || '')} → ${esc(v.chain?.root || '')}</span>` : `<span class="bad">✗ ${esc(v.why)}</span>`;
           if (key === 'digicert') cells.dc = c; else cells.sc = c;
           if (v.ok && !bad) proofs.push([n, v.genTime]);
         }
@@ -110,7 +114,7 @@ document.getElementById('run').addEventListener('click', async () => {
       cells.adv = adv === null ? '<span class="warn">OSV unreachable, run again</span>' : adv.length ? `<a href="https://osv.dev/vulnerability/${encodeURIComponent(adv[0].id)}">${esc(adv[0].id)}</a><br><span class="muted">${adv[0].coarse ? adv[0].t.slice(0, 10) + ' (date only)' : hm(adv[0].t)}${advFromLedger ? '<br><span class="warn">OSV unreachable: time copied from the ledger</span>' : ''}</span>` : '<span class="muted">not in OSV yet</span>';
       proofs.sort((a, b) => a[1].localeCompare(b[1]));
       const best = proofs.find(p => p[0] !== 'Bitcoin') || proofs[0];
-      if (bad) { cells.res = '<span class="bad">✗ proof invalid</span>'; tally.fail++; }
+      if (bad) { cells.res = cells.altered ? '<span class="bad">✗ batch file was changed after it was stamped</span><br><span class="muted">its timestamps prove nothing</span>' : '<span class="bad">✗ commitment does not match</span><br><span class="muted">salt or finding was changed</span>'; tally.fail++; }
       else if (!proofs.length && r.batch && /unreachable|timed out|could not/i.test(batchCache[r.batch]?.btc?.why || '')) { tally.net++; cells.res = '<span class="warn">Bitcoin explorers unreachable, run again</span>'; }
       else if (!proofs.length) { tally.noproof++; cells.res = r.batch ? '<span class="muted">waiting for a timestamp</span>' : '<span class="warn">no time proof</span><br><span class="muted">dropped by a monitor restart before its batch</span>'; }
       else if (adv?.length) {
@@ -127,7 +131,7 @@ document.getElementById('run').addEventListener('click', async () => {
   prog.textContent = `done, ${new Date().toISOString().slice(11, 19)} UTC`;
   const s = document.getElementById('summary'); s.hidden = false;
   const lmax = tally.leads.length ? Math.max(...tally.leads) : null;
-  s.innerHTML = `${tally.fail ? `<span class="bad">${tally.fail} proof(s) failed.</span> ` : '<span class="ok">✓ No proof failed.</span> '}${tally.n} finds checked: ${tally.tsa} with valid DigiCert/Sectigo signatures, ${tally.btc} in a Bitcoin block confirmed by public explorers, <b>${tally.lead} with a lead over OSV's advisory time proven by these timestamps</b>${lmax ? ` (longest ${m(lmax)})` : ''}.${tally.noproof ? ` ${tally.noproof} without a time proof (shown, not counted as leads).` : ''}${tally.net ? ` <span class="warn">${tally.net} could not be checked because of network errors: run again.</span>` : ''}`;
+  s.innerHTML = `${tally.fail ? `<span class="bad">${tally.fail} proof(s) failed.</span> ` : '<span class="ok">✓ No proof failed.</span> '}${tally.n} finds checked: ${tally.tsa} with valid DigiCert/Sectigo signatures, ${tally.btc} in a Bitcoin block confirmed by public explorers, <b>${tally.lead} with a lead over OSV's advisory time proven by these timestamps</b>${lmax ? ` (longest ${m(lmax)})` : ''}.${tally.noproof ? ` ${tally.noproof} without a time proof (shown, not counted as leads).` : ''}${tally.badTokens ? ` <span class="bad">${tally.badTokens} timestamp token(s) did not verify; the other proofs of those finds were used.</span>` : ''}${tally.net ? ` <span class="warn">${tally.net} could not be checked because of network errors: run again.</span>` : ''}`;
   btn.disabled = false; btn.textContent = 'Check again';
 });
 if (new URLSearchParams(location.search).has('run')) document.getElementById('run').click();
