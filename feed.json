@@ -1,18 +1,18 @@
 {
  "version": 1,
- "updated": "2026-12-18T00:48:43.101Z",
+ "updated": "2026-12-18T01:01:50.992Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 99026,
-  "judged": 4438,
+  "scanned": 99320,
+  "judged": 4469,
   "flagged": 36,
   "retracted": 181,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 35,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 19,
-  "medianLeadHours": 0.9,
+  "medianLeadHours": 0.6,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
@@ -31,27 +31,27 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 1268,
+    "checked": 1570,
     "byEcosystem": {
-     "npm": 694,
-     "crates": 241,
-     "huggingface": 94,
-     "pypi": 208,
-     "rubygems": 11,
-     "openvsx": 20
+     "npm": 855,
+     "crates": 303,
+     "huggingface": 115,
+     "pypi": 261,
+     "rubygems": 12,
+     "openvsx": 24
     },
-    "judgedByAI": 119,
-    "medianSecondsUploadToVerdict": 24,
-    "sample": 1258
+    "judgedByAI": 150,
+    "medianSecondsUploadToVerdict": 25,
+    "sample": 1551
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 90026,
-   "metaScore2": 49291,
+   "scanned": 90320,
+   "metaScore2": 49336,
    "strongStaticRule": 417,
    "registryFact": 63,
-   "judged": 3904,
+   "judged": 3935,
    "blockDecisionsBeforeGate": 1292,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 72,
@@ -265,8 +265,9 @@
    "osv_ids": [
     "MAL-2026-21943"
    ],
-   "earliest_public": "2026-12-16T20:33:35Z",
-   "lead_hours": 1.2,
+   "earliest_public": "2026-12-16T19:25:53Z",
+   "osv_published_first_seen": "2026-12-16T20:33:35Z",
+   "lead_hours": 0.1,
    "commitment": "c0baaaaf7df1287570a39155f1981ce085f4a1ca940e143a90206e94fe3aeb0b",
    "batch": "commitments/2026-12-16/193319.txt",
    "salt": "7de0b3e99cb96d02e2ee37b23efbe9c1",
@@ -499,8 +500,9 @@
    "osv_ids": [
     "MAL-2026-22004"
    ],
-   "earliest_public": "2026-12-17T20:06:15Z",
-   "lead_hours": 2,
+   "earliest_public": "2026-12-17T18:30:42Z",
+   "osv_published_first_seen": "2026-12-17T20:06:15Z",
+   "lead_hours": 0.4,
    "commitment": "63e2069cb844625c971a1739224196d00e8eeffb6e460d57aa2ecf8e2de12691",
    "batch": "commitments/2026-12-17/180931.txt",
    "salt": "a367743666bdaa6394893a3be1cd10f6",
@@ -517,8 +519,9 @@
    "osv_ids": [
     "MAL-2026-22005"
    ],
-   "earliest_public": "2026-12-17T20:06:24Z",
-   "lead_hours": 1.7,
+   "earliest_public": "2026-12-17T18:35:41Z",
+   "osv_published_first_seen": "2026-12-17T20:06:24Z",
+   "lead_hours": 0.2,
    "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
    "batch": "commitments/2026-12-17/182237.txt",
    "salt": "9d5b1d6aca0c5ba67bb48b7e5060ba46",
@@ -535,8 +538,9 @@
    "osv_ids": [
     "MAL-2026-22006"
    ],
-   "earliest_public": "2026-12-17T20:02:41Z",
-   "lead_hours": 0.8,
+   "earliest_public": "2026-12-17T19:18:31Z",
+   "osv_published_first_seen": "2026-12-17T20:02:41Z",
+   "lead_hours": 0.1,
    "commitment": "e4eb24b44dce83b1b8b0b41f516a42946550a5f8cf2c43ad57013a93d35762b6",
    "batch": "commitments/2026-12-17/191448.txt",
    "salt": "99aa921b3651beda7a8662931abeccbb",
