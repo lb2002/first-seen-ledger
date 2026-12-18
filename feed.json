@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-18T02:21:54.279Z",
+ "updated": "2026-12-18T02:34:03.562Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 101149,
-  "judged": 4624,
-  "flagged": 42,
+  "scanned": 101558,
+  "judged": 4664,
+  "flagged": 43,
   "retracted": 181,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 35,
@@ -31,30 +31,30 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 3415,
+    "checked": 3824,
     "byEcosystem": {
-     "npm": 1814,
-     "crates": 688,
-     "huggingface": 244,
-     "pypi": 572,
+     "npm": 2098,
+     "crates": 754,
+     "huggingface": 267,
+     "pypi": 604,
      "rubygems": 31,
-     "openvsx": 66
+     "openvsx": 70
     },
-    "judgedByAI": 308,
-    "medianSecondsUploadToVerdict": 25,
+    "judgedByAI": 348,
+    "medianSecondsUploadToVerdict": 23,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 92149,
-   "metaScore2": 49531,
-   "strongStaticRule": 448,
+   "scanned": 92558,
+   "metaScore2": 49564,
+   "strongStaticRule": 455,
    "registryFact": 64,
-   "judged": 4090,
+   "judged": 4130,
    "blockDecisionsBeforeGate": 1296,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 78,
+   "ledger": 79,
    "confirmed": 19,
    "retracted": 181
   }
@@ -242,6 +242,14 @@
    "category": "none",
    "commitment": "dd6929587ecd7c7a46ca6753fa0b07854809368d78c662bd917e94a12cf57a9e",
    "batch": "commitments/2026-12-18/022146.txt",
+   "reported": null
+  },
+  {
+   "id": "903c4d16ea39dbd690bed48308ee733b8684dc881b5a4c1c45cfcd37a619a1fd",
+   "at": "2026-12-18T02:32:52.790Z",
+   "category": "none",
+   "commitment": "727e2ad433e339f4f5cfd777958ac9911a977ae347d50ccac685a6e254343ad1",
+   "batch": "commitments/2026-12-18/023356.txt",
    "reported": null
   }
  ],
