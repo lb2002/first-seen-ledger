@@ -293,33 +293,30 @@ function opensslVerify(data, tsr) {
 // RustSec (and some other sources) publish a date only; OSV turns it into T12:00:00Z. For a lead claim we then
 // compare against the start of that day, so a same-day timestamp never counts as "ahead".
 const dateOnly = (id, t) => /^RUSTSEC-/.test(id) || /T(00|12):00:00(\.0+)?Z$/.test(t || '');
-async function osvPublished(ids) {
-  let first = null, coarse = false, reached = false;
+// Advisory time: OSV's "published" is the earliest detection among the merged sources. api.osv.dev replicas can
+// briefly serve an older copy (seen 18 Dec: 20:06Z on one replica, 18:30Z on another), so every source is read and the
+// EARLIEST time wins: three API reads plus the record in github.com/ossf/malicious-packages, which OSV imports.
+// import_time of the origins = when the advisory became visible in OSV.
+const GH_ECO = { npm: 'npm', pypi: 'pypi', crates: 'crates-io', rubygems: 'rubygems', nuget: 'nuget', go: 'go' };
+async function osvPublished(ids, line) {
+  let first = null, coarse = false, reached = false, publicAt = null;
   for (const id of ids || []) {
-    let j = null;
-    for (let k = 1; k <= 2 && !j; k++) { try { const r = await fetch(`https://api.osv.dev/v1/vulns/${id}`); if (r.ok) j = await r.json(); else break; } catch {} }
-    if (!j) continue;
+    const copies = [];
+    for (let k = 1; k <= 3; k++) { try { const r = await fetch(`https://api.osv.dev/v1/vulns/${id}`); if (r.ok) copies.push(await r.json()); } catch {} }
+    if (id.startsWith('MAL-') && line && GH_ECO[line.ecosystem]) {
+      try { const r = await fetch(`https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/${GH_ECO[line.ecosystem]}/${line.package}/${id}.json`); if (r.ok) copies.push(await r.json()); } catch {}
+    }
+    if (!copies.length) continue;
     reached = true;
-    let t = j.published, c = dateOnly(id, t);
+    const orig = copies.flatMap(j => j.database_specific?.['malicious-packages-origins'] || []);
+    const c = dateOnly(id, copies[0].published);
+    let t = [...copies.map(j => j.published), ...orig.map(o => o.modified_time)].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    const imp = orig.map(o => o.import_time).filter(Boolean).sort()[0];
+    if (imp && (!publicAt || imp < publicAt)) publicAt = imp;
     if (c) t = t.slice(0, 10) + 'T00:00:00Z';
     if (!first || t < first) { first = t; coarse = c; }
   }
-  return reached ? { t: first, coarse } : null;
-}
-
-// Live OSV lookup by package/version for finds that have no advisory id in the ledger yet (e.g. ones we reported).
-const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
-async function osvLookup(line) {
-  const ecosystem = OSV_ECO[line.ecosystem]; if (!ecosystem) return null;
-  for (let k = 1; k <= 2; k++) {
-    try {
-      const r = await fetch('https://api.osv.dev/v1/query', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ package: { ecosystem, name: line.package }, version: line.version }) });
-      if (!r.ok) continue;
-      const vs = ((await r.json()).vulns || []).filter(v => /^(MAL-|RUSTSEC-)/.test(v.id));
-      return vs.map(v => ({ id: v.id, credits: (v.credits || []).map(c => c.name).filter(Boolean) }));
-    } catch {}
-  }
-  return null;
+  return reached ? { t: first, coarse, publicAt } : null;
 }
 
 async function batchFor(digest) {
@@ -394,25 +391,23 @@ async function main() {
     if (v.ots.ok) { console.log(`OK   Bitcoin: block ${v.ots.height} (${v.ots.blockHash.slice(0, 16)}...) mined ${v.ots.time}, merkle root confirmed by ${v.ots.explorers.filter(e => e.match).map(e => new URL(e.api).host).join(' + ')}${v.ots.partial ? ' (the other explorer was unreachable: run again for a two-explorer check)' : ''}`); proven.push(['Bitcoin block', v.ots.time]); }
     else console.log(`${/pending|unreachable/.test(v.ots.reason) ? 'WAIT' : 'FAIL'} Bitcoin: ${v.ots.reason}${v.calendars?.length ? ` (stamped at ${v.calendars.join(', ')})` : ''}`);
     for (const [n, t] of Object.entries(v.tsa)) { console.log(`${t.matches ? 'OK  ' : 'FAIL'} RFC 3161 ${n}: ${t.time}, ${t.sig}`); if (t.matches && !/FAILED/.test(t.sig)) proven.push([`${n} TSA`, t.time]); }
-    if (!(r.osv_ids || []).length) {
-      const found = await osvLookup(line);
-      if (found?.length) {
-        r.osv_ids = found.map(f => f.id);
-        const cr = [...new Set(found.flatMap(f => f.credits))];
-        console.log(`     found live in OSV: ${r.osv_ids.join(', ')}${cr.length ? ` (credited to ${cr.join(', ')})` : ''}${r.reported ? `; our own report was ${r.reported}` : ''}`);
-      } else if (found === null && r.reported) console.log('     api.osv.dev unreachable: cannot tell whether an advisory exists yet, run again later');
-    }
     if (r.reported && !(r.osv_ids || []).length) {
       console.log(`     not in OSV yet; our public report ${r.reported}${r.reported_at ? ` filed ${r.reported_at}` : ''}`);
       for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}; the lead is measured once an advisory appears`);
       if (!proven.length) failures++;
       continue;
     }
-    const o = await osvPublished(r.osv_ids);
-    const pub = o?.t || r.earliest_public;
+    const o = await osvPublished(r.osv_ids, line);
+    // Never later than the ledger's copy (OSV replicas can briefly serve an older, later "published").
+    const pub = [o?.t, o?.coarse ? null : r.earliest_public].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (pub) {
-      console.log(`     OSV ${(r.osv_ids || []).join(', ')} published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub} ${o ? '(live from api.osv.dev)' : '(api.osv.dev unreachable: value copied from the ledger)'}`);
+      console.log(`     OSV ${(r.osv_ids || []).join(', ')} published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub} ${o ? '(live from api.osv.dev and ossf/malicious-packages, earliest wins)' : '(api.osv.dev unreachable: value copied from the ledger)'}`);
+      if (o?.publicAt && !o.coarse) console.log(`     (OSV dates the advisory to its earliest detection; it became visible in OSV at ${o.publicAt.replace(/\.\d+Z$/, 'Z')})`);
       for (const [what, t] of proven) { const h = Number(hrs(t, pub)); console.log(h > 0 ? `AHEAD ${what} proves the flag existed ${h} h (${Math.floor((Date.parse(pub) - Date.parse(t)) / 6e4)} min) before the OSV advisory${o?.coarse ? ' (before the advisory date began)' : ''}` : o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${-h} h after the OSV advisory (proves existence, not the lead)`); }
+    }
+    if (pub && o?.publicAt && !o.coarse && proven.length) {
+      const e = proven.map(p => p[1]).sort((a, b) => Date.parse(a) - Date.parse(b))[0], mins = Math.floor((Date.parse(o.publicAt) - Date.parse(e)) / 6e4);
+      if (mins > 0) console.log(`     the earliest proof is ${mins} min before the advisory became visible in OSV`);
     }
     if (!proven.length) failures++;
   }

@@ -180,6 +180,7 @@
   <footer>Data: <a href="feed.json">feed.json</a> · <a href="proofs.json">proofs.json</a> · <a href="verify.mjs">verify.mjs</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/revealed">revealed records</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/commitments">commitment batches</a> · Code: MIT · <span id="updated"></span></footer>
 </main>
 <script src="ots-browser.js?v=2"></script>
+<script src="osv-browser.js?v=1"></script>
 <script>
 const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').slice(0, 16) : '–';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -214,7 +215,7 @@ function hero() {
     [`${tm(r.flagged_at)}`, `flagged by First Seen${up ? ', ' + rel(r.flagged_at) : ''} (our clock)`, ''],
     [`${tm(r.proofAt[1])}`, `signed by ${names || r.proofAt[0]}${up ? ', ' + rel(r.proofAt[1]) : ''}: independent proof`, 'proof'],
     r.kind === 'reported' ? ['reported', `public OpenSSF report filed${r.reported_at ? ' ' + tm(r.reported_at) : ''}`, ''] : null,
-    r.kind === 'revealed' ? [r.lead > 0 ? (r.lead >= 120 ? (r.lead / 60).toFixed(1) + ' h' : r.lead + ' min') + ' ahead' : fmt(r.earliest_public).slice(11), r.lead > 0 ? `before the first OSV advisory (${(r.osv_ids || [])[0] || ''})` : 'OSV advisory', r.lead > 0 ? 'proof' : '']
+    r.kind === 'revealed' ? [r.lead > 0 ? (r.lead >= 120 ? (r.lead / 60).toFixed(1) + ' h' : r.lead + ' min') + ' ahead' : fmt(r.earliest_public).slice(11), r.lead > 0 ? `before OSV's advisory time (${(r.osv_ids || [])[0] || ''}, earliest detection)` : 'OSV advisory', r.lead > 0 ? 'proof' : '']
       : ['not in OSV yet', 'lead is measured once an advisory appears', ''],
   ].filter(Boolean);
   el.innerHTML = `<h2>Proof in 30 seconds: ${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)} <span class="muted" style="font-weight:400">(${esc(r.category || 'malware')}, ${fmt(r.flagged_at).slice(0, 10)}, UTC)</span></h2>
@@ -239,12 +240,13 @@ function leadsTimeline() {
   if (!rows.length) return;
   const max = Math.max(...rows.map(x => x.lead)), m = x => x >= 120 ? (x / 60).toFixed(1) + ' h' : x + ' min';
   const leads = rows.map(x => x.lead).sort((a, b) => a - b), med = leads[Math.floor((leads.length - 1) / 2)];
-  document.getElementById('leadsSum').textContent = `${rows.length} find${rows.length > 1 ? 's' : ''} where a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block) is older than the first public advisory. Longest ${m(max)}, median ${m(med)}. Bar = how long before the advisory the earliest independent proof was made.`;
+  document.getElementById('leadsSum').textContent = `${rows.length} find${rows.length > 1 ? 's' : ''} where a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block) is older than OSV's advisory time. Longest ${m(max)}, median ${m(med)}. Bar = how long before OSV's advisory time the earliest independent proof was made. OSV dates an advisory to the earliest detection among its sources, which can be hours before it becomes visible; we measure against that earlier time.`;
   const t = s => new Date(s).toISOString().slice(11, 16);
   document.getElementById('leads').innerHTML = rows.map(x => {
     const w = Math.max(2, Math.round(x.lead / max * 78));
     const tip = `${x.r.ecosystem}:${x.r.name}@${x.r.version}: ${x.best[0]} ${t(x.best[1])} UTC, advisory ${(x.r.osv_ids || []).join(', ')} ${x.coarse ? x.r.earliest_public.slice(0, 10) + ' (date only)' : t(x.pub) + ' UTC'}, lead ${m(x.lead)}`;
-    const how = `${esc(x.signers.join(' + ') || x.best[0])} ${t(x.best[1])} → ${esc((x.r.osv_ids || [])[0] || 'advisory')} ${x.coarse ? 'dated ' + esc(x.r.earliest_public.slice(0, 10)) : t(x.pub)} UTC` + (x.btcLead != null ? ` · Bitcoin block ${esc(proofs[x.r.batch].bitcoin.height)} also earlier (${m(x.btcLead)}; block times are set by miners, so treat small Bitcoin margins as corroboration)` : '');
+    const vis = x.r.publicAt && !x.coarse ? Math.floor((Date.parse(x.r.publicAt) - x.best[1]) / 6e4) : null;
+    const how = `${esc(x.signers.join(' + ') || x.best[0])} ${t(x.best[1])} → ${esc((x.r.osv_ids || [])[0] || 'advisory')} ${x.coarse ? 'dated ' + esc(x.r.earliest_public.slice(0, 10)) : t(x.pub) + ' UTC (OSV time = earliest detection' + (x.r.firstSource ? ', ' + esc(x.r.firstSource) : '') + ')'}` + (vis > 0 ? ` · visible in OSV at ${t(x.r.publicAt)} UTC, ${m(vis)} after our proof` : '') + (x.btcLead != null ? ` · Bitcoin block ${esc(proofs[x.r.batch].bitcoin.height)} also earlier (${m(x.btcLead)}; block times are set by miners, so treat small Bitcoin margins as corroboration)` : '');
     return `<div class="lrow" role="listitem" title="${esc(tip)}"><div class="pk"><a href="proof.html?c=${encodeURIComponent(x.r.commitment)}">${esc(x.r.ecosystem)}:${esc(x.r.name)}@${esc(x.r.version)}</a><br><span class="muted">${fmt(x.r.flagged_at).slice(0, 10)}</span></div>
       <div class="bar" aria-label="${esc(tip)}"><i style="width:${w}%"></i><span style="left:${w}%">${m(x.lead)}</span></div><div class="how">${how}</div></div>`;
   }).join('');
@@ -262,17 +264,16 @@ async function load() {
   const fmtDur = sec => sec == null ? '–' : sec < 120 ? `${Math.round(sec)} s` : sec < 7200 ? `${Math.round(sec / 60)} min` : `${(sec / 3600).toFixed(1)} h`;
   const ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', openvsx: 'Open VSX', huggingface: 'Hugging Face' };
   const chips = td ? '<div class="chips">' + Object.entries(td.byEcosystem || {}).sort((a, b) => b[1] - a[1]).map(([e, n]) => `<span>${esc(ECO[e] || e)} ${n.toLocaleString('en')}</span>`).join('') + '</div>' : '';
-  // Finds we reported ourselves: the monitor reveals them hourly once OSV has them; look them up live meanwhile.
-  const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
-  await Promise.all((feed.reported || []).map(async r => {
-    if (!OSV_ECO[r.ecosystem]) return;
-    try {
-      const j = await (await fetch('https://api.osv.dev/v1/query', { method: 'POST', body: JSON.stringify({ package: { ecosystem: OSV_ECO[r.ecosystem], name: r.name }, version: r.version }) })).json();
-      const vs = (j.vulns || []).filter(v => /^MAL-/.test(v.id) && v.published);
-      if (!vs.length) return;
-      const pub = vs.map(v => v.published).sort()[0];
-      r.osv_ids = vs.map(v => v.id); r.earliest_public = pub; r.lead_hours = Math.round((Date.parse(pub) - Date.parse(r.flagged_at)) / 36e5 * 10) / 10; r.liveOsv = true;
-    } catch {}
+  // Advisory times are read live (osv-browser.js: earliest of several OSV copies and the ossf/malicious-packages record),
+  // never later than the ledger's copy. Finds we reported ourselves move up here as soon as OSV has them.
+  await Promise.all([...(feed.revealed || []), ...(feed.reported || [])].map(async r => {
+    const adv = await ADV.lookup(r).catch(() => null);
+    if (!adv?.length) return;
+    const a = adv[0], led = r.earliest_public ? (a.coarse ? String(r.earliest_public).slice(0, 10) + 'T00:00:00Z' : r.earliest_public) : null;
+    const t = [a.t, led].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y))[0];
+    if (!(r.osv_ids || []).length) { r.osv_ids = adv.map(x => x.id); r.liveOsv = true; }
+    r.earliest_public = t; r.publicAt = a.publicAt; r.firstSource = a.firstSource;
+    r.lead_hours = a.coarse ? null : Math.round((Date.parse(t) - Date.parse(r.flagged_at)) / 36e5 * 10) / 10;
   }));
   feed.revealed = [...(feed.revealed || []), ...(feed.reported || []).filter(r => r.liveOsv && !(feed.revealed || []).some(x => x.commitment === r.commitment))];
   feed.reported = (feed.reported || []).filter(r => !r.liveOsv);

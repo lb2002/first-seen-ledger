@@ -37,6 +37,7 @@
   <pre id="cmd"></pre>
 </main>
 <script src="ots-browser.js?v=2"></script>
+<script src="osv-browser.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,11 +60,9 @@ async function osvLookup(r) {
   try { const j = await (await fetch('https://api.osv.dev/v1/query', { method: 'POST', body: JSON.stringify({ package: { ecosystem: OSV_ECO[r.ecosystem], name: r.name }, version: r.version }) })).json(); return (j.vulns || []).map(v => v.id).filter(id => /^(MAL-|RUSTSEC-)/.test(id)); } catch { return []; }
 }
 async function osvInfo(r) {
-  const out = [];
-  for (const id of r.osv_ids || []) {
-    try { const j = await (await fetch(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`)).json(); out.push({ id, published: j.published, aliases: j.aliases || [], sources: (j.database_specific?.['malicious-packages-origins'] || []).map(o => o.source).filter(Boolean), credits: (j.credits || []).map(c => c.name).filter(Boolean) }); } catch { out.push({ id }); }
-  }
-  return out;
+  // osv-browser.js: earliest of several OSV copies and the ossf/malicious-packages record (OSV backdates advisories).
+  const adv = await ADV.lookup(r).catch(() => null);
+  return (adv || []).map(a => ({ id: a.id, published: a.t, aliases: a.aliases, sources: a.sources, credits: a.credits, publicAt: a.publicAt, firstSource: a.firstSource }));
 }
 
 async function main() {
@@ -74,7 +73,7 @@ async function main() {
   const match = x => x.commitment === key || `${x.ecosystem}:${x.name}@${x.version}` === key;
   let reportedOnly = !(feed.revealed || []).some(match) && (feed.reported || []).find(match);
   const r = (feed.revealed || []).find(match) || reportedOnly;
-  if (reportedOnly) { r.osv_ids = await osvLookup(r); r.reported = r.report_url; if (r.osv_ids.length) reportedOnly = false; }
+  if (reportedOnly) { r.osv_ids = ((await ADV.lookup(r).catch(() => null)) || []).map(a => a.id); r.reported = r.report_url; if (r.osv_ids.length) reportedOnly = false; }
   if (!r) {
     const open = (feed.flags || []).find(f => f.commitment === key);
     $('title').textContent = open ? 'Open find (still hashed)' : 'Not found';
@@ -92,7 +91,9 @@ async function main() {
   const pubs = osv.map(o => o.published).filter(Boolean).sort();
   const osvLive = pubs.length > 0;
   const coarse = osv.some(o => o.coarse && o.published === pubs[0]) || (!osvLive && coarseOf((r.osv_ids || [])[0], r.earliest_public));
-  const pub = pubs[0] || (coarse ? String(r.earliest_public).slice(0, 10) + 'T00:00:00Z' : r.earliest_public);
+  // Never later than the ledger's copy: OSV replicas can briefly serve an older, later "published" value.
+  const ledgerPub = r.earliest_public ? (coarse ? String(r.earliest_public).slice(0, 10) + 'T00:00:00Z' : r.earliest_public) : null;
+  const pub = [pubs[0], ledgerPub].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
   // commitment check in the browser
   let hashOk = false;
   try {
@@ -118,7 +119,8 @@ async function main() {
   } else if (r.batch) ev.push({ t: null, cls: '', what: 'Bitcoin confirmation pending', how: 'OpenTimestamps calendars usually confirm within a few hours' });
   if (pb.restamped_at) ev.push({ t: pb.restamped_at, cls: 'x', what: 'Batch stamped late', how: 'this batch got no proof when it was written (all calendars failed); its proofs date from this moment' });
   if (!osvLive && (r.osv_ids || []).length) ev.push({ t: pub, cls: 'x', what: `Advisory ${esc(r.osv_ids.join(', '))} (time copied from the ledger)`, how: 'api.osv.dev unreachable right now; reload to fetch it live' });
-  for (const o of osv.filter(o => o.published)) ev.push({ t: o.published, cls: 'x', what: `Advisory <a href="https://osv.dev/vulnerability/${encodeURIComponent(o.id)}">${esc(o.id)}</a>${o.aliases?.length ? ' (' + o.aliases.map(esc).join(', ') + ')' : ''} published${o.coarse ? ' (date only)' : ''}`, how: o.published ? `live from api.osv.dev${o.coarse ? '; the source gives a day, counted from 00:00 UTC' : ''}` : 'api.osv.dev unreachable right now' });
+  for (const o of osv.filter(o => o.publicAt && !o.coarse && o.publicAt > o.published)) ev.push({ t: o.publicAt, cls: '', what: `Advisory ${esc(o.id)} becomes visible in OSV`, how: 'import time of its first source; OSV dates the advisory earlier, to the first detection' });
+  for (const o of osv.filter(o => o.published)) ev.push({ t: o.published, cls: 'x', what: `Advisory <a href="https://osv.dev/vulnerability/${encodeURIComponent(o.id)}">${esc(o.id)}</a>${o.aliases?.length ? ' (' + o.aliases.map(esc).join(', ') + ')' : ''} ${o.coarse ? 'published (date only)' : 'dated by OSV (earliest detection' + (o.firstSource ? ', ' + esc(o.firstSource) : '') + ')'}`, how: o.published ? `live from api.osv.dev and ossf/malicious-packages, earliest copy wins${o.coarse ? '; the source gives a day, counted from 00:00 UTC' : ''}` : 'api.osv.dev unreachable right now' });
   if (r.reported && !reportedOnly && /^https:/.test(r.report_url || r.reported)) ev.push({ t: r.reported_at, cls: "", what: `Our public report: <a href="${esc(r.report_url || r.reported)}">OpenSSF PR</a>`, how: 'filed by First Seen' });
   ev.sort((a, b) => (a.t ? Date.parse(a.t) : Infinity) - (b.t ? Date.parse(b.t) : Infinity));
   $('tl').innerHTML = ev.map(e => `<li class="${e.cls}"><div class="t">${esc(fmt(e.t))}</div><div class="what">${e.what}</div><div class="how">${e.how}</div></li>`).join('');
@@ -134,7 +136,7 @@ async function main() {
     $('tl').innerHTML = ev.map(e => `<li class="${e.cls}"><div class="t">${esc(fmt(e.t))}</div><div class="what">${e.what}</div><div class="how">${e.how}</div></li>`).join('');
   }
   else if (!r.batch || !valid) { v.className = 'verdict warn'; v.innerHTML = r.batch ? 'The commitment does not match its batch: <b>no proof</b>.' : '<b>No time proof.</b> This find was flagged before the ledger kept pending flags on disk, and a restart dropped it before its batch.'; }
-  else if (best && pub && Date.parse(best[1]) < Date.parse(pub)) { v.className = 'verdict ok'; const lm = Math.floor((Date.parse(pub) - Date.parse(best[1])) / 6e4); v.innerHTML = `<b>Lead proven: ${lm >= 120 ? (lm / 60).toFixed(1) + ' h' : lm + ' min'} before the first public advisory.</b><br><span class="how">${esc(best[0])} timestamp ${esc(fmt(best[1]))} vs advisory ${esc(fmt(pub))}.</span>`; }
+  else if (best && pub && Date.parse(best[1]) < Date.parse(pub)) { v.className = 'verdict ok'; const lm = Math.floor((Date.parse(pub) - Date.parse(best[1])) / 6e4); const pa = osv.find(o => o.publicAt)?.publicAt, vm = pa && !coarse ? Math.floor((Date.parse(pa) - Date.parse(best[1])) / 6e4) : null; v.innerHTML = `<b>Lead proven: ${lm >= 120 ? (lm / 60).toFixed(1) + ' h' : lm + ' min'} before OSV's advisory time.</b><br><span class="how">${esc(best[0])} timestamp ${esc(fmt(best[1]))} vs advisory ${esc(fmt(pub))} (OSV dates an advisory to the earliest detection by any of its sources).${vm > 0 ? ` The advisory became visible in OSV at ${esc(fmt(pa))}, ${vm >= 120 ? (vm / 60).toFixed(1) + ' h' : vm + ' min'} after our proof.` : ''}</span>`; }
   else if (best) { v.className = 'verdict'; v.innerHTML = `<b>Existence proven, lead not proven.</b> The earliest independent timestamp (${esc(best[0])}, ${esc(fmt(best[1]))}) is ${coarse ? 'on or after the advisory date' : dur(Date.parse(best[1]) - Date.parse(pub)) + ' after the advisory'}.`; }
   else { v.className = 'verdict'; v.innerHTML = 'Stamped; waiting for the first independent timestamp to confirm.'; }
   if (r.reported && !reportedOnly) {
