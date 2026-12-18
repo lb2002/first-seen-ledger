@@ -1,44 +1,58 @@
 {
  "version": 1,
- "updated": "2026-12-17T23:48:51.086Z",
+ "updated": "2026-12-18T00:48:43.101Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 97446,
-  "judged": 4293,
+  "scanned": 99026,
+  "judged": 4438,
   "flagged": 36,
   "retracted": 181,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 35,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 19,
-  "medianLeadHours": 1,
+  "medianLeadHours": 0.9,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
    "2026-12-17": {
-    "checked": 66656,
+    "checked": 66970,
     "byEcosystem": {
-     "npm": 45130,
-     "pypi": 7452,
-     "huggingface": 3962,
-     "crates": 8334,
-     "rubygems": 1026,
-     "openvsx": 752
+     "npm": 45301,
+     "pypi": 7510,
+     "huggingface": 3982,
+     "crates": 8386,
+     "rubygems": 1032,
+     "openvsx": 759
     },
-    "judgedByAI": 3123,
+    "judgedByAI": 3150,
     "medianSecondsUploadToVerdict": 23,
     "sample": 2000
+   },
+   "2026-12-18": {
+    "checked": 1268,
+    "byEcosystem": {
+     "npm": 694,
+     "crates": 241,
+     "huggingface": 94,
+     "pypi": 208,
+     "rubygems": 11,
+     "openvsx": 20
+    },
+    "judgedByAI": 119,
+    "medianSecondsUploadToVerdict": 24,
+    "sample": 1258
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 88446,
-   "metaScore2": 49092,
-   "strongStaticRule": 402,
+   "scanned": 90026,
+   "metaScore2": 49291,
+   "strongStaticRule": 417,
    "registryFact": 63,
-   "judged": 3759,
-   "blockDecisionsBeforeGate": 1290,
+   "judged": 3904,
+   "blockDecisionsBeforeGate": 1292,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 72,
    "confirmed": 19,
@@ -196,8 +210,9 @@
    "osv_ids": [
     "MAL-2026-21934"
    ],
-   "earliest_public": "2026-12-16T20:23:36Z",
-   "lead_hours": 1.4,
+   "earliest_public": "2026-12-16T19:01:02Z",
+   "osv_published_first_seen": "2026-12-16T20:23:36Z",
+   "lead_hours": 0,
    "commitment": "4085be04af3256462d6fa29cd259e4fa72de79bf60df1f0b8e6d5e2d3ef34c96",
    "batch": "commitments/2026-12-16/190658.txt",
    "salt": "e184e075dbb24f42a13204e85c81c15b",
