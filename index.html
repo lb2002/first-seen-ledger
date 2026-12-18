@@ -55,6 +55,11 @@
   ol.judge { margin: 12px 0 4px; padding-left: 22px; max-width: 820px; font-size: .95em; }
   ol.judge li { margin: 4px 0; }
   .headline b.big { color: var(--accent); }
+  .camps { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:12px; margin-top:8px; }
+  .camp { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  .camp h3 { margin:0 0 4px; font-size:1.02em; }
+  .camp .big { font-size:1.6em; font-weight:700; color:var(--accent); line-height:1.1; }
+  .camp ul { margin:6px 0 0; padding-left:18px; } .camp li { margin:2px 0; }
   .hero { margin-top:22px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; }
   .hero h2 { margin:0 0 4px; font-size:16px; }
   .hero ol { list-style:none; padding:0; margin:10px 0 6px; display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:8px; }
@@ -101,6 +106,12 @@
   </header>
 
   <section class="hero" id="hero" hidden></section>
+
+  <section id="campaignsWrap" hidden>
+    <h2>Campaigns caught</h2>
+    <p class="muted" id="campaignsSum"></p>
+    <div class="camps" id="campaigns"></div>
+  </section>
 
   <div class="stats" id="stats"></div>
 
@@ -270,12 +281,14 @@ function leadsTimeline() {
     const all = [...tsa, btc && ['Bitcoin block ' + pb.bitcoin.height, btc]].filter(Boolean).sort((a, b) => a[1] - b[1]);
     if (!all.length || all[0][1] >= pub) return null;
     return { r, a, pub, coarse: a.coarse, best: all[0], lead: Math.floor((pub - all[0][1]) / 6e4), ana: Math.floor((a.ana - all[0][1]) / 6e4), btcLead: btc && btc < pub ? Math.floor((pub - btc) / 6e4) : null, signers: tsa.filter(x => x[1] < pub).map(x => x[0]) };
-  }).filter(Boolean).sort((a, b) => String(a.r.flagged_at).localeCompare(String(b.r.flagged_at)));
+  }).filter(Boolean).sort((a, b) => String(a.r.flagged_at).localeCompare(String(b.r.flagged_at)))
+    // one bar per package: its version with the longest proven lead
+    .filter((x, i, all) => !all.some((y, j) => j !== i && y.r.ecosystem === x.r.ecosystem && y.r.name === x.r.name && (y.lead > x.lead || (y.lead === x.lead && j < i))));
   if (!rows.length) return;
   const max = Math.max(...rows.map(x => x.lead)), m = mm;
   const med = arr => { const v = arr.slice().sort((a, b) => a - b); return v[Math.floor((v.length - 1) / 2)]; };
   const anaPos = rows.filter(x => x.a.mainIsPublic).map(x => Math.max(0, x.ana));
-  document.getElementById('leadsSum').textContent = `${rows.length} find${rows.length > 1 ? 's' : ''} proven by a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block) before the advisory was public in OSV. Longest ${m(max)}, median ${m(med(rows.map(x => x.lead)))}.${anaPos.length ? ` Against OpenSSF's automated analysis (OSV's "published", which OSV dates back to the earliest detection) the margin is smaller: median ${m(med(anaPos))}.` : ''} Bar = earliest independent proof to the public advisory (import time of its first source; date-only advisories count from 00:00 UTC).`;
+  document.getElementById('leadsSum').textContent = `${rows.length} package${rows.length > 1 ? 's' : ''} (best version each) proven by a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block) before the advisory was public in OSV. Longest ${m(max)}, median ${m(med(rows.map(x => x.lead)))}.${anaPos.length ? ` Against OpenSSF's automated analysis (OSV's "published", which OSV dates back to the earliest detection) the margin is smaller: median ${m(med(anaPos))}.` : ''} Bar = earliest independent proof to the public advisory (import time of its first source; date-only advisories count from 00:00 UTC).`;
   const t = s => new Date(s).toISOString().slice(11, 16);
   document.getElementById('leads').innerHTML = rows.map(x => {
     const w = Math.max(2, Math.round(x.lead / max * 78));
@@ -287,6 +300,58 @@ function leadsTimeline() {
       <div class="bar" aria-label="${esc(tip)}"><i style="width:${w}%"></i><span style="left:${w}%">${m(x.lead)}</span></div><div class="how">${how}</div></div>`;
   }).join('');
   document.getElementById('leadsWrap').hidden = false;
+}
+
+// Campaigns: three or more different packages of one ecosystem flagged with gaps under 12 h. Built from the feed, so
+// new campaigns appear by themselves once they are confirmed.
+function campaigns() {
+  const ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', openvsx: 'Open VSX', huggingface: 'Hugging Face' };
+  const byEco = {};
+  for (const r of feed.revealed || []) (byEco[r.ecosystem] ||= []).push(r);
+  const groups = [];
+  for (const rs of Object.values(byEco)) {
+    rs.sort((a, b) => String(a.flagged_at).localeCompare(String(b.flagged_at)));
+    let cur = [];
+    for (const r of rs) { if (cur.length && Date.parse(r.flagged_at) - Date.parse(cur[cur.length - 1].flagged_at) > 12 * 3600e3) { groups.push(cur); cur = []; } cur.push(r); }
+    if (cur.length) groups.push(cur);
+  }
+  const camps = groups.filter(g => new Set(g.map(r => r.name)).size >= 3).sort((a, b) => String(b[0].flagged_at).localeCompare(String(a[0].flagged_at)));
+  if (!camps.length) return;
+  const med = v => { const s = v.slice().sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+  const secs = x => x < 120 ? Math.round(x) + ' s' : x < 7200 ? Math.round(x / 60) + ' min' : (x / 3600).toFixed(1) + ' h';
+  const hm = x => x >= 60 ? (x / 60).toFixed(1) + ' h' : x + ' min';
+  const day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const cards = camps.map(g => {
+    const names = [...new Set(g.map(r => r.name))], eco = g[0].ecosystem;
+    const owner = eco === 'huggingface' && names.every(n => n.split('/')[0] === names[0].split('/')[0]) ? names[0].split('/')[0] : null;
+    const cats = Object.entries(g.reduce((m, r) => (m[r.category] = (m[r.category] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]).map(x => String(x[0]).replace(/_/g, ' '));
+    const up = g.filter(r => r.uploaded_at).map(r => (Date.parse(r.flagged_at) - Date.parse(r.uploaded_at)) / 1000).filter(x => x >= 0);
+    const ls = g.map(r => ({ r, l: provenLeads2(r), a: advTimes(r) }));
+    const pub = ls.filter(x => x.l && x.l.mainIsPublic && x.l.main > 0), anaMax = Math.max(0, ...pub.map(x => x.l.ana));
+    const datedOnly = ls.filter(x => x.a?.coarse).length, hub = g.filter(r => r.confirmed_by).length, noproof = g.filter(r => !r.batch).length;
+    const after = ls.filter(x => x.l && x.a && !x.a.coarse && x.l.main <= 0).length;
+    const ids = [...new Set(g.flatMap(r => r.osv_ids || []))].sort();
+    const credits = [...new Set(g.flatMap(r => r.credits || []))].filter(c => !/first.?seen/i.test(c));
+    const ours = g.some(r => r.reported);
+    const best = pub.sort((a, b) => b.l.main - a.l.main)[0];
+    const lines = [];
+    if (up.length) lines.push(`Flagged a median <b>${secs(med(up))}</b> after upload${Math.max(...up) > 300 ? ` (slowest ${secs(Math.max(...up))})` : ''}.`);
+    if (pub.length) lines.push(`<b>${pub.length} of ${g.length}</b> versions signed by DigiCert/Sectigo or anchored in Bitcoin before the advisory was public in OSV, up to <b>${hm(best.l.main)}</b>${anaMax > 0 ? `; up to ${hm(anaMax)} before OSV's "published" time (earliest detection)` : ''}.`);
+    if (after) lines.push(`${after} version${after > 1 ? 's have' : ' has'} no proof from before the public advisory (existence proven, no lead claimed).`);
+    if (datedOnly) lines.push(`Advisories are date-only (RustSec), so no lead in minutes is claimed.`);
+    if (hub) lines.push(`Confirmed by a Hugging Face takedown (repo disabled); no advisory, so no lead is claimed.`);
+    if (noproof) lines.push(`${noproof} early version${noproof > 1 ? 's have' : ' has'} no time proof (lost in a monitor restart).`);
+    if (ids.length) lines.push(`Advisories: ${ids.length > 3 ? `${esc(ids[0])} … ${esc(ids[ids.length - 1])} (${ids.length})` : ids.map(esc).join(', ')}${credits.length ? `, credited to ${esc(credits.join(', '))}` : ''}${ours ? '; we also filed public OpenSSF reports' : credits.length ? ', not to us' : ''}.`);
+    const link = best ? `<a href="proof.html?c=${encodeURIComponent(best.r.commitment)}">best proof: ${esc(best.r.name)}@${esc(best.r.version)} →</a>` : `<a href="proof.html?c=${encodeURIComponent(g[0].commitment)}">a proof →</a>`;
+    return `<div class="camp"><h3>${esc(ECO[eco] || eco)} · ${day(g[0].flagged_at)}${owner ? ' · ' + esc(owner) : ''}</h3>
+      <div class="big">${names.length} packages, ${g.length} versions</div>
+      <div class="muted">${esc(cats.slice(0, 2).join(', '))} · ${esc(names.slice(0, 4).map(n => owner ? n.slice(owner.length + 1) : n).join(', '))}${names.length > 4 ? ', …' : ''}</div>
+      <ul>${lines.map(x => `<li>${x}</li>`).join('')}</ul><div>${link}</div></div>`;
+  });
+  const nv = camps.reduce((n, g) => n + g.length, 0);
+  document.getElementById('campaignsSum').textContent = `${camps.length} campaigns, ${nv} of ${(feed.revealed || []).length} confirmed releases. Newest first; everything below is recomputed in your browser from the public ledger and live OSV.`;
+  document.getElementById('campaigns').innerHTML = cards.join('');
+  document.getElementById('campaignsWrap').hidden = false;
 }
 
 function stat(value, label) { return `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`; }
@@ -308,7 +373,7 @@ async function load() {
     const a = adv[0], led = r.earliest_public ? (a.coarse ? String(r.earliest_public).slice(0, 10) + 'T00:00:00Z' : r.earliest_public) : null;
     const t = [a.t, led].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y))[0];
     if (!(r.osv_ids || []).length) { r.osv_ids = adv.map(x => x.id); r.liveOsv = true; }
-    r.earliest_public = t; r.firstSource = a.firstSource;
+    r.earliest_public = t; r.firstSource = a.firstSource; r.credits = [...new Set(adv.flatMap(x => x.credits || []))]; r.sources = [...new Set(adv.flatMap(x => x.sources || []))];
     r.publicAt = [...adv.map(x => x.publicAt), r.osv_public_at].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y))[0] || null;
     r.lead_hours = a.coarse ? null : Math.round((Date.parse(t) - Date.parse(r.flagged_at)) / 36e5 * 10) / 10;
   }));
@@ -316,6 +381,7 @@ async function load() {
   feed.reported = (feed.reported || []).filter(r => !r.liveOsv);
   try { hero(); } catch (e) { console.warn('hero', e); }
   try { leadsTimeline(); } catch (e) { console.warn('leads', e); }
+  try { campaigns(); } catch (e) { console.warn('campaigns', e); }
   const provenLeads = (feed.revealed || []).filter(r => provenLead(r) > 0);
   // Median lead vs the public advisory, recomputed from the live times (feed's stats.medianLeadHoursPublic as fallback).
   const pubLeads = (feed.revealed || []).map(r => { const a = advTimes(r); return a && !a.coarse ? (a.main - Date.parse(r.flagged_at)) / 36e5 : null; }).filter(x => x != null).sort((a, b) => a - b);
