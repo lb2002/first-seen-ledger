@@ -8,13 +8,15 @@ moment it is raised; the package name is revealed only after OSV confirms the fi
 **In 30 seconds, in the browser:** open the [finds page](https://lb2002.github.io/first-seen-ledger/), click
 *Proof page* next to a find. It shows upload, our flag, the signed and Bitcoin timestamps and the advisory on one
 timeline, recomputes the commitment in your browser, and *check in Bitcoin now* asks two block explorers live.
-It says **Lead proven** only when an independent timestamp is earlier than OSV's advisory time.
+It says **Lead proven** only when an independent timestamp is earlier than the advisory.
 
-**What "advisory time" means:** OSV dates an advisory to the earliest detection among its sources, and can move it
-earlier when a source is merged in later (on 18 Dec MAL-2026-22004 moved from 20:06 to 18:30 UTC when OpenSSF Package
-Analysis was imported). All tools here read several api.osv.dev copies plus the record in
-[ossf/malicious-packages](https://github.com/ossf/malicious-packages) and use the earliest time, so a lead shown here can
-only shrink, never grow. When the advisory became *visible* in OSV (import time) is shown separately on the proof page.
+**Which advisory time:** the headline lead is measured against the moment the advisory became **public in OSV**: the
+earliest `import_time` of its sources (`malicious-packages-origins`, read live from api.osv.dev and OSV's GCS export, or
+the feed's `osv_public_at`). Shown second is the lead over OSV's `published` time, which OSV dates back to the earliest
+detection among its sources and can move earlier when a source is merged in later (on 18 Dec MAL-2026-22004 moved from
+20:06 to 18:30 UTC when OpenSSF Package Analysis was imported). For pyhrev200 that is 2.5 h before the public advisory
+and 21 min before OpenSSF's automated analysis. All tools read several copies and use the earliest time of each kind.
+Date-only advisories (RustSec) count from 00:00 UTC of that day.
 
 **Every proof at once, no install:** [verify.html](https://lb2002.github.io/first-seen-ledger/verify.html?run) checks all
 published finds in your browser: commitment hash and batch, both RFC 3161 tokens (CMS signature and certificate

@@ -306,13 +306,16 @@ async function osvPublished(ids, line) {
     if (id.startsWith('MAL-') && line && GH_ECO[line.ecosystem]) {
       try { const r = await fetch(`https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/${GH_ECO[line.ecosystem]}/${line.package}/${id}.json`); if (r.ok) copies.push(await r.json()); } catch {}
     }
+    // OSV's GCS export carries the same record (incl. malicious-packages-origins with import_time).
+    const gcsEco = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' }[line?.ecosystem];
+    if (gcsEco) { try { const r = await fetch(`https://osv-vulnerabilities.storage.googleapis.com/${encodeURIComponent(gcsEco)}/${id}.json`); if (r.ok) copies.push(await r.json()); } catch {} }
     if (!copies.length) continue;
     reached = true;
     const orig = copies.flatMap(j => j.database_specific?.['malicious-packages-origins'] || []);
     const c = dateOnly(id, copies[0].published);
     let t = [...copies.map(j => j.published), ...orig.map(o => o.modified_time)].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
-    const imp = orig.map(o => o.import_time).filter(Boolean).sort()[0];
-    if (imp && (!publicAt || imp < publicAt)) publicAt = imp;
+    const imp = orig.map(o => o.import_time).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    if (imp && (!publicAt || Date.parse(imp) < Date.parse(publicAt))) publicAt = imp;
     if (c) t = t.slice(0, 10) + 'T00:00:00Z';
     if (!first || t < first) { first = t; coarse = c; }
   }
@@ -400,14 +403,22 @@ async function main() {
     const o = await osvPublished(r.osv_ids, line);
     // Never later than the ledger's copy (OSV replicas can briefly serve an older, later "published").
     const pub = [o?.t, o?.coarse ? null : r.earliest_public].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    // PRIMARY lead: vs the moment the advisory became public in OSV (earliest import_time of its sources, live, or the
+    // feed's osv_public_at). SECONDARY: vs OSV's "published", which OSV dates back to the earliest detection
+    // (for the pyhrev entries: OpenSSF's automated package analysis).
+    const pa = o?.coarse ? null : [o?.publicAt, r.osv_public_at].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    const pubMain = pa && pub ? new Date(Math.max(Date.parse(pa), Date.parse(pub))).toISOString().replace(/\.\d+Z$/, 'Z') : pub;
+    const mins = (t, ref) => Math.floor((Date.parse(ref) - Date.parse(t)) / 6e4);
+    const dur = m => m >= 120 ? `${(m / 60).toFixed(1)} h` : `${m} min`;
     if (pub) {
-      console.log(`     OSV ${(r.osv_ids || []).join(', ')} published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub} ${o ? '(live from api.osv.dev and ossf/malicious-packages, earliest wins)' : '(api.osv.dev unreachable: value copied from the ledger)'}`);
-      if (o?.publicAt && !o.coarse) console.log(`     (OSV dates the advisory to its earliest detection; it became visible in OSV at ${o.publicAt.replace(/\.\d+Z$/, 'Z')})`);
-      for (const [what, t] of proven) { const h = Number(hrs(t, pub)); console.log(h > 0 ? `AHEAD ${what} proves the flag existed ${h} h (${Math.floor((Date.parse(pub) - Date.parse(t)) / 6e4)} min) before the OSV advisory${o?.coarse ? ' (before the advisory date began)' : ''}` : o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${-h} h after the OSV advisory (proves existence, not the lead)`); }
-    }
-    if (pub && o?.publicAt && !o.coarse && proven.length) {
-      const e = proven.map(p => p[1]).sort((a, b) => Date.parse(a) - Date.parse(b))[0], mins = Math.floor((Date.parse(o.publicAt) - Date.parse(e)) / 6e4);
-      if (mins > 0) console.log(`     the earliest proof is ${mins} min before the advisory became visible in OSV`);
+      console.log(`     OSV ${(r.osv_ids || []).join(', ')}${pa ? ` public in OSV ${pubMain} (import time of its first source)` : ''}; published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub + ' (OSV dates it back to the earliest detection)'} ${o ? '(live from api.osv.dev, OSV GCS and ossf/malicious-packages, earliest wins)' : '(OSV unreachable: value copied from the ledger)'}`);
+      for (const [what, t] of proven) {
+        const m = mins(t, pubMain);
+        if (m > 0) {
+          console.log(`AHEAD ${what} proves the flag existed ${dur(m)} before the ${pa ? 'public OSV advisory' : 'OSV advisory'}${o?.coarse ? ' (before the advisory date began)' : ''}`);
+          if (pa) { const a2 = mins(t, pub); console.log(`      vs OpenSSF's automated analysis (OSV published): ${a2 > 0 ? dur(a2) + ' ahead' : 'about the same time'}`); }
+        } else console.log(o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${dur(-m)} after the ${pa ? 'public ' : ''}OSV advisory (proves existence, not the lead)`);
+      }
     }
     if (!proven.length) failures++;
   }
