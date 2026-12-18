@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-18T13:53:34.732Z",
+ "updated": "2026-12-18T14:10:00.102Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 123092,
-  "judged": 6368,
-  "flagged": 49,
+  "scanned": 124041,
+  "judged": 6435,
+  "flagged": 54,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
@@ -14,10 +14,10 @@
   "confirmed": 23,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 6,
+   "flagged": 11,
    "confirmed": 0,
    "retracted": 0,
-   "open": 6,
+   "open": 11,
    "precisionDecided": null
   },
   "medianLeadHoursPublic": 1.1,
@@ -40,37 +40,37 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 25978,
+    "checked": 26927,
     "byEcosystem": {
-     "npm": 13745,
-     "crates": 4018,
-     "huggingface": 4031,
-     "pypi": 3619,
-     "rubygems": 226,
-     "openvsx": 339
+     "npm": 14167,
+     "crates": 4262,
+     "huggingface": 4127,
+     "pypi": 3787,
+     "rubygems": 232,
+     "openvsx": 352
     },
-    "judgedByAI": 2058,
-    "medianSecondsUploadToVerdict": 4938,
+    "judgedByAI": 2125,
+    "medianSecondsUploadToVerdict": 5059,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 114092,
-   "metaScore2": 52673,
-   "strongStaticRule": 674,
-   "registryFact": 89,
-   "judged": 5834,
-   "blockDecisionsBeforeGate": 1351,
+   "scanned": 115041,
+   "metaScore2": 52789,
+   "strongStaticRule": 691,
+   "registryFact": 90,
+   "judged": 5901,
+   "blockDecisionsBeforeGate": 1357,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 108,
+   "ledger": 113,
    "confirmed": 23,
    "retracted": 204
   },
   "sealed": {
-   "open": 20,
+   "open": 41,
    "stamped": 0,
-   "pending": 20,
+   "pending": 41,
    "confirmed": 0
   }
  },
@@ -347,6 +347,70 @@
    ],
    "commitment": "10db9799937d69598f96609a2b0761ba4610e131de9a6af66322b8c3984ce6d9",
    "batch": "commitments/2026-12-18/135209.txt",
+   "reported": null
+  },
+  {
+   "id": "a17d03476b8aa8992cf1c34b89a32c7971d75128c8ec0895a980343c78618f79",
+   "at": "2026-12-18T14:08:53.986Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "050ddbbfbc8a46840be65570c1d8a39a42e35f5d0a84ea710524f51a9fe1d187",
+   "batch": "commitments/2026-12-18/140936.txt",
+   "reported": null
+  },
+  {
+   "id": "b706b99820ac26a5368a6db063b04188145e7dc8d744ef2d2001452e6ae886c1",
+   "at": "2026-12-18T14:08:51.577Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "commitment": "736a9f14d4e1a8dd5a1e47af461fb8d9df1b4e3f7acb7c3e46d7a9e42009fad7",
+   "batch": "commitments/2026-12-18/140936.txt",
+   "reported": null
+  },
+  {
+   "id": "5911e18705eb8cf0af6e125676ee8341a8eeec855b600845ef903aebd3dce7ee",
+   "at": "2026-12-18T14:08:52.561Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "bb5df305b77fe820a7b187fbcdc8d9ed582976f8130dff081770b1a933a59fe8",
+   "batch": "commitments/2026-12-18/140936.txt",
+   "reported": null
+  },
+  {
+   "id": "fb1f7c5d4720a3c8695c934b4e58b649eda43cbdb006a1e17288f8c11bd8abcc",
+   "at": "2026-12-18T14:08:59.718Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "db65bd68057488591992e7adbd45dc712e17031b39320ce16c740d7c9abe9d14",
+   "batch": null,
+   "reported": null
+  },
+  {
+   "id": "04574b8433cceaea20cd89302404f086c22de5fa4c0764f5d867b653ceb77c16",
+   "at": "2026-12-18T14:09:04.325Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "3a7b9ff298f73d5fc29cce747013570b90fda042d532f7b986040dfcc294b893",
+   "batch": null,
    "reported": null
   }
  ],
