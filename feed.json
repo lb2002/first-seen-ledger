@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-18T07:22:36.529Z",
+ "updated": "2026-12-18T07:29:19.071Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 109924,
-  "judged": 5248,
+  "scanned": 110136,
+  "judged": 5274,
   "flagged": 44,
   "retracted": 195,
   "retractedBeforeGate": 146,
@@ -32,28 +32,28 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 12196,
+    "checked": 12416,
     "byEcosystem": {
-     "npm": 7195,
-     "crates": 2123,
-     "huggingface": 991,
-     "pypi": 1586,
-     "rubygems": 97,
-     "openvsx": 204
+     "npm": 7332,
+     "crates": 2150,
+     "huggingface": 1011,
+     "pypi": 1619,
+     "rubygems": 98,
+     "openvsx": 206
     },
-    "judgedByAI": 933,
-    "medianSecondsUploadToVerdict": 24,
+    "judgedByAI": 961,
+    "medianSecondsUploadToVerdict": 26,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 100924,
-   "metaScore2": 50490,
-   "strongStaticRule": 548,
-   "registryFact": 78,
-   "judged": 4714,
-   "blockDecisionsBeforeGate": 1316,
+   "scanned": 101136,
+   "metaScore2": 50532,
+   "strongStaticRule": 551,
+   "registryFact": 82,
+   "judged": 4740,
+   "blockDecisionsBeforeGate": 1317,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 94,
    "confirmed": 19,
