@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-18T14:11:40.540Z",
+ "updated": "2026-12-18T14:12:39.339Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 124108,
-  "judged": 6445,
+  "scanned": 124131,
+  "judged": 6448,
   "flagged": 62,
   "retracted": 204,
   "retractedBeforeGate": 146,
@@ -13,11 +13,11 @@
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 23,
   "sinceDecisionRule": {
-   "since": "2026-12-18T13:44:24Z",
-   "flagged": 19,
+   "since": "2026-12-18T14:12:20Z",
+   "flagged": 0,
    "confirmed": 0,
    "retracted": 0,
-   "open": 19,
+   "open": 0,
    "precisionDecided": null
   },
   "medianLeadHoursPublic": 1.1,
@@ -40,27 +40,27 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 26994,
+    "checked": 27050,
     "byEcosystem": {
-     "npm": 14208,
-     "crates": 4266,
-     "huggingface": 4131,
-     "pypi": 3805,
-     "rubygems": 232,
-     "openvsx": 352
+     "npm": 14230,
+     "crates": 4275,
+     "huggingface": 4152,
+     "pypi": 3807,
+     "rubygems": 233,
+     "openvsx": 353
     },
-    "judgedByAI": 2135,
-    "medianSecondsUploadToVerdict": 5060,
+    "judgedByAI": 2139,
+    "medianSecondsUploadToVerdict": 5058,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 115108,
-   "metaScore2": 52805,
-   "strongStaticRule": 698,
+   "scanned": 115131,
+   "metaScore2": 52809,
+   "strongStaticRule": 699,
    "registryFact": 90,
-   "judged": 5911,
+   "judged": 5914,
    "blockDecisionsBeforeGate": 1364,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 121,
@@ -68,9 +68,9 @@
    "retracted": 204
   },
   "sealed": {
-   "open": 41,
+   "open": 42,
    "stamped": 0,
-   "pending": 41,
+   "pending": 42,
    "confirmed": 0
   }
  },
@@ -397,7 +397,7 @@
     "claude"
    ],
    "commitment": "db65bd68057488591992e7adbd45dc712e17031b39320ce16c740d7c9abe9d14",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -410,7 +410,7 @@
     "claude"
    ],
    "commitment": "3a7b9ff298f73d5fc29cce747013570b90fda042d532f7b986040dfcc294b893",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -423,7 +423,7 @@
     "claude"
    ],
    "commitment": "6d82457c9010f604f6ec7196ce18001f63c90a7211bc9ec1ec6d3475a715af22",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -436,7 +436,7 @@
     "claude"
    ],
    "commitment": "2a6c2796ce9f819bb9f724aa15728b557dceb2f6cad6cd36dcc890a32496dc56",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -449,7 +449,7 @@
     "claude"
    ],
    "commitment": "14e24a5d37e86f50f8e4b67c80d829baa9b8fc432233db98691b643c78353b14",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -462,7 +462,7 @@
     "claude"
    ],
    "commitment": "d43dc0197bcc3a6e4a9de4cb97e4d851f74949e326628f3804d4f75fa074563f",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -475,7 +475,7 @@
     "claude"
    ],
    "commitment": "3546da2b4f1b8d126cfe3d5a71a0d9a084f5986e773bc865e352560d509e4692",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -488,7 +488,7 @@
     "claude"
    ],
    "commitment": "0117d1d0c291f609a2da6548e62bf295e485cb882a4cde2f8ca17128a95caad2",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -500,7 +500,7 @@
     "judge"
    ],
    "commitment": "1ed5493e441519ea613cf7d3afe204b7707141f625c6f2620f4710aca794eb16",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   },
   {
@@ -513,7 +513,7 @@
     "claude"
    ],
    "commitment": "e1c65f58addcd40265cbaf613b9a8d6ffa77017fe83d614ed413cd08d0d33a56",
-   "batch": null,
+   "batch": "commitments/2026-12-18/141221.txt",
    "reported": null
   }
  ],
