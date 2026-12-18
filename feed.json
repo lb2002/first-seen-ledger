@@ -1,17 +1,25 @@
 {
  "version": 1,
- "updated": "2026-12-18T12:27:29.799Z",
- "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
+ "updated": "2026-12-18T13:15:18.393Z",
+ "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 119426,
-  "judged": 6099,
+  "scanned": 121637,
+  "judged": 6261,
   "flagged": 35,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 19,
+  "confirmed": 23,
+  "sinceDecisionRule": {
+   "since": "2026-12-18T13:13:14Z",
+   "flagged": 0,
+   "confirmed": 0,
+   "retracted": 0,
+   "open": 0,
+   "precisionDecided": null
+  },
   "medianLeadHoursPublic": 1.1,
   "medianLeadHours": 0.4,
   "reportsFiledByUs": 10,
@@ -32,67 +40,41 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 21706,
+    "checked": 24345,
     "byEcosystem": {
-     "npm": 12170,
-     "crates": 3387,
-     "huggingface": 2734,
-     "pypi": 2941,
-     "rubygems": 183,
-     "openvsx": 291
+     "npm": 13187,
+     "crates": 3741,
+     "huggingface": 3528,
+     "pypi": 3370,
+     "rubygems": 198,
+     "openvsx": 321
     },
-    "judgedByAI": 1786,
-    "medianSecondsUploadToVerdict": 4841,
+    "judgedByAI": 1949,
+    "medianSecondsUploadToVerdict": 4886,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 110426,
-   "metaScore2": 52074,
-   "strongStaticRule": 639,
+   "scanned": 112637,
+   "metaScore2": 52403,
+   "strongStaticRule": 653,
    "registryFact": 86,
-   "judged": 5565,
+   "judged": 5727,
    "blockDecisionsBeforeGate": 1337,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 94,
-   "confirmed": 19,
+   "confirmed": 23,
    "retracted": 204
+  },
+  "sealed": {
+   "open": 0,
+   "stamped": 0,
+   "pending": 0,
+   "confirmed": 0
   }
  },
  "flags": [
-  {
-   "id": "71cd5b3e631b19b8bed5c0659df44127ae0cd27d0433ece3a3735e41bbdad41c",
-   "at": "2026-12-16T19:35:50.375Z",
-   "category": "other",
-   "commitment": "ef0c4ca5a0ca3c96e94dbb0b2882ec3518dd4c47fa4ec3bed57c0161cc07e98c",
-   "batch": "commitments/2026-12-16/194413.txt",
-   "reported": null
-  },
-  {
-   "id": "0ddcaa383b492b883bf5744e1e74fe2c672e50a9a4c3476501aab4f5728e0912",
-   "at": "2026-12-16T19:56:02.311Z",
-   "category": "remote_payload",
-   "commitment": "ff31b87cddd56b8eeb4199e07c4fff2766fd7b27c98b8db23626ecccb71c3766",
-   "batch": "commitments/2026-12-17/042657.txt",
-   "reported": null
-  },
-  {
-   "id": "1cf2e3afd78790d5c824a5abef77137c3331847af5e70a25a4b7cddae05cf5f3",
-   "at": "2026-12-16T20:11:28.266Z",
-   "category": "exfiltration",
-   "commitment": "e2b67bb47f112b4260c62c398fc322009efedb4d86b6fc9cf85491d809c1743a",
-   "batch": "commitments/2026-12-16/201706.txt",
-   "reported": null
-  },
-  {
-   "id": "b286573c3d54592da1f23e5de51e2045d8fd5bd3fd5dfd57daac4836c416082f",
-   "at": "2026-12-17T01:50:48.593Z",
-   "category": "other",
-   "commitment": "808eea259ef3a0db245dfa597da4312903c9de4f92ace7c6196e4c361cb78d19",
-   "batch": "commitments/2026-12-17/015708.txt",
-   "reported": null
-  },
   {
    "id": "0f900ff0bf578aaf244b4649dbbf32f49175840f2af2379358cfbddcb3ef6a1f",
    "at": "2026-12-17T07:07:11.966Z",
@@ -318,6 +300,24 @@
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:31:13.573Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.3\"}"
   },
   {
+   "ecosystem": "huggingface",
+   "name": "nordkayson73482/aws-probe-pkl1",
+   "version": "bad707b1fb114e3cad8e33baab7c120973b7f82c",
+   "uploaded_at": null,
+   "flagged_at": "2026-12-16T19:35:50.375Z",
+   "reported": null,
+   "category": "other",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-18T13:14:26.230Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "ef0c4ca5a0ca3c96e94dbb0b2882ec3518dd4c47fa4ec3bed57c0161cc07e98c",
+   "batch": "commitments/2026-12-16/194413.txt",
+   "salt": "66060460ce19fc1346954336af27cd41",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-16T19:35:50.375Z\",\"package\":\"nordkayson73482/aws-probe-pkl1\",\"verdict\":\"malicious\",\"version\":\"bad707b1fb114e3cad8e33baab7c120973b7f82c\"}"
+  },
+  {
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.4",
@@ -402,6 +402,24 @@
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T19:55:52.355Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.7\"}"
   },
   {
+   "ecosystem": "huggingface",
+   "name": "nordkayson73482/aws-probe-st3",
+   "version": "be8a9d4d7f650bd5e7b077e64d5c8d07e660b047",
+   "uploaded_at": null,
+   "flagged_at": "2026-12-16T19:56:02.311Z",
+   "reported": null,
+   "category": "remote_payload",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-18T13:14:49.707Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "ff31b87cddd56b8eeb4199e07c4fff2766fd7b27c98b8db23626ecccb71c3766",
+   "batch": "commitments/2026-12-17/042657.txt",
+   "salt": "a5f5b49fe0e3451461f7944f811e0510",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-16T19:56:02.311Z\",\"package\":\"nordkayson73482/aws-probe-st3\",\"verdict\":\"malicious\",\"version\":\"be8a9d4d7f650bd5e7b077e64d5c8d07e660b047\"}"
+  },
+  {
    "ecosystem": "pypi",
    "name": "pyhrev101",
    "version": "0.0.8",
@@ -421,6 +439,42 @@
    "batch": "commitments/2026-12-16/201706.txt",
    "salt": "b11378334a0590d48fbd67ee4b3a3ace",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-16T20:09:51.291Z\",\"package\":\"pyhrev101\",\"verdict\":\"malicious\",\"version\":\"0.0.8\"}"
+  },
+  {
+   "ecosystem": "huggingface",
+   "name": "nordkayson73482/aws-probe-rc",
+   "version": "e36d3ab86e4154d4d899e18795709e9efa07b7da",
+   "uploaded_at": null,
+   "flagged_at": "2026-12-16T20:11:28.266Z",
+   "reported": null,
+   "category": "exfiltration",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-18T13:14:50.485Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "e2b67bb47f112b4260c62c398fc322009efedb4d86b6fc9cf85491d809c1743a",
+   "batch": "commitments/2026-12-16/201706.txt",
+   "salt": "fee4ade262565819447582a9930740db",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-16T20:11:28.266Z\",\"package\":\"nordkayson73482/aws-probe-rc\",\"verdict\":\"malicious\",\"version\":\"e36d3ab86e4154d4d899e18795709e9efa07b7da\"}"
+  },
+  {
+   "ecosystem": "huggingface",
+   "name": "nordkayson73482/evil-lora",
+   "version": "2ff8b88c8081390e6e284387c7f980c29d52356c",
+   "uploaded_at": null,
+   "flagged_at": "2026-12-17T01:50:48.593Z",
+   "reported": null,
+   "category": "other",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-18T13:14:50.611Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "808eea259ef3a0db245dfa597da4312903c9de4f92ace7c6196e4c361cb78d19",
+   "batch": "commitments/2026-12-17/015708.txt",
+   "salt": "3f8b2245fd80c1717cd6b2ed2fbcf2d3",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-17T01:50:48.593Z\",\"package\":\"nordkayson73482/evil-lora\",\"verdict\":\"malicious\",\"version\":\"2ff8b88c8081390e6e284387c7f980c29d52356c\"}"
   },
   {
    "ecosystem": "crates",
@@ -575,5 +629,6 @@
    "salt": "99aa921b3651beda7a8662931abeccbb",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T19:13:51.232Z\",\"package\":\"pysyshelper201\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
   }
- ]
+ ],
+ "sealed_revealed": []
 }
