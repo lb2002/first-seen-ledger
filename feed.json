@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-18T01:01:50.992Z",
+ "updated": "2026-12-18T01:22:00.655Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 99320,
-  "judged": 4469,
-  "flagged": 36,
+  "scanned": 99760,
+  "judged": 4500,
+  "flagged": 37,
   "retracted": 181,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 35,
@@ -31,30 +31,30 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 1570,
+    "checked": 2010,
     "byEcosystem": {
-     "npm": 855,
-     "crates": 303,
-     "huggingface": 115,
-     "pypi": 261,
-     "rubygems": 12,
-     "openvsx": 24
+     "npm": 1075,
+     "crates": 413,
+     "huggingface": 144,
+     "pypi": 332,
+     "rubygems": 15,
+     "openvsx": 31
     },
-    "judgedByAI": 150,
+    "judgedByAI": 181,
     "medianSecondsUploadToVerdict": 25,
-    "sample": 1551
+    "sample": 1990
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 90320,
-   "metaScore2": 49336,
-   "strongStaticRule": 417,
+   "scanned": 90760,
+   "metaScore2": 49371,
+   "strongStaticRule": 420,
    "registryFact": 63,
-   "judged": 3935,
-   "blockDecisionsBeforeGate": 1292,
+   "judged": 3966,
+   "blockDecisionsBeforeGate": 1293,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 72,
+   "ledger": 73,
    "confirmed": 19,
    "retracted": 181
   }
@@ -194,6 +194,14 @@
    "category": "spam",
    "commitment": "2fc76f736cc0d9fc709f4c7ffef449f5a639daebde4ee75c798cbb61f3a8748a",
    "batch": "commitments/2026-12-17/222838.txt",
+   "reported": null
+  },
+  {
+   "id": "9f4441cbf0a69ce366cd6bf2e0d262cdcda6ab776841e85ab99d7e85a42cd614",
+   "at": "2026-12-18T01:20:28.197Z",
+   "category": "remote_payload",
+   "commitment": "01b266610840b8a98aec43ec6965e58e09436ba1684b294e7413f656a80c3c85",
+   "batch": "commitments/2026-12-18/012158.txt",
    "reported": null
   }
  ],
