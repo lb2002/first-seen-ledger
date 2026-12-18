@@ -1,15 +1,15 @@
 {
  "version": 1,
- "updated": "2026-12-18T07:29:19.071Z",
+ "updated": "2026-12-18T07:42:33.332Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 110136,
-  "judged": 5274,
-  "flagged": 44,
-  "retracted": 195,
+  "scanned": 110549,
+  "judged": 5299,
+  "flagged": 35,
+  "retracted": 204,
   "retractedBeforeGate": 146,
-  "retractedAfterGate": 49,
+  "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 19,
   "medianLeadHoursPublic": 1.4,
@@ -32,32 +32,32 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 12416,
+    "checked": 12829,
     "byEcosystem": {
-     "npm": 7332,
-     "crates": 2150,
-     "huggingface": 1011,
-     "pypi": 1619,
-     "rubygems": 98,
-     "openvsx": 206
+     "npm": 7570,
+     "crates": 2217,
+     "huggingface": 1049,
+     "pypi": 1677,
+     "rubygems": 107,
+     "openvsx": 209
     },
-    "judgedByAI": 961,
-    "medianSecondsUploadToVerdict": 26,
+    "judgedByAI": 986,
+    "medianSecondsUploadToVerdict": 24,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 101136,
-   "metaScore2": 50532,
-   "strongStaticRule": 551,
+   "scanned": 101549,
+   "metaScore2": 50574,
+   "strongStaticRule": 554,
    "registryFact": 82,
-   "judged": 4740,
-   "blockDecisionsBeforeGate": 1317,
+   "judged": 4765,
+   "blockDecisionsBeforeGate": 1318,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 94,
    "confirmed": 19,
-   "retracted": 195
+   "retracted": 204
   }
  },
  "flags": [
@@ -94,27 +94,11 @@
    "reported": null
   },
   {
-   "id": "7c43ff51613608f148e51fe4e30d6771bdd72ff8d064047cb7103ed301f0c0d3",
-   "at": "2026-12-17T06:41:10.977Z",
-   "category": "remote_payload",
-   "commitment": "58dc620b5096690594d822c93843dc2c67f18a9b4deddf2a1af4bfcd985e48b5",
-   "batch": "commitments/2026-12-17/064447.txt",
-   "reported": null
-  },
-  {
    "id": "0f900ff0bf578aaf244b4649dbbf32f49175840f2af2379358cfbddcb3ef6a1f",
    "at": "2026-12-17T07:07:11.966Z",
    "category": "none",
    "commitment": "43a7c17a95f69718d822394e61ee936318245c0227b7d28cc7ac8f31ce7b4a35",
    "batch": "commitments/2026-12-17/071754.txt",
-   "reported": null
-  },
-  {
-   "id": "eb2203b9ec3bc6a870b540a22ce40d975d3bc6060d92c4b0fdab5fcf1f3bcc02",
-   "at": "2026-12-17T09:55:40.118Z",
-   "category": "remote_payload",
-   "commitment": "dcec0679ef2695dadca50fd18590d46e3efb8664a5d4a2f39d216515217d8e73",
-   "batch": "commitments/2026-12-17/095808.txt",
    "reported": null
   },
   {
@@ -203,62 +187,6 @@
    "category": "remote_payload",
    "commitment": "19deb4ebf53b39367c7992c5555156de57c79c1fb927bb16f1fcb9676b314779",
    "batch": "commitments/2026-12-18/051927.txt",
-   "reported": null
-  },
-  {
-   "id": "f823e8ccccb3e7a47fb11b81838f8364782d23133e991a3cafd3e338e81a0518",
-   "at": "2026-12-18T05:43:44.229Z",
-   "category": "remote_payload",
-   "commitment": "f4ae7cf4da0d2eb90341e364bb3ca0c26e48a662676d89a0c2c1ffcb46af536e",
-   "batch": "commitments/2026-12-18/054431.txt",
-   "reported": null
-  },
-  {
-   "id": "1cb80b6c9ddac062319e3e437e90922f2dd935f5bde42afc9162bb3199a37dc5",
-   "at": "2026-12-18T05:44:18.810Z",
-   "category": "remote_payload",
-   "commitment": "86ef33f325b398bad0a5e881082e6a043d11fc841062cb900b5fd37cedf763c1",
-   "batch": "commitments/2026-12-18/054538.txt",
-   "reported": null
-  },
-  {
-   "id": "19dccd77887ae002b1a2efa3953ef4058b2b9651cbe98dbbaa6a144a0d8ede34",
-   "at": "2026-12-18T05:44:18.810Z",
-   "category": "remote_payload",
-   "commitment": "a34f0432b1f050c4515963ad50b1f9c801d91d73f2873bf99d54d19601c04e5f",
-   "batch": "commitments/2026-12-18/054538.txt",
-   "reported": null
-  },
-  {
-   "id": "8122f026ba7dcab5b4fdfc13a1d704666bf0ca563f20872f23d5d9b570e662e6",
-   "at": "2026-12-18T05:44:18.810Z",
-   "category": "remote_payload",
-   "commitment": "0b2046b17a99ac2b05fd094ae8e05fb40d9c1768a038d92c6f9be9c32e364e7c",
-   "batch": "commitments/2026-12-18/054538.txt",
-   "reported": null
-  },
-  {
-   "id": "169e61dbc5e4346f5ead828e32ea4f7255b53a996b69c52ee910bdace0966562",
-   "at": "2026-12-18T06:41:28.559Z",
-   "category": "remote_payload",
-   "commitment": "41d607973cd2238aee28158187a2eb18a2910a05169ec1fdff08ab838d624139",
-   "batch": "commitments/2026-12-18/064228.txt",
-   "reported": null
-  },
-  {
-   "id": "a0d18fe5028ee7ffb7e57f6cfa542b0e23c060da5e0d580d06f0fd1e4747035f",
-   "at": "2026-12-18T07:00:33.719Z",
-   "category": "remote_payload",
-   "commitment": "47af73893ac98d1322ac77c5c62f4802339ed7fc93a8bb0a1788674b2dc350dc",
-   "batch": "commitments/2026-12-18/070133.txt",
-   "reported": null
-  },
-  {
-   "id": "c5fd30583512d4c3c26452d656049fd95163a60170858eadf9ee2536bab0b3c0",
-   "at": "2026-12-18T07:07:33.230Z",
-   "category": "remote_payload",
-   "commitment": "79c24f88c52ea90419fae56f90a6f100ee237375c5832c094d2be665b49eac42",
-   "batch": "commitments/2026-12-18/070837.txt",
    "reported": null
   }
  ],
