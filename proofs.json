@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18T01:38:17.294Z",
+ "updated": "2026-12-18T01:54:21.896Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 5,
+  "upgraded": 0,
   "restamped": 0,
   "pending": 1,
   "bitcoin": 56,
