@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-18T14:24:13.617Z",
+ "updated": "2026-12-18T15:04:28.895Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 124725,
-  "judged": 6497,
+  "scanned": 126766,
+  "judged": 6664,
   "flagged": 63,
   "retracted": 204,
   "retractedBeforeGate": 146,
@@ -13,11 +13,11 @@
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 27,
   "sinceDecisionRule": {
-   "since": "2026-12-18T14:12:20Z",
-   "flagged": 1,
+   "since": "2026-12-18T14:59:59Z",
+   "flagged": 0,
    "confirmed": 0,
    "retracted": 0,
-   "open": 1,
+   "open": 0,
    "precisionDecided": null
   },
   "medianLeadHoursPublic": 0.8,
@@ -40,37 +40,37 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 27644,
+    "checked": 29732,
     "byEcosystem": {
-     "npm": 14526,
-     "crates": 4364,
-     "huggingface": 4210,
-     "pypi": 3950,
-     "rubygems": 239,
-     "openvsx": 355
+     "npm": 15652,
+     "crates": 4637,
+     "huggingface": 4457,
+     "pypi": 4356,
+     "rubygems": 250,
+     "openvsx": 380
     },
-    "judgedByAI": 2188,
-    "medianSecondsUploadToVerdict": 5278,
+    "judgedByAI": 2356,
+    "medianSecondsUploadToVerdict": 5216,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 115725,
-   "metaScore2": 52897,
-   "strongStaticRule": 709,
+   "scanned": 117766,
+   "metaScore2": 53308,
+   "strongStaticRule": 726,
    "registryFact": 91,
-   "judged": 5963,
-   "blockDecisionsBeforeGate": 1365,
+   "judged": 6130,
+   "blockDecisionsBeforeGate": 1371,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 122,
    "confirmed": 27,
    "retracted": 204
   },
   "sealed": {
-   "open": 55,
+   "open": 128,
    "stamped": 0,
-   "pending": 55,
+   "pending": 128,
    "confirmed": 0
   }
  },
@@ -536,8 +536,8 @@
    "earliest_public": "2026-12-16T20:13:16Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
    "lead_hours": 1,
-   "osv_public_at": "2026-12-16T20:36:21.105Z",
-   "lead_hours_public": 1.4,
+   "osv_public_at": "2026-12-16T20:13:16Z",
+   "lead_hours_public": 1,
    "commitment": "5ef049f9cc779c37f835e725c5d3c763bcc05fa3efb4a95510d59822bc39d1bf",
    "batch": "commitments/2026-12-16/192101.txt",
    "salt": "2c09af7a3d2d7d93fe903fa6651f05d6",
@@ -1009,8 +1009,8 @@
    ],
    "earliest_public": "2026-12-18T13:45:28Z",
    "lead_hours": 0.4,
-   "osv_public_at": "2026-12-18T14:11:41.164Z",
-   "lead_hours_public": 0.8,
+   "osv_public_at": "2026-12-18T13:45:28Z",
+   "lead_hours_public": 0.4,
    "commitment": "0a6f440a874dcae850087f0810a3227fa6670099366a63bfdf4d7babfa6b9a9c",
    "batch": "commitments/2026-12-18/132227.txt",
    "salt": "6f37710579c759170906300de85cc576",
