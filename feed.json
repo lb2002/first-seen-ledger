@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-18T20:49:36.862Z",
+ "updated": "2026-12-18T21:54:42.348Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 157753,
-  "judged": 8183,
+  "scanned": 164456,
+  "judged": 8457,
   "flagged": 73,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 57,
+  "confirmed": 61,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 30,
-   "confirmed": 26,
+   "confirmed": 30,
    "retracted": 0,
-   "open": 4,
+   "open": 0,
    "precisionDecided": 1
   },
   "medianLeadHoursPublic": 1.4,
@@ -40,37 +40,37 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 61571,
+    "checked": 68274,
     "byEcosystem": {
-     "npm": 34203,
-     "crates": 9584,
-     "huggingface": 7708,
-     "pypi": 8712,
-     "rubygems": 619,
-     "openvsx": 745
+     "npm": 39085,
+     "crates": 10252,
+     "huggingface": 8197,
+     "pypi": 9329,
+     "rubygems": 642,
+     "openvsx": 769
     },
-    "judgedByAI": 3884,
-    "medianSecondsUploadToVerdict": 1139,
+    "judgedByAI": 4158,
+    "medianSecondsUploadToVerdict": 196,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 148753,
-   "metaScore2": 56995,
-   "strongStaticRule": 947,
-   "registryFact": 118,
-   "judged": 7649,
-   "blockDecisionsBeforeGate": 1428,
+   "scanned": 155456,
+   "metaScore2": 57565,
+   "strongStaticRule": 999,
+   "registryFact": 122,
+   "judged": 7923,
+   "blockDecisionsBeforeGate": 1429,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 132,
-   "confirmed": 57,
+   "confirmed": 61,
    "retracted": 204
   },
   "sealed": {
-   "open": 678,
-   "stamped": 651,
-   "pending": 27,
+   "open": 750,
+   "stamped": 726,
+   "pending": 24,
    "confirmed": 0
   }
  },
@@ -169,54 +169,6 @@
    "category": "remote_payload",
    "commitment": "19deb4ebf53b39367c7992c5555156de57c79c1fb927bb16f1fcb9676b314779",
    "batch": "commitments/2026-12-18/051927.txt",
-   "reported": null
-  },
-  {
-   "id": "622271328c200471bbf6c0b23b53b4a3d0e618c3e46bd1a41947865c508c7080",
-   "at": "2026-12-18T19:44:21.452Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "105fa8a7e9c658997788b81a57dcbf5d783b5989aa5cb02875f4258753a07c61",
-   "batch": "commitments/2026-12-18/194519.txt",
-   "reported": null
-  },
-  {
-   "id": "866a5787aa6b117a57f770eff3c56f19c6de4a2ade54eb56685aaf7569f520b9",
-   "at": "2026-12-18T19:48:21.441Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "ed311c8eb182caa9a40f40b6b4081daed99dd8603500b11bf720244d3772daef",
-   "batch": "commitments/2026-12-18/195001.txt",
-   "reported": null
-  },
-  {
-   "id": "d784737bc48609867d1d561a12a8fc16dcaf9d1ba6a0b83e0033780be8546caf",
-   "at": "2026-12-18T19:57:13.372Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "70e1ae7568de378774373488d74cca381738aad31ea1faef688459fc024575ab",
-   "batch": "commitments/2026-12-18/195833.txt",
-   "reported": null
-  },
-  {
-   "id": "f2cc1831d9b2ef26d4e1d45f362d8e39afbd86491d2f152bdadb7d35a815170a",
-   "at": "2026-12-18T20:34:02.154Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "48f6b48d0e85b27f49c62c0f4ffa1f3195c09ef022c25a7276e7dda20f0708db",
-   "batch": "commitments/2026-12-18/203532.txt",
    "reported": null
   }
  ],
@@ -1356,6 +1308,86 @@
    "batch": "commitments/2026-12-18/193619.txt",
    "salt": "9cd2d6cbbc02399199a11bde58205e03",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T19:35:08.199Z\",\"package\":\"pyhrev209\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev210",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-18T19:43:07.498Z",
+   "flagged_at": "2026-12-18T19:44:21.452Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22069"
+   ],
+   "earliest_public": "2026-12-18T20:49:08Z",
+   "lead_hours": 1.1,
+   "osv_public_at": "2026-12-18T21:09:42.770Z",
+   "lead_hours_public": 1.4,
+   "commitment": "105fa8a7e9c658997788b81a57dcbf5d783b5989aa5cb02875f4258753a07c61",
+   "batch": "commitments/2026-12-18/194519.txt",
+   "salt": "7b9f2100e3bb311fa732795308bec6b6",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T19:44:21.452Z\",\"package\":\"pyhrev210\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pyhrev211",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-18T19:46:50.498Z",
+   "flagged_at": "2026-12-18T19:48:21.441Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22070"
+   ],
+   "earliest_public": "2026-12-18T20:49:22Z",
+   "lead_hours": 1,
+   "osv_public_at": "2026-12-18T21:09:42.872Z",
+   "lead_hours_public": 1.4,
+   "commitment": "ed311c8eb182caa9a40f40b6b4081daed99dd8603500b11bf720244d3772daef",
+   "batch": "commitments/2026-12-18/195001.txt",
+   "salt": "c1f847ed8012dbfcc5b54ab44f00d004",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T19:48:21.441Z\",\"package\":\"pyhrev211\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "accelerateeinops",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-18T19:56:51.428Z",
+   "flagged_at": "2026-12-18T19:57:13.372Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22064"
+   ],
+   "earliest_public": "2026-12-18T19:57:19Z",
+   "lead_hours": 0,
+   "osv_public_at": "2026-12-18T20:36:54.440Z",
+   "lead_hours_public": 0.7,
+   "commitment": "70e1ae7568de378774373488d74cca381738aad31ea1faef688459fc024575ab",
+   "batch": "commitments/2026-12-18/195833.txt",
+   "salt": "ae817d82ff0c1e4676b9cae3680a23f0",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T19:57:13.372Z\",\"package\":\"accelerateeinops\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "cli-anything-adguardhome",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-18T20:33:25.384Z",
+   "flagged_at": "2026-12-18T20:34:02.154Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22068"
+   ],
+   "earliest_public": "2026-12-18T20:34:00Z",
+   "lead_hours": 0,
+   "osv_public_at": "2026-12-18T21:09:43.458Z",
+   "lead_hours_public": 0.6,
+   "commitment": "48f6b48d0e85b27f49c62c0f4ffa1f3195c09ef022c25a7276e7dda20f0708db",
+   "batch": "commitments/2026-12-18/203532.txt",
+   "salt": "cdf8d3cb7c8c1765ac362ca4e2332c99",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T20:34:02.154Z\",\"package\":\"cli-anything-adguardhome\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
   }
  ],
  "sealed_revealed": []
