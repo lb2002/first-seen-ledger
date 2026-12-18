@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updated": "2026-12-18T14:16:04.696Z",
+ "updated": "2026-12-18T14:17:52.668Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 124313,
-  "judged": 6460,
+  "scanned": 124403,
+  "judged": 6468,
   "flagged": 63,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 23,
+  "confirmed": 27,
   "sinceDecisionRule": {
    "since": "2026-12-18T14:12:20Z",
    "flagged": 1,
@@ -20,7 +20,7 @@
    "open": 1,
    "precisionDecided": null
   },
-  "medianLeadHoursPublic": 1.1,
+  "medianLeadHoursPublic": 0.8,
   "medianLeadHours": 0.4,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
@@ -40,37 +40,37 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 27232,
+    "checked": 27322,
     "byEcosystem": {
-     "npm": 14305,
-     "crates": 4321,
-     "huggingface": 4166,
-     "pypi": 3854,
+     "npm": 14356,
+     "crates": 4332,
+     "huggingface": 4171,
+     "pypi": 3877,
      "rubygems": 233,
      "openvsx": 353
     },
-    "judgedByAI": 2151,
-    "medianSecondsUploadToVerdict": 5089,
+    "judgedByAI": 2159,
+    "medianSecondsUploadToVerdict": 5131,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 115313,
-   "metaScore2": 52832,
-   "strongStaticRule": 700,
-   "registryFact": 90,
-   "judged": 5926,
+   "scanned": 115403,
+   "metaScore2": 52847,
+   "strongStaticRule": 701,
+   "registryFact": 91,
+   "judged": 5934,
    "blockDecisionsBeforeGate": 1365,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 122,
-   "confirmed": 23,
+   "confirmed": 27,
    "retracted": 204
   },
   "sealed": {
-   "open": 42,
+   "open": 44,
    "stamped": 0,
-   "pending": 42,
+   "pending": 44,
    "confirmed": 0
   }
  },
@@ -169,56 +169,6 @@
    "category": "remote_payload",
    "commitment": "19deb4ebf53b39367c7992c5555156de57c79c1fb927bb16f1fcb9676b314779",
    "batch": "commitments/2026-12-18/051927.txt",
-   "reported": null
-  },
-  {
-   "id": "80185d32d44d65f88a707cf08ccd1129677bc5a1ea1913508d9ef850d8ee87a6",
-   "at": "2026-12-18T13:21:18.577Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "5da3005a539d26a235bcdfcd226371195f319d2fcfc20dccb5d081df64400973",
-   "batch": "commitments/2026-12-18/132227.txt",
-   "reported": null
-  },
-  {
-   "id": "9fa0061c30e37798d6af2ef80d74a37112ba33a2f670ee0c01c43be6d8c67fde",
-   "at": "2026-12-18T13:21:18.706Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "5aa2b93fc63f33629d39f36ee778f66a723e62664b024f38db4a04d92daa85ef",
-   "batch": "commitments/2026-12-18/132227.txt",
-   "reported": null
-  },
-  {
-   "id": "fb84f61858a759a5fa1ad244d3fec4fd461e63caab43e201af68fe57a4d0d655",
-   "at": "2026-12-18T13:21:17.167Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "18f1a5200c3102496f9d811afae420e167a69686141a10ff7b789ad027c22329",
-   "batch": "commitments/2026-12-18/132227.txt",
-   "reported": null
-  },
-  {
-   "id": "65652c892bf9a730fd783d9168eacb68d441247289da6e33ee4a8f1115b75a77",
-   "at": "2026-12-18T13:21:05.528Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "0a6f440a874dcae850087f0810a3227fa6670099366a63bfdf4d7babfa6b9a9c",
-   "batch": "commitments/2026-12-18/132227.txt",
    "reported": null
   },
   {
@@ -985,6 +935,86 @@
    "batch": "commitments/2026-12-17/191448.txt",
    "salt": "99aa921b3651beda7a8662931abeccbb",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-17T19:13:51.232Z\",\"package\":\"pysyshelper201\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "bip39-utils",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-18T13:12:19.596Z",
+   "flagged_at": "2026-12-18T13:21:18.577Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22037"
+   ],
+   "earliest_public": "2026-12-18T13:45:36Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-18T14:11:41.278Z",
+   "lead_hours_public": 0.8,
+   "commitment": "5da3005a539d26a235bcdfcd226371195f319d2fcfc20dccb5d081df64400973",
+   "batch": "commitments/2026-12-18/132227.txt",
+   "salt": "3ec32f8653fccb8f45b95088b7e35de4",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T13:21:18.577Z\",\"package\":\"bip39-utils\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "eth-account-utils",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-18T13:12:21.842Z",
+   "flagged_at": "2026-12-18T13:21:18.706Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22039"
+   ],
+   "earliest_public": "2026-12-18T13:45:20Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-18T14:11:41.000Z",
+   "lead_hours_public": 0.8,
+   "commitment": "5aa2b93fc63f33629d39f36ee778f66a723e62664b024f38db4a04d92daa85ef",
+   "batch": "commitments/2026-12-18/132227.txt",
+   "salt": "7505a63f706f5771a67fa34cd568e0c5",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T13:21:18.706Z\",\"package\":\"eth-account-utils\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "eth-keychain-utils",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-18T13:12:22.792Z",
+   "flagged_at": "2026-12-18T13:21:17.167Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22040"
+   ],
+   "earliest_public": "2026-12-18T13:46:44Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-18T14:11:41.343Z",
+   "lead_hours_public": 0.8,
+   "commitment": "18f1a5200c3102496f9d811afae420e167a69686141a10ff7b789ad027c22329",
+   "batch": "commitments/2026-12-18/132227.txt",
+   "salt": "dc98206e19b51692843ef675b067f709",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T13:21:17.167Z\",\"package\":\"eth-keychain-utils\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "defi-signer-utils",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-18T13:12:20.951Z",
+   "flagged_at": "2026-12-18T13:21:05.528Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22038"
+   ],
+   "earliest_public": "2026-12-18T13:45:28Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-18T14:11:41.164Z",
+   "lead_hours_public": 0.8,
+   "commitment": "0a6f440a874dcae850087f0810a3227fa6670099366a63bfdf4d7babfa6b9a9c",
+   "batch": "commitments/2026-12-18/132227.txt",
+   "salt": "6f37710579c759170906300de85cc576",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T13:21:05.528Z\",\"package\":\"defi-signer-utils\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
   }
  ],
  "sealed_revealed": []
