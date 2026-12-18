@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-18T05:45:40.247Z",
+ "updated": "2026-12-18T05:45:56.660Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 107136,
-  "judged": 5049,
+  "scanned": 107145,
+  "judged": 5051,
   "flagged": 55,
   "retracted": 181,
   "retractedBeforeGate": 146,
@@ -31,27 +31,27 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 9402,
+    "checked": 9411,
     "byEcosystem": {
-     "npm": 5494,
+     "npm": 5503,
      "crates": 1661,
      "huggingface": 688,
      "pypi": 1300,
      "rubygems": 80,
      "openvsx": 179
     },
-    "judgedByAI": 733,
+    "judgedByAI": 735,
     "medianSecondsUploadToVerdict": 22,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 98136,
-   "metaScore2": 50157,
+   "scanned": 98145,
+   "metaScore2": 50159,
    "strongStaticRule": 522,
-   "registryFact": 75,
-   "judged": 4515,
+   "registryFact": 76,
+   "judged": 4517,
    "blockDecisionsBeforeGate": 1307,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 91,
