@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Seen: confirmed malware finds</title>
 <meta name="description" content="First Seen flags malware on npm, PyPI, crates.io and more seconds after upload, and proves when with signed DigiCert/Sectigo timestamps and Bitcoin.">
-<meta property="og:title" content="First Seen: malware found before the advisories">
+<meta property="og:title" content="First Seen: malware flagged seconds after upload, with proof">
 <meta property="og:description" content="Live finds with independent proof of when we flagged them: RFC 3161 timestamps (DigiCert, Sectigo) and Bitcoin via OpenTimestamps. Verify it yourself in one command.">
 <meta property="og:image" content="https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/assets/first-seen-logo-512.png">
 <meta property="og:url" content="https://lb2002.github.io/first-seen-ledger/">
@@ -76,7 +76,7 @@
   <header>
     <img src="assets/first-seen-logo-144.png" alt="">
     <div>
-      <h1>First Seen: malware found before the advisories</h1>
+      <h1>First Seen: malware flagged seconds after upload, with proof</h1>
       <p class="lead">First Seen watches new releases on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face. When it finds malware, it publishes a salted hash within about a minute and has it timestamped by DigiCert and Sectigo (RFC 3161) and in Bitcoin (OpenTimestamps). The package name is shown only after OSV confirms the find or after we file a public OpenSSF report, so no author is accused by mistake.</p>
       <div class="cta">
         <a class="primary" href="https://developer.atlassian.com/console/install/40876ed7-60aa-4523-b5e8-397bf15fd809?signature=AYABeFd4uvzpOtXTve5fFoKjddkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBlTijy%2F3EwsWVvsLwzrNB%2FgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLNYRnQAbD%2B%2Fx%2B2dMgIBEIA7rjzYxLRwcmCJE6eFL3qOlHuNSqeLeC9viHhV8SBnfeZzc3c7yAdY4Lcce6N5VIQaVOAZtYNTdVojkDcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH4hIOGsKIeHTp72TmTiJhzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMseqT96KXPI7vAPq7AgEQgDt2pVJFTtwbwW%2FnyRLnlKnWERaTiYJLhDvYoqDEn16Y6AGQwiEzRJbIKUngTuCIDlgr8vljDljGm3ao%2BQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc8G0CFmN%2FFvsXvdJeLigZkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAztFolamSoQEu3gWb4CARCAO3X3JSMnaMNMmfCsLy%2F4T0xlhsAYkkUa1KixJvKHXfontJsEWZSBJWMF26m0Q%2BZl9VqXpv2KXat4BOE6AgAAAAAMAAAQAAAAAAAAAAAAAAAAADwYonh5EUG6WZ3WUAvoKo3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJbEp6jWjgmp4GyxIgrASo1XRuEzSrGdW4ZJj1wOi1ChKnMR0w7I3lFiovO1sSEoxkVhZ%2BR4qul4%2FCTlS%2B1mDk2XRA%3D&product=jira">Install for Jira (+ Rovo, MCP)</a>
@@ -130,7 +130,7 @@
 </script>
 
   <div id="leadsWrap" hidden>
-  <h2>Proven leads over OSV</h2>
+  <h2>Flagged ahead of OSV (proven)</h2>
   <p class="muted" id="leadsSum"></p>
   <div class="leads" id="leads" role="list"></div>
   </div>
@@ -240,13 +240,12 @@ function leadsTimeline() {
   if (!rows.length) return;
   const max = Math.max(...rows.map(x => x.lead)), m = x => x >= 120 ? (x / 60).toFixed(1) + ' h' : x + ' min';
   const leads = rows.map(x => x.lead).sort((a, b) => a - b), med = leads[Math.floor((leads.length - 1) / 2)];
-  document.getElementById('leadsSum').textContent = `${rows.length} find${rows.length > 1 ? 's' : ''} where a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block) is older than OSV's advisory time. Longest ${m(max)}, median ${m(med)}. Bar = how long before OSV's advisory time the earliest independent proof was made. OSV dates an advisory to the earliest detection among its sources, which can be hours before it becomes visible; we measure against that earlier time.`;
+  document.getElementById('leadsSum').textContent = `${rows.length} find${rows.length > 1 ? 's' : ''} flagged minutes ahead of OpenSSF's automated analysis, proven by a timestamp we did not make (DigiCert or Sectigo signature, or a Bitcoin block). Longest ${m(max)}, median ${m(med)}. Bar = how long before OSV's advisory time the earliest independent proof was made; OSV dates an advisory to the earliest detection among its sources, so these numbers can only shrink.`;
   const t = s => new Date(s).toISOString().slice(11, 16);
   document.getElementById('leads').innerHTML = rows.map(x => {
     const w = Math.max(2, Math.round(x.lead / max * 78));
     const tip = `${x.r.ecosystem}:${x.r.name}@${x.r.version}: ${x.best[0]} ${t(x.best[1])} UTC, advisory ${(x.r.osv_ids || []).join(', ')} ${x.coarse ? x.r.earliest_public.slice(0, 10) + ' (date only)' : t(x.pub) + ' UTC'}, lead ${m(x.lead)}`;
-    const vis = x.r.publicAt && !x.coarse ? Math.floor((Date.parse(x.r.publicAt) - x.best[1]) / 6e4) : null;
-    const how = `${esc(x.signers.join(' + ') || x.best[0])} ${t(x.best[1])} → ${esc((x.r.osv_ids || [])[0] || 'advisory')} ${x.coarse ? 'dated ' + esc(x.r.earliest_public.slice(0, 10)) : t(x.pub) + ' UTC (OSV time = earliest detection' + (x.r.firstSource ? ', ' + esc(x.r.firstSource) : '') + ')'}` + (vis > 0 ? ` · visible in OSV at ${t(x.r.publicAt)} UTC, ${m(vis)} after our proof` : '') + (x.btcLead != null ? ` · Bitcoin block ${esc(proofs[x.r.batch].bitcoin.height)} also earlier (${m(x.btcLead)}; block times are set by miners, so treat small Bitcoin margins as corroboration)` : '');
+    const how = `${esc(x.signers.join(' + ') || x.best[0])} ${t(x.best[1])} → ${esc((x.r.osv_ids || [])[0] || 'advisory')} ${x.coarse ? 'dated ' + esc(x.r.earliest_public.slice(0, 10)) : t(x.pub) + ' UTC (OSV time = earliest detection' + (x.r.firstSource ? ', ' + esc(x.r.firstSource) : '') + ')'}` + (x.btcLead != null ? ` · Bitcoin block ${esc(proofs[x.r.batch].bitcoin.height)} also earlier (${m(x.btcLead)}; block times are set by miners, so treat small Bitcoin margins as corroboration)` : '');
     return `<div class="lrow" role="listitem" title="${esc(tip)}"><div class="pk"><a href="proof.html?c=${encodeURIComponent(x.r.commitment)}">${esc(x.r.ecosystem)}:${esc(x.r.name)}@${esc(x.r.version)}</a><br><span class="muted">${fmt(x.r.flagged_at).slice(0, 10)}</span></div>
       <div class="bar" aria-label="${esc(tip)}"><i style="width:${w}%"></i><span style="left:${w}%">${m(x.lead)}</span></div><div class="how">${how}</div></div>`;
   }).join('');
@@ -289,7 +288,7 @@ async function load() {
     '<h3>Since the monitor started</h3>',
     statHtml(Math.max(s.confirmed ?? 0, (feed.revealed || []).length), 'finds confirmed by OSV / RustSec'),
     statHtml(provenLeads.length, 'with a lead proven by an independent timestamp'),
-    statHtml(s.medianLeadHours != null ? `${s.medianLeadHours} h` : '–', 'median lead before the advisory (monitor clock)'),
+    statHtml(s.medianLeadHours != null ? (s.medianLeadHours < 1 ? `${Math.round(s.medianLeadHours * 60)} min` : `${s.medianLeadHours} h`) : '–', 'median lead before the advisory (monitor clock)'),
     statHtml((feed.reported || []).length, 'reported by us, waiting for OSV'),
     statHtml(open, 'open finds (hashed)'),
     statHtml((s.scanned ?? 0).toLocaleString('en'), 'releases scanned in total'),
@@ -305,7 +304,7 @@ async function load() {
     const ids = (r.osv_ids || []).map(id => `<a href="https://osv.dev/vulnerability/${encodeURIComponent(id)}">${esc(id)}</a>`).join(', ') || '–';
     const coarse = (r.osv_ids || []).some(id => /^RUSTSEC-/.test(id)) || /T(00|12):00:00(\.0+)?Z$/.test(r.earliest_public || '');
     const pb = proofs[r.batch], pub = coarse ? Date.parse(String(r.earliest_public).slice(0, 10) + 'T00:00:00Z') : Date.parse(r.earliest_public);
-    const ahead = t => t && pub ? (Date.parse(t) < pub ? ` <span class="ok">(${((pub - Date.parse(t)) / 36e5).toFixed(1)} h before OSV)</span>` : ` <span class="muted">(after OSV)</span>`) : '';
+    const ahead = t => t && pub ? (Date.parse(t) < pub ? ` <span class="ok">(${(m => m < 60 ? m + ' min' : (m / 60).toFixed(1) + ' h')(Math.floor((pub - Date.parse(t)) / 6e4))} before OSV)</span>` : ` <span class="muted">(after OSV)</span>`) : '';
     const btc = pb?.bitcoin?.verified ? `Bitcoin block <a href="https://mempool.space/block/${esc(pb.bitcoin.block_hash)}">${esc(pb.bitcoin.height)}</a>, ${fmt(pb.bitcoin.block_time)}${ahead(pb.bitcoin.block_time)}` : pb ? '<span class="muted">Bitcoin confirmation pending</span>' : '';
     const tsaTimes = pb?.tsa ? Object.entries(pb.tsa).map(([n, t]) => `${esc(n)} ${fmt(t)}${ahead(t)}`).join('<br>') : '';
     // A lead counts as proven only if an independent timestamp (Bitcoin block verified at two explorers, or a signed
@@ -317,7 +316,7 @@ async function load() {
     const stamp = r.batch ? `${proven}${btc}${tsaTimes ? '<br>RFC 3161: ' + tsaTimes : ''}<br><a href="${esc(r.batch)}">batch</a> · <a href="${esc(r.batch)}.ots">.ots</a> · <a href="#" data-i="${i}" class="vbtc">check in Bitcoin</a> <span id="b${i}"></span>` : '<span class="warn">no time proof</span> <span class="muted">(dropped by a restart before its batch)</span>';
     return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td>
       <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${fmt(r.earliest_public)}</td>
-      <td class="num">${r.lead_hours != null ? esc(r.lead_hours) + ' h' : '–'}</td><td>${ids}</td>
+      <td class="num">${r.lead_hours != null ? (r.lead_hours < 1 ? Math.max(0, Math.round((Date.parse(r.earliest_public) - Date.parse(r.flagged_at)) / 6e4)) + ' min' : esc(r.lead_hours) + ' h') : '–'}</td><td>${ids}</td>
       <td><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Proof page →</b></a><br>${stamp}<br><a href="#" data-i="${i}" class="verify">verify</a> <span id="v${i}"></span></td></tr>`;
   }).join('');
   tb.querySelectorAll('a.vbtc').forEach(a => a.addEventListener('click', async e => {
