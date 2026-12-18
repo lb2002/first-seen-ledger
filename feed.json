@@ -1,15 +1,15 @@
 {
  "version": 1,
- "updated": "2026-12-18T07:01:36.170Z",
+ "updated": "2026-12-18T07:08:44.372Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published.",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 109121,
-  "judged": 5191,
-  "flagged": 54,
-  "retracted": 184,
+  "scanned": 109463,
+  "judged": 5208,
+  "flagged": 44,
+  "retracted": 195,
   "retractedBeforeGate": 146,
-  "retractedAfterGate": 38,
+  "retractedAfterGate": 49,
   "gateSince": "2026-12-16T17:30:00Z",
   "confirmed": 19,
   "medianLeadHours": 0.6,
@@ -31,32 +31,32 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 11387,
+    "checked": 11729,
     "byEcosystem": {
-     "npm": 6634,
-     "crates": 2014,
-     "huggingface": 927,
-     "pypi": 1521,
-     "rubygems": 94,
-     "openvsx": 197
+     "npm": 6887,
+     "crates": 2055,
+     "huggingface": 943,
+     "pypi": 1548,
+     "rubygems": 95,
+     "openvsx": 201
     },
-    "judgedByAI": 875,
-    "medianSecondsUploadToVerdict": 23,
+    "judgedByAI": 892,
+    "medianSecondsUploadToVerdict": 22,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 100121,
-   "metaScore2": 50398,
-   "strongStaticRule": 545,
+   "scanned": 100463,
+   "metaScore2": 50427,
+   "strongStaticRule": 547,
    "registryFact": 78,
-   "judged": 4657,
-   "blockDecisionsBeforeGate": 1312,
+   "judged": 4674,
+   "blockDecisionsBeforeGate": 1314,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 93,
+   "ledger": 94,
    "confirmed": 19,
-   "retracted": 184
+   "retracted": 195
   }
  },
  "flags": [
@@ -173,38 +173,6 @@
    "reported": null
   },
   {
-   "id": "9f4441cbf0a69ce366cd6bf2e0d262cdcda6ab776841e85ab99d7e85a42cd614",
-   "at": "2026-12-18T01:20:28.197Z",
-   "category": "remote_payload",
-   "commitment": "01b266610840b8a98aec43ec6965e58e09436ba1684b294e7413f656a80c3c85",
-   "batch": "commitments/2026-12-18/012158.txt",
-   "reported": null
-  },
-  {
-   "id": "a68a3543a7f2867613cdbea5f0d7ddd5cc12b862874bcf2c96dc34e8dd7af21f",
-   "at": "2026-12-18T01:55:48.719Z",
-   "category": "remote_payload",
-   "commitment": "a80ed6f3be4da37e728dc331b0c1acafde079f053a9b3c1b6e328acf01b99f72",
-   "batch": "commitments/2026-12-18/015624.txt",
-   "reported": null
-  },
-  {
-   "id": "212bb02d921ba5ca035ac9b2c8f6b2e829d8a8b8927ebcc3c31ea2ae52bb7004",
-   "at": "2026-12-18T01:58:45.016Z",
-   "category": "none",
-   "commitment": "8058292051c8d027bc92ad456651a24e488cbebe3406cdd6ac4b557b28b04901",
-   "batch": "commitments/2026-12-18/020032.txt",
-   "reported": null
-  },
-  {
-   "id": "1683a7c17fe5f04f256028e753d8d432407780f54f597c4ad92d67eced8ab51a",
-   "at": "2026-12-18T02:13:46.313Z",
-   "category": "remote_payload",
-   "commitment": "438994602eb94d89165f57b5b2959e54ea58965d324ed2160d5c88038033ebf2",
-   "batch": "commitments/2026-12-18/021442.txt",
-   "reported": null
-  },
-  {
    "id": "23527b24d49dac15b7ac3b91296bf9774992d0a4b80446dcdfde625b5b42f4f6",
    "at": "2026-12-18T02:20:54.323Z",
    "category": "none",
@@ -229,67 +197,11 @@
    "reported": null
   },
   {
-   "id": "d704c3501ac3b9c6d26da286dcc5ee6be9032dbd1b013978c20ee2b371d3a496",
-   "at": "2026-12-18T02:34:20.403Z",
-   "category": "remote_payload",
-   "commitment": "e667fe182a3febbac872066ca086545e94c025c2b1f17b1208c921d0c433e35b",
-   "batch": "commitments/2026-12-18/023503.txt",
-   "reported": null
-  },
-  {
-   "id": "cef4dea949a82727b8fc1d531122991487446afdb9094aec22b989dc4ba8f605",
-   "at": "2026-12-18T02:36:14.491Z",
-   "category": "remote_payload",
-   "commitment": "9dfdbe0e91ea418428df871f121b0c4b29f8489a4322e84bc651debb4d975ae0",
-   "batch": "commitments/2026-12-18/023632.txt",
-   "reported": null
-  },
-  {
-   "id": "90c5f8dd4b4cfa416bd5d5a64200bd735287d66bd724eafc1d4d48328ab4eab0",
-   "at": "2026-12-18T02:52:49.261Z",
-   "category": "remote_payload",
-   "commitment": "0f319d7d10327a32385d22ed540b8d73ba4fedb2963f7192e94a64f3be69d70f",
-   "batch": "commitments/2026-12-18/025339.txt",
-   "reported": null
-  },
-  {
-   "id": "0e4f21eaefe4198a0336e6a26515d37993ccebf1dc531d3ba749836c21f7fc87",
-   "at": "2026-12-18T03:52:53.011Z",
-   "category": "remote_payload",
-   "commitment": "8457882b8c99d6e265033ccc2db51076b3699370e4ddb30df7a0a2b9ae6beb9e",
-   "batch": "commitments/2026-12-18/035329.txt",
-   "reported": null
-  },
-  {
-   "id": "0c83bf3fdd678d03d3aa7135b5f968d89c0b55c73381f8465ecff829a884a90b",
-   "at": "2026-12-18T03:52:53.011Z",
-   "category": "remote_payload",
-   "commitment": "7f0b706bc3adca992040fedd59e68af5da8f9e8236381428e76acbe1ad5e2047",
-   "batch": "commitments/2026-12-18/035329.txt",
-   "reported": null
-  },
-  {
-   "id": "db85ea041e989d637dc6e93cfff99dc1d2f86d7b377220cc38257052c1ad210f",
-   "at": "2026-12-18T04:03:58.198Z",
-   "category": "remote_payload",
-   "commitment": "e80f2006d62088342ea1bd11fd0ba8ebcae1281a1c04bdd29b2461b7e6925e4f",
-   "batch": "commitments/2026-12-18/040434.txt",
-   "reported": null
-  },
-  {
    "id": "fc10f067bb244d6fb59b82094bb0a9de0e2110ff9e3b1f7ab21aef859efee4d0",
    "at": "2026-12-18T05:17:44.311Z",
    "category": "remote_payload",
    "commitment": "19deb4ebf53b39367c7992c5555156de57c79c1fb927bb16f1fcb9676b314779",
    "batch": "commitments/2026-12-18/051927.txt",
-   "reported": null
-  },
-  {
-   "id": "517bc96be51268acfe782ef4cae821557a781cbe30496b0e458412e3f13752c4",
-   "at": "2026-12-18T05:42:18.982Z",
-   "category": "remote_payload",
-   "commitment": "1972283d347fab91a3a79de04ad13421adfbf445b55f60031e55e1b3ff73a6a5",
-   "batch": "commitments/2026-12-18/054324.txt",
    "reported": null
   },
   {
@@ -338,6 +250,14 @@
    "category": "remote_payload",
    "commitment": "47af73893ac98d1322ac77c5c62f4802339ed7fc93a8bb0a1788674b2dc350dc",
    "batch": "commitments/2026-12-18/070133.txt",
+   "reported": null
+  },
+  {
+   "id": "c5fd30583512d4c3c26452d656049fd95163a60170858eadf9ee2536bab0b3c0",
+   "at": "2026-12-18T07:07:33.230Z",
+   "category": "remote_payload",
+   "commitment": "79c24f88c52ea90419fae56f90a6f100ee237375c5832c094d2be665b49eac42",
+   "batch": "commitments/2026-12-18/070837.txt",
    "reported": null
   }
  ],
