@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-18T13:30:36.258Z",
+ "updated": "2026-12-18T13:41:02.457Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 122079,
-  "judged": 6279,
-  "flagged": 39,
+  "scanned": 122492,
+  "judged": 6314,
+  "flagged": 41,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
@@ -14,10 +14,10 @@
   "confirmed": 23,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:29:20Z",
-   "flagged": 0,
+   "flagged": 2,
    "confirmed": 0,
    "retracted": 0,
-   "open": 0,
+   "open": 2,
    "precisionDecided": null
   },
   "medianLeadHoursPublic": 1.1,
@@ -40,37 +40,37 @@
     "sample": 2000
    },
    "2026-12-18": {
-    "checked": 24886,
+    "checked": 25299,
     "byEcosystem": {
-     "npm": 13308,
-     "crates": 3836,
-     "huggingface": 3789,
-     "pypi": 3432,
-     "rubygems": 200,
-     "openvsx": 321
+     "npm": 13461,
+     "crates": 3909,
+     "huggingface": 3894,
+     "pypi": 3494,
+     "rubygems": 216,
+     "openvsx": 325
     },
-    "judgedByAI": 1968,
-    "medianSecondsUploadToVerdict": 4878,
+    "judgedByAI": 2003,
+    "medianSecondsUploadToVerdict": 4891,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 113079,
-   "metaScore2": 52466,
-   "strongStaticRule": 657,
-   "registryFact": 86,
-   "judged": 5745,
-   "blockDecisionsBeforeGate": 1341,
+   "scanned": 113492,
+   "metaScore2": 52561,
+   "strongStaticRule": 661,
+   "registryFact": 88,
+   "judged": 5780,
+   "blockDecisionsBeforeGate": 1344,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 98,
+   "ledger": 100,
    "confirmed": 23,
    "retracted": 204
   },
   "sealed": {
-   "open": 1,
+   "open": 8,
    "stamped": 0,
-   "pending": 1,
+   "pending": 8,
    "confirmed": 0
   }
  },
@@ -219,6 +219,32 @@
    ],
    "commitment": "0a6f440a874dcae850087f0810a3227fa6670099366a63bfdf4d7babfa6b9a9c",
    "batch": "commitments/2026-12-18/132227.txt",
+   "reported": null
+  },
+  {
+   "id": "68b88991c9d8cb6864c5da9b02ca700c441f616d6d4237d4e40d8616582e4562",
+   "at": "2026-12-18T13:39:40.696Z",
+   "category": "exfiltration",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "6642e50ddf794e3761ba8d2358c09a31ac5ece10558e42c9d58f1a69f621e45e",
+   "batch": "commitments/2026-12-18/134055.txt",
+   "reported": null
+  },
+  {
+   "id": "f9e58998f4f9d5635fb7c4b55f945399aaa51c0f8ef09f29028d3be5629e1dfa",
+   "at": "2026-12-18T13:39:43.843Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "d24bc9e33b26bd85b13200553a47a1986436100264d483071123783834300c8e",
+   "batch": "commitments/2026-12-18/134055.txt",
    "reported": null
   }
  ],
