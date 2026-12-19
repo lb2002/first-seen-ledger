@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-19T21:09:38.459Z",
+ "updated": "2026-12-19T22:06:27.259Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 274859,
-  "judged": 13354,
+  "scanned": 278669,
+  "judged": 13505,
   "flagged": 112,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 91,
+  "confirmed": 92,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 69,
-   "confirmed": 60,
+   "confirmed": 61,
    "retracted": 0,
-   "open": 9,
+   "open": 8,
    "precisionDecided": 1
   },
   "medianLeadHoursPublic": 1.4,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-19": {
-    "checked": 103964,
+    "checked": 107774,
     "byEcosystem": {
-     "huggingface": 11778,
-     "npm": 69415,
-     "crates": 11965,
-     "pypi": 9575,
-     "openvsx": 679,
-     "rubygems": 552
+     "huggingface": 12141,
+     "npm": 71932,
+     "crates": 12466,
+     "pypi": 9944,
+     "openvsx": 720,
+     "rubygems": 571
     },
-    "judgedByAI": 4538,
-    "medianSecondsUploadToVerdict": 31,
+    "judgedByAI": 4689,
+    "medianSecondsUploadToVerdict": 27,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 265859,
-   "metaScore2": 68354,
-   "strongStaticRule": 2184,
-   "registryFact": 192,
-   "judged": 12820,
-   "blockDecisionsBeforeGate": 1535,
+   "scanned": 269669,
+   "metaScore2": 68675,
+   "strongStaticRule": 2216,
+   "registryFact": 193,
+   "judged": 12971,
+   "blockDecisionsBeforeGate": 1537,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 171,
-   "confirmed": 91,
+   "confirmed": 92,
    "retracted": 204
   },
   "sealed": {
-   "open": 2297,
-   "stamped": 2292,
-   "pending": 5,
+   "open": 2339,
+   "stamped": 2321,
+   "pending": 18,
    "confirmed": 3
   }
  },
@@ -269,19 +269,6 @@
    ],
    "commitment": "d9a00a2d5d5fcd97040b894980499122efed277ff046c1bbebc4f5844700c98f",
    "batch": "commitments/2026-12-19/205357.txt",
-   "reported": null
-  },
-  {
-   "id": "e5b1e0d33ae5d919f129395a04d69f8db9e1cd180d7527afc8e89025c8ff3bef",
-   "at": "2026-12-19T21:08:23.009Z",
-   "category": "dep_confusion_probe",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "34cd1d848507059f8b02aef876f79f70112bda7479d48626eb68ad8d1a9c7896",
-   "batch": "commitments/2026-12-19/210921.txt",
    "reported": null
   },
   {
@@ -2153,6 +2140,26 @@
    "batch": "commitments/2026-12-19/142531.txt",
    "salt": "5d5f823c193c66928385c669f2c69024",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T14:24:24.536Z\",\"package\":\"winsteal216\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "py-frame-helper",
+   "version": "0.0.1",
+   "uploaded_at": "2026-12-19T21:08:04.077Z",
+   "flagged_at": "2026-12-19T21:08:23.009Z",
+   "reported": null,
+   "category": "dep_confusion_probe",
+   "osv_ids": [
+    "MAL-2026-22105"
+   ],
+   "earliest_public": "2026-12-19T21:14:07.559Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-19T21:36:55.468Z",
+   "lead_hours_public": 0.5,
+   "commitment": "34cd1d848507059f8b02aef876f79f70112bda7479d48626eb68ad8d1a9c7896",
+   "batch": "commitments/2026-12-19/210921.txt",
+   "salt": "99095863a26cef9a13a87e0d18ce7214",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T21:08:23.009Z\",\"package\":\"py-frame-helper\",\"verdict\":\"malicious\",\"version\":\"0.0.1\"}"
   }
  ],
  "sealed_revealed": [
