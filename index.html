@@ -78,6 +78,16 @@
   .lrow .how { grid-column: 2; color:var(--muted); font-size:12.5px; }
   @media (max-width: 600px) { .lrow { grid-template-columns: 1fr; } .lrow .how { grid-column: 1; } }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) {
+  #confirmed, #confirmed tbody, #confirmed tr, #confirmed td, #reported, #reported tbody, #reported tr, #reported td { display: block; width: auto; }
+  #confirmed thead, #reported thead { display: none; }
+  #confirmed tr, #reported tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  #confirmed td, #reported td { padding: 2px 0; border: 0; text-align: left; }
+  #confirmed td:nth-child(2)::before { content: "Flagged: "; color: var(--muted); }
+  #confirmed td:nth-child(3)::before { content: "Advisory public: "; color: var(--muted); }
+  #confirmed td:nth-child(4)::before { content: "Lead: "; color: var(--muted); }
+  #confirmed td:nth-child(5)::before { content: "Advisory: "; color: var(--muted); }
+}
 </style>
 </head>
 <body>
@@ -128,6 +138,7 @@
   <div id="fs-out" aria-live="polite"></div>
 </section>
 <script>
+const leadFmt = x => x < 0 ? 'none' : x === 0 ? '~0' : x < 60 ? x + ' min' : (x / 60).toFixed(1) + ' h';
 (() => {
   const URL_ = 'https://40876ed7-60aa-4523-b5e8-397bf15fd809.hello.atlassian-dev.net/x1/0mhfA3d88BIC00C9ypTyMmcQjO0';
   const $ = id => document.getElementById(id), out = $('fs-out');
@@ -221,7 +232,7 @@ function advTimes(r) {
   const pub = coarse ? ana : pa.length ? Math.max(ana, Math.min(...pa)) : null;
   return { coarse, ana, pub, main: pub ?? ana, mainIsPublic: pub != null && !coarse };
 }
-const mm = x => x >= 120 ? (x / 60).toFixed(1) + ' h' : x + ' min';
+const mm = x => x >= 60 ? (x / 60).toFixed(1) + ' h' : x + ' min';
 function earliestProof(r) {
   const pb = proofs[r.batch]; if (!pb) return null;
   const ts = [pb.bitcoin?.verified && pb.bitcoin.block_time, ...Object.values(pb.tsa || {})].filter(Boolean).map(Date.parse);
@@ -426,7 +437,7 @@ async function load() {
     const stamp = r.batch ? `${proven}${btc}${tsaTimes ? '<br>RFC 3161: ' + tsaTimes : ''}<br><a href="${esc(r.batch)}">batch</a> · <a href="${esc(r.batch)}.ots">.ots</a> · <a href="#" data-i="${i}" class="vbtc">check in Bitcoin</a> <span id="b${i}"></span>` : '<span class="warn">no time proof</span> <span class="muted">(dropped by a restart before its batch)</span>';
     return `<tr><td><b>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</b><br><span class="muted">${esc(r.category || '')}</span></td>
       <td class="mono">${fmt(r.flagged_at)}</td><td class="mono">${!at ? '–' : at?.mainIsPublic ? fmt(new Date(at.pub).toISOString()) : fmt(r.earliest_public) + (at?.coarse ? ' <span class="muted">(date only)</span>' : '')}${at?.mainIsPublic ? `<br><span class="muted">OSV published ${fmt(r.earliest_public)} (${r.firstSource === 'ossf-package-analysis' ? 'OpenSSF analysis' : 'earliest detection'})</span>` : ''}</td>
-      <td class="num">${at && !at.coarse ? (x => x < 60 ? Math.max(0, x) + ' min' : (x / 60).toFixed(1) + ' h')(Math.round((at.main - Date.parse(r.flagged_at)) / 6e4)) + (at.mainIsPublic ? `<br><span class="muted">${(x => x < 60 ? Math.max(0, x) + ' min' : (x / 60).toFixed(1) + ' h')(Math.round((at.ana - Date.parse(r.flagged_at)) / 6e4))} vs analysis</span>` : '') : '–'}</td><td>${ids}</td>
+      <td class="num">${at && !at.coarse ? leadFmt(Math.round((at.main - Date.parse(r.flagged_at)) / 6e4)) + (at.mainIsPublic ? `<br><span class="muted">${leadFmt(Math.round((at.ana - Date.parse(r.flagged_at)) / 6e4))} vs analysis</span>` : '') : '–'}</td><td>${ids}</td>
       <td><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Proof page →</b></a><br>${stamp}<br><a href="#" data-i="${i}" class="verify">verify</a> <span id="v${i}"></span></td></tr>`;
   }).join('');
   tb.querySelectorAll('a.vbtc').forEach(a => a.addEventListener('click', async e => {
