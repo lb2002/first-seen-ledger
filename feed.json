@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-19T10:52:49.966Z",
+ "updated": "2026-12-19T10:55:01.553Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 219198,
-  "judged": 11058,
-  "flagged": 102,
+  "scanned": 219357,
+  "judged": 11069,
+  "flagged": 104,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
@@ -14,10 +14,10 @@
   "confirmed": 75,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 59,
+   "flagged": 61,
    "confirmed": 44,
    "retracted": 0,
-   "open": 15,
+   "open": 17,
    "precisionDecided": 1
   },
   "medianLeadHoursPublic": 1.5,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-19": {
-    "checked": 46067,
+    "checked": 46226,
     "byEcosystem": {
-     "huggingface": 5584,
-     "npm": 30556,
-     "crates": 5469,
-     "pypi": 3934,
-     "openvsx": 313,
+     "huggingface": 5609,
+     "npm": 30660,
+     "crates": 5481,
+     "pypi": 3950,
+     "openvsx": 315,
      "rubygems": 211
     },
-    "judgedByAI": 2234,
-    "medianSecondsUploadToVerdict": 62,
+    "judgedByAI": 2245,
+    "medianSecondsUploadToVerdict": 61,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 210198,
-   "metaScore2": 63199,
-   "strongStaticRule": 1649,
+   "scanned": 210357,
+   "metaScore2": 63214,
+   "strongStaticRule": 1655,
    "registryFact": 162,
-   "judged": 10524,
-   "blockDecisionsBeforeGate": 1498,
+   "judged": 10535,
+   "blockDecisionsBeforeGate": 1500,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 161,
+   "ledger": 163,
    "confirmed": 75,
    "retracted": 204
   },
   "sealed": {
-   "open": 1615,
+   "open": 1621,
    "stamped": 1593,
-   "pending": 22,
+   "pending": 28,
    "confirmed": 0
   }
  },
@@ -371,6 +371,32 @@
    ],
    "commitment": "74d5f589a10778cd362bc014888d0f9b42c5cb11b1d58b5343bf4a1e76a4dc8c",
    "batch": "commitments/2026-12-19/105225.txt",
+   "reported": null
+  },
+  {
+   "id": "305d714a087d4872288e10c451609cac1f665ec8819873dd0e383a6661e19ef7",
+   "at": "2026-12-19T10:50:12.768Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "0753f8bfdde9264f8aad161b8bef6f526875249f1376692dd866eb1ec54b2558",
+   "batch": "commitments/2026-12-19/105450.txt",
+   "reported": null
+  },
+  {
+   "id": "23f9cfa80f0fb4e5d3c2d8743540bdfe4f229d2be52cb311db8fd780aededae4",
+   "at": "2026-12-19T10:51:05.268Z",
+   "category": "credential_theft",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "1f6d31f172bc48cb2cc4592a7835e6626dd1c01e7739fc15b45c68277e9f374b",
+   "batch": "commitments/2026-12-19/105450.txt",
    "reported": null
   }
  ],
