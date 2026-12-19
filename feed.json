@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-19T10:58:12.324Z",
+ "updated": "2026-12-19T11:23:21.109Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 219684,
-  "judged": 11082,
+  "scanned": 221407,
+  "judged": 11182,
   "flagged": 105,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 75,
+  "confirmed": 83,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 62,
-   "confirmed": 44,
+   "confirmed": 52,
    "retracted": 0,
-   "open": 18,
+   "open": 10,
    "precisionDecided": 1
   },
   "medianLeadHoursPublic": 1.5,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-19": {
-    "checked": 46553,
+    "checked": 48870,
     "byEcosystem": {
-     "huggingface": 5639,
-     "npm": 30860,
-     "crates": 5547,
-     "pypi": 3976,
-     "openvsx": 319,
-     "rubygems": 212
+     "huggingface": 5807,
+     "npm": 32423,
+     "crates": 5846,
+     "pypi": 4227,
+     "openvsx": 334,
+     "rubygems": 233
     },
-    "judgedByAI": 2258,
-    "medianSecondsUploadToVerdict": 62,
+    "judgedByAI": 2359,
+    "medianSecondsUploadToVerdict": 33,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 210684,
-   "metaScore2": 63241,
-   "strongStaticRule": 1659,
-   "registryFact": 162,
-   "judged": 10548,
-   "blockDecisionsBeforeGate": 1501,
+   "scanned": 212407,
+   "metaScore2": 63380,
+   "strongStaticRule": 1674,
+   "registryFact": 163,
+   "judged": 10648,
+   "blockDecisionsBeforeGate": 1503,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 164,
-   "confirmed": 75,
+   "confirmed": 83,
    "retracted": 204
   },
   "sealed": {
-   "open": 1626,
-   "stamped": 1593,
-   "pending": 33,
+   "open": 1655,
+   "stamped": 1631,
+   "pending": 24,
    "confirmed": 0
   }
  },
@@ -270,19 +270,6 @@
    "reported": null
   },
   {
-   "id": "3aed18314f55db8a0f9e57936b5668e415daa3d48975a882c9e07eed61d9e0bb",
-   "at": "2026-12-19T08:53:01.722Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "280916522789fe2fb697570d43a54b30a44206202115c91919bc2cbb88d3e002",
-   "batch": "commitments/2026-12-19/085329.txt",
-   "reported": null
-  },
-  {
    "id": "287779da72512cea3e43dcdbedc04c6512b5613c010800dd283728bf45a800df",
    "at": "2026-12-19T09:56:36.592Z",
    "category": "backdoor",
@@ -293,97 +280,6 @@
    ],
    "commitment": "a2022f55edbe7603ab94479d1c34f45746212e21417884fd17a1164ff92a4623",
    "batch": "commitments/2026-12-19/095849.txt",
-   "reported": null
-  },
-  {
-   "id": "77eefe5c9ad9be24a22631944e4f0374ba9171a803453a36b3f962fa5f73ada8",
-   "at": "2026-12-19T10:07:27.329Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "bbaaca9590f7aa0a9cd6109dfd0a8676a9d2599f9885597754f7fd9e6b43c199",
-   "batch": "commitments/2026-12-19/100856.txt",
-   "reported": null
-  },
-  {
-   "id": "f80e83015b891d96cab9f84d0eb44dab5085fdc256130eb0ceae981772b3fda6",
-   "at": "2026-12-19T10:13:41.116Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "54da9c4227dffba1346d5b5ca7bc7ec5dc264c0752038304f6c1a187050e94d6",
-   "batch": "commitments/2026-12-19/101512.txt",
-   "reported": null
-  },
-  {
-   "id": "1ed26c750659818d9ef1a7c766e10390eacf2b839ece94d1ac237a07f508f378",
-   "at": "2026-12-19T10:23:54.419Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "3ebf81afc59c760303fdcfeea56f545cf4ed056608f57cb63dc74fdd4a00af72",
-   "batch": "commitments/2026-12-19/102822.txt",
-   "reported": null
-  },
-  {
-   "id": "48abf622d710d789b6cd7d34ced9dbe34306a998aa944544534250af4e402ea8",
-   "at": "2026-12-19T10:36:27.183Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "838ba69bfcd15faac9ab905b0fbf5f9dfcbd329b58292941922bbb792043e0de",
-   "batch": "commitments/2026-12-19/104306.txt",
-   "reported": null
-  },
-  {
-   "id": "48abf622d710d789b6cd7d34ced9dbe34306a998aa944544534250af4e402ea8",
-   "at": "2026-12-19T10:32:19.465Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "b80c0b7e59e947a62ca4d3992f5c45043a7b940ec3959c0062a8fd2857720f90",
-   "batch": "commitments/2026-12-19/104451.txt",
-   "reported": null
-  },
-  {
-   "id": "ff461821f4d38df48787a64ab6fcee72c32d550fca83b9264844aa8f12ca7cba",
-   "at": "2026-12-19T10:48:03.825Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "74d5f589a10778cd362bc014888d0f9b42c5cb11b1d58b5343bf4a1e76a4dc8c",
-   "batch": "commitments/2026-12-19/105225.txt",
-   "reported": null
-  },
-  {
-   "id": "305d714a087d4872288e10c451609cac1f665ec8819873dd0e383a6661e19ef7",
-   "at": "2026-12-19T10:50:12.768Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "0753f8bfdde9264f8aad161b8bef6f526875249f1376692dd866eb1ec54b2558",
-   "batch": "commitments/2026-12-19/105450.txt",
    "reported": null
   },
   {
@@ -1947,6 +1843,166 @@
    "batch": "commitments/2026-12-19/084411.txt",
    "salt": "91cf739155e046eac38992b2872c2d2c",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T08:42:58.042Z\",\"package\":\"fixall211\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "memfix212",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T08:52:59.685Z",
+   "flagged_at": "2026-12-19T08:53:01.722Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22089"
+   ],
+   "earliest_public": "2026-12-19T10:01:07.028Z",
+   "lead_hours": 1.1,
+   "osv_public_at": "2026-12-19T10:36:49.226Z",
+   "lead_hours_public": 1.7,
+   "commitment": "280916522789fe2fb697570d43a54b30a44206202115c91919bc2cbb88d3e002",
+   "batch": "commitments/2026-12-19/085329.txt",
+   "salt": "cf8359f6c788377607ead4236e39eb21",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T08:53:01.722Z\",\"package\":\"memfix212\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "nexo-utils",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:07:11.785Z",
+   "flagged_at": "2026-12-19T10:07:27.329Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22093"
+   ],
+   "earliest_public": "2026-12-19T10:52:48.630Z",
+   "lead_hours": 0.8,
+   "osv_public_at": "2026-12-19T11:09:42.429Z",
+   "lead_hours_public": 1,
+   "commitment": "bbaaca9590f7aa0a9cd6109dfd0a8676a9d2599f9885597754f7fd9e6b43c199",
+   "batch": "commitments/2026-12-19/100856.txt",
+   "salt": "0401ec43066cd943b9e9866bc6835f7d",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:07:27.329Z\",\"package\":\"nexo-utils\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "cobalt-sync",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:11:44.515Z",
+   "flagged_at": "2026-12-19T10:13:41.116Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22090"
+   ],
+   "earliest_public": "2026-12-19T10:51:34.344Z",
+   "lead_hours": 0.6,
+   "osv_public_at": "2026-12-19T11:09:42.425Z",
+   "lead_hours_public": 0.9,
+   "commitment": "54da9c4227dffba1346d5b5ca7bc7ec5dc264c0752038304f6c1a187050e94d6",
+   "batch": "commitments/2026-12-19/101512.txt",
+   "salt": "198a151c36864c838a71f76c3458eba1",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:13:41.116Z\",\"package\":\"cobalt-sync\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "hexrelay",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:23:46.948Z",
+   "flagged_at": "2026-12-19T10:23:54.419Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22092"
+   ],
+   "earliest_public": "2026-12-19T10:36:47.755Z",
+   "lead_hours": 0.2,
+   "osv_public_at": "2026-12-19T11:09:42.428Z",
+   "lead_hours_public": 0.8,
+   "commitment": "3ebf81afc59c760303fdcfeea56f545cf4ed056608f57cb63dc74fdd4a00af72",
+   "batch": "commitments/2026-12-19/102822.txt",
+   "salt": "02cd741e393218923c560fd3ecf680d1",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:23:54.419Z\",\"package\":\"hexrelay\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "driftlink",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:31:05.794Z",
+   "flagged_at": "2026-12-19T10:36:27.183Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22091"
+   ],
+   "earliest_public": "2026-12-19T10:50:14.427Z",
+   "lead_hours": 0.2,
+   "osv_public_at": "2026-12-19T11:09:42.426Z",
+   "lead_hours_public": 0.6,
+   "commitment": "838ba69bfcd15faac9ab905b0fbf5f9dfcbd329b58292941922bbb792043e0de",
+   "batch": "commitments/2026-12-19/104306.txt",
+   "salt": "338570a61f752afd3beae0831bdccce2",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:36:27.183Z\",\"package\":\"driftlink\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "driftlink",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:31:05.794Z",
+   "flagged_at": "2026-12-19T10:32:19.465Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22091"
+   ],
+   "earliest_public": "2026-12-19T10:50:14.427Z",
+   "lead_hours": 0.3,
+   "osv_public_at": "2026-12-19T11:09:42.426Z",
+   "lead_hours_public": 0.6,
+   "commitment": "b80c0b7e59e947a62ca4d3992f5c45043a7b940ec3959c0062a8fd2857720f90",
+   "batch": "commitments/2026-12-19/104451.txt",
+   "salt": "9f67eb528b84962c27a83a078438af5b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:32:19.465Z\",\"package\":\"driftlink\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "veltra-tools",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:47:43.946Z",
+   "flagged_at": "2026-12-19T10:48:03.825Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22095"
+   ],
+   "earliest_public": "2026-12-19T10:53:45.335Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-19T11:09:42.437Z",
+   "lead_hours_public": 0.4,
+   "commitment": "74d5f589a10778cd362bc014888d0f9b42c5cb11b1d58b5343bf4a1e76a4dc8c",
+   "batch": "commitments/2026-12-19/105225.txt",
+   "salt": "f97020a81778b91dccf8b67813662e98",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:48:03.825Z\",\"package\":\"veltra-tools\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "pexalink",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T10:48:44.453Z",
+   "flagged_at": "2026-12-19T10:50:12.768Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22094"
+   ],
+   "earliest_public": "2026-12-19T10:59:52.746Z",
+   "lead_hours": 0.2,
+   "osv_public_at": "2026-12-19T11:09:42.431Z",
+   "lead_hours_public": 0.3,
+   "commitment": "0753f8bfdde9264f8aad161b8bef6f526875249f1376692dd866eb1ec54b2558",
+   "batch": "commitments/2026-12-19/105450.txt",
+   "salt": "5aea4f2b26ad218cf5fcc39b020f7d03",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:50:12.768Z\",\"package\":\"pexalink\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
   }
  ],
  "sealed_revealed": []
