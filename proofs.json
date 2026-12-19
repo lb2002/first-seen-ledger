@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-18T23:57:01.012Z",
+ "updated": "2026-12-19T01:02:39.516Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 0,
+  "upgraded": 1,
   "restamped": 0,
   "resubmitted": 0,
-  "pending": 7,
-  "bitcoin": 104,
-  "verified": 104,
+  "pending": 11,
+  "bitcoin": 105,
+  "verified": 105,
   "failed": 0,
   "stale": 0,
-  "batches": 111
+  "batches": 116
  },
  "batches": [
   {
@@ -2608,7 +2608,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 980721,
+    "block_time": "2026-12-18T23:01:45.000Z",
+    "block_hash": "000000000000000000003639947509fd348ed29a8c43cab022a7f93bd4f36507",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-19T01:00:36.191Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2026-12-18/sealed-223810.txt",
@@ -2666,6 +2677,85 @@
    },
    "calendars": [
     "https://bob.btc.calendar.opentimestamps.org",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-19/000301.txt",
+   "sha256": "0895427e21a8a6d3eeec30fd6f7ff0ee72ffa8c63162036a640902aa382ed5e4",
+   "created": "2026-12-19T00:03:01.343Z",
+   "tsa": {
+    "digicert": "2026-12-19T00:03:04Z",
+    "sectigo": "2026-12-19T00:03:01Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-19/004404.txt",
+   "sha256": "bd4ed0552390d700e1911fa89998afe4a94941750b6a6fce54ec3bb9027f6883",
+   "created": "2026-12-19T00:44:04.886Z",
+   "tsa": {
+    "digicert": "2026-12-19T00:44:10Z",
+    "sectigo": "2026-12-19T00:44:05Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-19/sealed-000316.txt",
+   "sha256": "06348d08ee27da1131f74b4092cb7e72decd3838a00da9ed4429c8e0b317e35e",
+   "created": "2026-12-19T00:03:16.815Z",
+   "tsa": {
+    "digicert": "2026-12-19T00:03:30Z",
+    "sectigo": "2026-12-19T00:03:37Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-19/sealed-002446.txt",
+   "sha256": "6cd50aaf7458f7a5e1a982dfcaca0aba0748d70f90c025117acc8ec181e1f08f",
+   "created": "2026-12-19T00:24:46.056Z",
+   "tsa": {
+    "digicert": "2026-12-19T00:24:46Z",
+    "sectigo": "2026-12-19T00:24:52Z"
+   },
+   "calendars": [
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-19/sealed-004418.txt",
+   "sha256": "92cee7ddbacc38f0eeab2632ff75fbe2b71d993d8d49b3ab81be696d5a093269",
+   "created": "2026-12-19T00:44:18.679Z",
+   "tsa": {
+    "digicert": "2026-12-19T00:44:19Z",
+    "sectigo": "2026-12-19T00:44:19Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
    "status": "pending"
