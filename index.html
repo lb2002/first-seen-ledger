@@ -107,7 +107,7 @@
         <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">How to verify</a>
       </div>
       <ol class="judge" aria-label="Try it in three steps">
-        <li><b>Install</b> both apps with the buttons above. In Bitbucket, enable it once in <i>Workspace settings → Custom merge checks → Enable</i>, then per repository in <i>Repository settings → Workflow → Custom merge checks → Add check → First Seen dependency check</i>.</li>
+        <li><b>Install</b> both apps with the buttons above. In Bitbucket (a team workspace), open <i>Workspace settings → Custom merge checks</i> and, next to First Seen for Bitbucket, choose <i>Add check → First Seen dependency check</i>. That covers every repository.</li>
         <li><b>Open a pull request</b> that adds real malware, e.g. <code>"f0-errors": "3.1.0"</code> in <code>package.json</code>. First Seen fails the merge check and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. (Locking the merge button needs Bitbucket Premium's required checks; the free Premium trial is enough. Also add the branch restriction <i>Prevent a merge with unresolved merge checks</i>.)</li>
         <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
       </ol>
