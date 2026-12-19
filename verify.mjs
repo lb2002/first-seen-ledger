@@ -442,17 +442,17 @@ async function main() {
     // PRIMARY lead: vs the moment the advisory became public in OSV (earliest import_time of its sources, live, or the
     // feed's osv_public_at). SECONDARY: vs OSV's "published", which OSV dates back to the earliest detection
     // (for the pyhrev entries: OpenSSF's automated package analysis).
-    const pa = o?.coarse ? null : [o?.publicAt, r.osv_public_at].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    const pa = o?.coarse ? null : (o?.publicAt || r.osv_public_at); // live per-version time first, the ledger copy only as fallback
     const pubMain = pa && pub ? new Date(Math.max(Date.parse(pa), Date.parse(pub))).toISOString().replace(/\.\d+Z$/, 'Z') : pub;
     const mins = (t, ref) => Math.floor((Date.parse(ref) - Date.parse(t)) / 6e4);
-    const dur = m => m >= 120 ? `${(m / 60).toFixed(1)} h` : `${m} min`;
+    const dur = m => m >= 60 ? `${(m / 60).toFixed(1)} h` : `${m} min`;
     if (pub) {
       console.log(`     OSV ${(r.osv_ids || []).join(', ')}${pa ? ` public in OSV ${pubMain} (import time of its first source)` : ''}; published ${o?.coarse ? pub.slice(0, 10) + ' (date only, counted from 00:00 UTC)' : pub + ' (OSV dates it back to the earliest detection)'} ${o ? '(live from api.osv.dev, OSV GCS and ossf/malicious-packages, earliest wins)' : '(OSV unreachable: value copied from the ledger)'}`);
       for (const [what, t] of proven) {
         const m = mins(t, pubMain);
         if (m > 0) {
           console.log(`AHEAD ${what} proves the ${isSealed ? "record" : "flag"} existed ${dur(m)} before the ${pa ? 'public OSV advisory' : 'OSV advisory'}${o?.coarse ? ' (before the advisory date began)' : ''}`);
-          if (pa) { const a2 = mins(t, pub); console.log(`      vs OpenSSF's automated analysis (OSV published): ${a2 > 0 ? dur(a2) + ' ahead' : 'about the same time'}`); }
+          if (pa) { const a2 = mins(t, pub); console.log(`      vs OpenSSF's automated analysis (OSV published): ${a2 > 0 ? dur(a2) + ' ahead' : a2 < 0 ? dur(-a2) + ' after it (no lead over the analysis)' : 'about the same time'}`); }
         } else console.log(o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${dur(-m)} after the ${pa ? 'public ' : ''}OSV advisory (proves existence, not the lead)`);
       }
     }
