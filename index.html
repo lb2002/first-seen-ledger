@@ -212,7 +212,7 @@ const leadFmt = x => x < 0 ? 'none' : x === 0 ? '~0' : x < 60 ? x + ' min' : (x 
   <footer>Data: <a href="feed.json">feed.json</a> · <a href="proofs.json">proofs.json</a> · <a href="verify.mjs">verify.mjs</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/revealed">revealed records</a> · <a href="https://github.com/lb2002/first-seen-ledger/tree/main/commitments">commitment batches</a> · Code: MIT · <span id="updated"></span></footer>
 </main>
 <script src="ots-browser.js?v=2"></script>
-<script src="osv-browser.js?v=1"></script>
+<script src="osv-browser.js?v=2"></script>
 <script>
 const fmt = s => s ? new Date(s).toISOString().replace('T', ' ').slice(0, 16) : '–';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -385,7 +385,11 @@ async function load() {
     const t = [a.t, led].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y))[0];
     if (!(r.osv_ids || []).length) { r.osv_ids = adv.map(x => x.id); r.liveOsv = true; }
     r.earliest_public = t; r.firstSource = a.firstSource; r.credits = [...new Set(adv.flatMap(x => x.credits || []))]; r.sources = [...new Set(adv.flatMap(x => x.sources || []))];
-    r.publicAt = [...adv.map(x => x.publicAt), r.osv_public_at].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y))[0] || null;
+    // Live per-version import time wins over the feed's copy (the feed may still hold an advisory's first import for a
+    // release that was added to it later); the feed value is only the fallback when OSV can't be read.
+    const livePub = adv.map(x => x.publicAt).filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y))[0];
+    if (livePub) r.osv_public_at = livePub;
+    r.publicAt = livePub || r.osv_public_at || null;
     r.lead_hours = a.coarse ? null : Math.round((Date.parse(t) - Date.parse(r.flagged_at)) / 36e5 * 10) / 10;
   }));
   feed.revealed = [...(feed.revealed || []), ...(feed.reported || []).filter(r => r.liveOsv && !(feed.revealed || []).some(x => x.commitment === r.commitment))];

@@ -25,9 +25,12 @@ const ADV = (() => {
         id.startsWith('MAL-') && GH[r.ecosystem] ? get(`https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/${GH[r.ecosystem]}/${r.name}/${id}.json`) : null])).filter(Boolean);
       if (!copies.length) continue;
       reached = true;
-      const orig = copies.flatMap(j => j.database_specific?.['malicious-packages-origins'] || []);
+      const allOrig = copies.flatMap(j => j.database_specific?.['malicious-packages-origins'] || []);
+      // Only origins that list this version: a release added to an advisory later is not dated to its first import.
+      const orig = r.version ? allOrig.filter(o => !Array.isArray(o.versions) || o.versions.includes(r.version)) : allOrig;
+      const versionOwnTime = orig.some(o => o.modified_time) && orig.length < allOrig.length;
       const coarse = coarseOf(id, copies[0].published);
-      let t = [...copies.map(j => j.published), ...orig.map(o => o.modified_time)].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+      let t = [...(versionOwnTime ? [] : copies.map(j => j.published)), ...orig.map(o => o.modified_time)].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
       if (coarse) t = t.slice(0, 10) + 'T00:00:00Z';
       const first = orig.slice().sort((a, b) => Date.parse(a.modified_time) - Date.parse(b.modified_time))[0];
       out.push({ id, t, coarse, publicAt: orig.map(o => o.import_time).filter(Boolean).sort()[0] || null, firstSource: first?.source || null,

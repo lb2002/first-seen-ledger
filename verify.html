@@ -51,19 +51,19 @@
 </main>
 <script src="ots-browser.js?v=2"></script>
 <script src="tsa-browser.js?v=1"></script>
-<script src="osv-browser.js?v=1"></script>
+<script src="osv-browser.js?v=2"></script>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hm = t => t ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') : '–';
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const OSV_ECO = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', rubygems: 'RubyGems', nuget: 'NuGet', go: 'Go' };
-const m = x => x >= 120 ? (x / 60).toFixed(1) + ' h' : x + ' min';
+const m = x => x >= 60 ? (x / 60).toFixed(1) + ' h' : x + ' min';
 // Every network call has a timeout, so one slow host cannot stall the whole run.
 const tfetch = (u, o = {}) => fetch(u, { ...o, signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
 const fetchBuf = async u => { const r = await tfetch(u, { cache: 'no-store' }); if (r.status === 404) { const e = new Error('not published'); e.missing = true; throw e; } if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return new Uint8Array(await r.arrayBuffer()); };
 // osv-browser.js: earliest of several OSV copies and the ossf/malicious-packages record (OSV backdates advisories).
 // When the advisory became public in OSV: earliest import_time of its sources, or the feed's osv_public_at.
-const pubAt = (adv, r) => [...adv.map(a => a.publicAt), r.osv_public_at].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0] || null;
+const pubAt = (adv, r) => adv.map(a => a.publicAt).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0] || r.osv_public_at || null; // live per-version first
 async function osv(r) { const a = await ADV.lookup(r); if (a === null) throw new Error('OSV unreachable'); return a; }
 document.getElementById('run').addEventListener('click', async () => {
   const btn = document.getElementById('run'), prog = document.getElementById('prog'), tb = document.querySelector('#t tbody');
