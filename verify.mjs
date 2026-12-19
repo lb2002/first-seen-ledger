@@ -137,6 +137,27 @@ export async function stamp(data, { calendars = CALENDARS, min = 2, fetchImpl = 
 }
 
 /**
+ * Resubmit the batch digest of an existing proof to calendars it does not name yet, and merge their pending
+ * attestations into it. Nothing already in the proof is changed or removed: the new branches only add later
+ * commitments next to the old ones, so the earliest attestation still wins at verification.
+ * Returns { proof (new buffer, or null if no calendar was added), added: [uri...], errors }.
+ */
+export async function extend(buf, data, { calendars = CALENDARS, fetchImpl = fetch, timeout = 15000 } = {}) {
+  const p = parse(buf);
+  if (p.fileHashOp !== 'sha256' || !hash('sha256', data).equals(p.digest)) throw new Error('proof is for a different file');
+  const have = new Set(attestations(p.ts).filter(a => a.type === 'pending').map(a => a.uri));
+  const added = [], errors = [];
+  for (const url of calendars.filter(c => !have.has(c))) {
+    try {
+      const r = await fetchImpl(`${url}/digest`, { method: 'POST', body: p.digest, headers: { ...UA, Accept: 'application/vnd.opentimestamps.v1' }, signal: AbortSignal.timeout(timeout) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      merge(p.ts, parseTimestamp(new Reader(Buffer.from(await r.arrayBuffer())), p.digest)); added.push(url);
+    } catch (e) { errors.push(`${url}: ${e.message}`); }
+  }
+  return { proof: added.length ? serialize(p) : null, added, errors };
+}
+
+/**
  * Ask each pending calendar for its Bitcoin path and graft the answer next to the pending attestation.
  * Returns { proof (new buffer or null if unchanged), bitcoin: n, pending: n, errors }.
  */
@@ -311,9 +332,13 @@ async function osvPublished(ids, line) {
     if (gcsEco) { try { const r = await fetch(`https://osv-vulnerabilities.storage.googleapis.com/${encodeURIComponent(gcsEco)}/${id}.json`); if (r.ok) copies.push(await r.json()); } catch {} }
     if (!copies.length) continue;
     reached = true;
-    const orig = copies.flatMap(j => j.database_specific?.['malicious-packages-origins'] || []);
+    const allOrig = copies.flatMap(j => j.database_specific?.['malicious-packages-origins'] || []);
+    // Only the origins that list this version: an advisory that later grows to a new release must not date that
+    // release back to its first import (bip39-utils 1.0.1, 18 Dec). Origins without a versions list count for all.
+    const orig = line?.version ? allOrig.filter(o => !Array.isArray(o.versions) || o.versions.includes(line.version)) : allOrig;
+    const versionOwnTime = orig.some(o => o.modified_time) && orig.length < allOrig.length;
     const c = dateOnly(id, copies[0].published);
-    let t = [...copies.map(j => j.published), ...orig.map(o => o.modified_time)].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    let t = [...(versionOwnTime ? [] : copies.map(j => j.published)), ...orig.map(o => o.modified_time)].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     const imp = orig.map(o => o.import_time).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (imp && (!publicAt || Date.parse(imp) < Date.parse(publicAt))) publicAt = imp;
     if (c) t = t.slice(0, 10) + 'T00:00:00Z';
@@ -326,7 +351,7 @@ async function batchFor(digest) {
   // Batches are listed in proofs.json; fall back to the feed's batch field.
   const proofs = JSON.parse((await get('proofs.json')) || '{"batches":[]}').batches.map(b => b.batch);
   const feed = JSON.parse((await get('feed.json')) || '{}');
-  const hint = [...(feed.revealed || []), ...(feed.flags || [])].find(f => f.commitment === digest)?.batch;
+  const hint = [...(feed.revealed || []), ...(feed.sealed_revealed || []), ...(feed.flags || [])].find(f => f.commitment === digest)?.batch;
   // Inside a clone, also scan every batch file, so a batch newer than the last hourly proofs.json is found too.
   const scanned = local ? readdirSync('commitments').flatMap(d => readdirSync(join('commitments', d)).filter(f => f.endsWith('.txt')).map(f => `commitments/${d}/${f}`)) : [];
   for (const rel of [...new Set([hint, ...proofs, ...scanned].filter(Boolean))]) {
@@ -357,8 +382,11 @@ async function checkBatch(rel, text) {
 async function findings(filter) {
   const rows = [];
   if (local) { for (const m of readdirSync('revealed').filter(f => f.endsWith('.jsonl'))) for (const l of readFileSync(join('revealed', m), 'utf8').split('\n')) if (l.trim()) rows.push(JSON.parse(l)); }
+  if (local && existsSync('revealed-sealed')) for (const m of readdirSync('revealed-sealed').filter(f => f.endsWith('.jsonl'))) for (const l of readFileSync(join('revealed-sealed', m), 'utf8').split('\n')) if (l.trim()) rows.push({ kind: 'sealed', ...JSON.parse(l) });
   const feed = JSON.parse((await get('feed.json')) || '{}');
   if (!local) for (const r of feed.revealed || []) rows.push({ digest: r.commitment, salt: r.salt, line: r.line, osv_ids: r.osv_ids, earliest_public: r.earliest_public, confirmed_by: r.confirmed_by, hub_disabled_seen_at: r.hub_disabled_seen_at });
+  // Held back by the gate (neither flagged nor blocked), sealed record confirmed later: proves we recorded it, labelled as such.
+  if (!local) for (const r of feed.sealed_revealed || []) rows.push({ kind: 'sealed', digest: r.commitment, salt: r.salt, line: r.line, osv_ids: r.osv_ids, earliest_public: r.earliest_public, osv_public_at: r.osv_public_at, confirmed_by: r.confirmed_by });
   // Reported by us (public OpenSSF PR) but not yet in OSV: shown with its proof, no lead yet.
   for (const r of feed.reported || []) if (!rows.some(x => x.digest === r.commitment)) rows.push({ digest: r.commitment, salt: r.salt, line: r.line, osv_ids: [], reported: r.report_url, reported_at: r.reported_at });
   const want = l => !filter || l.package === filter || `${l.ecosystem}:${l.package}` === filter || `${l.package}@${l.version}` === filter;
@@ -381,7 +409,8 @@ async function main() {
   let failures = 0;
   for (const r of rows) {
     const line = JSON.parse(r.line);
-    console.log(`\n== ${line.ecosystem}:${line.package}@${line.version}  flagged_at ${line.flagged_at} (our clock, not proof)`);
+    const isSealed = r.kind === 'sealed' || String(line.verdict).startsWith('watch:');
+    console.log(`\n== ${line.ecosystem}:${line.package}@${line.version}  ${isSealed ? 'recorded_at' : 'flagged_at'} ${line.flagged_at} (our clock, not proof)${isSealed ? '\n     SEALED RECORD: the gate held this release back; it was neither flagged nor blocked. The proof shows we recorded it as suspicious.' : ''}`);
     const c = sha256(Buffer.concat([Buffer.from(r.salt, 'hex'), Buffer.from(r.line)])).toString('hex');
     console.log(ok(c === r.digest, `commitment sha256(salt || line) = ${c.slice(0, 16)}...`));
     const b = c === r.digest && await batchFor(c);
@@ -397,20 +426,13 @@ async function main() {
     if (r.confirmed_by && !(r.osv_ids || []).length) {
       // Hugging Face: no advisory database; the Hub disabling the repo is the confirmation and carries no lead time
       console.log(`     confirmed by ${r.confirmed_by}${r.hub_disabled_seen_at ? ` (monitor saw the repo disabled at ${r.hub_disabled_seen_at})` : ''}; no advisory, so no lead is claimed`);
-      for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}`);
+      for (const [what, t] of proven) console.log(`OK   ${what} proves the ${isSealed ? "record" : "flag"} existed at ${t}`);
       if (!proven.length) failures++;
       continue;
     }
     if (r.reported && !(r.osv_ids || []).length) {
       console.log(`     not in OSV yet; our public report ${r.reported}${r.reported_at ? ` filed ${r.reported_at}` : ''}`);
-      for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}; the lead is measured once an advisory appears`);
-      if (!proven.length) failures++;
-      continue;
-    }
-    if (r.confirmed_by && !(r.osv_ids || []).length) {
-      // Hugging Face takedown: the Hub disabled the repo. No advisory exists, so no lead time is claimed.
-      console.log(`     confirmed by ${r.confirmed_by} (repo disabled, first seen by our monitor at ${r.hub_disabled_seen_at || 'unknown'}); no advisory, so no lead is claimed`);
-      for (const [what, t] of proven) console.log(`OK   ${what} proves the flag existed at ${t}`);
+      for (const [what, t] of proven) console.log(`OK   ${what} proves the ${isSealed ? "record" : "flag"} existed at ${t}; the lead is measured once an advisory appears`);
       if (!proven.length) failures++;
       continue;
     }
@@ -429,7 +451,7 @@ async function main() {
       for (const [what, t] of proven) {
         const m = mins(t, pubMain);
         if (m > 0) {
-          console.log(`AHEAD ${what} proves the flag existed ${dur(m)} before the ${pa ? 'public OSV advisory' : 'OSV advisory'}${o?.coarse ? ' (before the advisory date began)' : ''}`);
+          console.log(`AHEAD ${what} proves the ${isSealed ? "record" : "flag"} existed ${dur(m)} before the ${pa ? 'public OSV advisory' : 'OSV advisory'}${o?.coarse ? ' (before the advisory date began)' : ''}`);
           if (pa) { const a2 = mins(t, pub); console.log(`      vs OpenSSF's automated analysis (OSV published): ${a2 > 0 ? dur(a2) + ' ahead' : 'about the same time'}`); }
         } else console.log(o?.coarse ? `LATER ${what} time is on or after the advisory date (proves existence, not the lead)` : `LATER ${what} time is ${dur(-m)} after the ${pa ? 'public ' : ''}OSV advisory (proves existence, not the lead)`);
       }

@@ -43,7 +43,7 @@
   <pre id="cmd"></pre>
 </main>
 <script src="ots-browser.js?v=2"></script>
-<script src="osv-browser.js?v=1"></script>
+<script src="osv-browser.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -102,7 +102,7 @@ async function main() {
   const pub = [pubs[0], ledgerPub].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
   // PRIMARY lead: vs the moment the advisory became public in OSV (earliest import_time of its sources, or the feed's
   // osv_public_at). SECONDARY: vs OSV's "published", which OSV dates back to the earliest detection.
-  const pa = [...osv.map(o => o.publicAt), r.osv_public_at].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+  const pa = osv.map(o => o.publicAt).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0] || r.osv_public_at; // live per-version first, feed as fallback
   const pubMain = !coarse && pa && pub ? new Date(Math.max(Date.parse(pa), Date.parse(pub))).toISOString() : pub, mainIsPublic = pubMain !== pub || (!coarse && !!pa);
   // commitment check in the browser
   let hashOk = false;
