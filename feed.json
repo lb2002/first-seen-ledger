@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-19T08:53:39.626Z",
+ "updated": "2026-12-19T09:24:18.079Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 210686,
-  "judged": 10609,
+  "scanned": 212695,
+  "judged": 10731,
   "flagged": 95,
   "retracted": 204,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 58,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 61,
+  "confirmed": 66,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 52,
-   "confirmed": 30,
+   "confirmed": 35,
    "retracted": 0,
-   "open": 22,
+   "open": 17,
    "precisionDecided": 1
   },
-  "medianLeadHoursPublic": 1.4,
-  "medianLeadHours": 0.8,
+  "medianLeadHoursPublic": 1.5,
+  "medianLeadHours": 1,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-19": {
-    "checked": 37216,
+    "checked": 39564,
     "byEcosystem": {
-     "huggingface": 4664,
-     "npm": 24637,
-     "crates": 4330,
-     "pypi": 3170,
-     "openvsx": 235,
-     "rubygems": 180
+     "huggingface": 4910,
+     "npm": 26212,
+     "crates": 4630,
+     "pypi": 3376,
+     "openvsx": 246,
+     "rubygems": 190
     },
-    "judgedByAI": 1785,
+    "judgedByAI": 1907,
     "medianSecondsUploadToVerdict": 25,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 201686,
-   "metaScore2": 62327,
-   "strongStaticRule": 1526,
-   "registryFact": 157,
-   "judged": 10075,
+   "scanned": 203695,
+   "metaScore2": 62541,
+   "strongStaticRule": 1551,
+   "registryFact": 159,
+   "judged": 10197,
    "blockDecisionsBeforeGate": 1486,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 154,
-   "confirmed": 61,
+   "confirmed": 66,
    "retracted": 204
   },
   "sealed": {
-   "open": 1451,
-   "stamped": 1438,
-   "pending": 13,
+   "open": 1487,
+   "stamped": 1483,
+   "pending": 4,
    "confirmed": 0
   }
  },
@@ -283,19 +283,6 @@
    "reported": null
   },
   {
-   "id": "26beb1284758fb6e4df7de303fafaa6bc03a0c9b40f829199d53ebcafbb4d74d",
-   "at": "2026-12-19T07:09:35.504Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "976f7f333cc50f289a3b765b5bb49eb8cef5e91c46f3f985616edee182d76566",
-   "batch": "commitments/2026-12-19/071054.txt",
-   "reported": null
-  },
-  {
    "id": "2e5b80f47e5c1620359e13b3f6d947eccf0824bb5159a3a536b9f159b9c89dec",
    "at": "2026-12-19T07:17:21.919Z",
    "category": "credential_theft",
@@ -332,58 +319,6 @@
    ],
    "commitment": "b8590ebd092d77b78597e0a0bd4ba15d6a7c955b0dc494a6843b6b4112e1ba4b",
    "batch": "commitments/2026-12-19/072807.txt",
-   "reported": null
-  },
-  {
-   "id": "3da8a30838d20fc9df976f7a95e7dabc649db1d403f8784fce4b4614549864b6",
-   "at": "2026-12-19T07:33:15.832Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "5b296deedd210acd3b800133885c9a2ff6fd2c032ec6cd933ff81b190cdc5083",
-   "batch": "commitments/2026-12-19/073350.txt",
-   "reported": null
-  },
-  {
-   "id": "e6b51d2b89d3adb1643abfad8790d8f46735fed57d462c85a5c38b36a4f1c75c",
-   "at": "2026-12-19T07:40:07.344Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "ebd574bcd37fb98d1f5ec4f8fdea6d43cbe802d93abb628bb569d9ed898054c7",
-   "batch": "commitments/2026-12-19/074104.txt",
-   "reported": null
-  },
-  {
-   "id": "2071fbf9633ad868e554a0f60ed5684da4b637630a07f29dc137ccfe3fec4911",
-   "at": "2026-12-19T07:46:07.302Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "52e455e25be98d6ce2ef2f9feaa97f2da55dd7258b7c1070079f0b6b24d6e639",
-   "batch": "commitments/2026-12-19/074721.txt",
-   "reported": null
-  },
-  {
-   "id": "c4b29f564dd825a6c175197c2a94405c76957ef599ee8878f5a66c09c8c77293",
-   "at": "2026-12-19T07:48:15.716Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "3149a9aa145c716a6db6faabfc29d3d6a077adeff6ac60a664fa876511a9fdd3",
-   "batch": "commitments/2026-12-19/074846.txt",
    "reported": null
   },
   {
@@ -478,11 +413,11 @@
    "osv_ids": [
     "MAL-2026-21934"
    ],
-   "earliest_public": "2026-12-16T19:01:02Z",
+   "earliest_public": "2026-12-16T19:01:02.000Z",
    "osv_published_first_seen": "2026-12-16T20:23:36Z",
    "lead_hours": 0,
-   "osv_public_at": "2026-12-16T19:01:02Z",
-   "lead_hours_public": 0,
+   "osv_public_at": "2026-12-16T20:36:21.020Z",
+   "lead_hours_public": 1.6,
    "commitment": "4085be04af3256462d6fa29cd259e4fa72de79bf60df1f0b8e6d5e2d3ef34c96",
    "batch": "commitments/2026-12-16/190658.txt",
    "salt": "e184e075dbb24f42a13204e85c81c15b",
@@ -499,7 +434,8 @@
    "osv_ids": [
     "MAL-2026-21932"
    ],
-   "earliest_public": "2026-12-16T20:23:54Z",
+   "earliest_public": "2026-12-16T20:23:54.000Z",
+   "osv_published_first_seen": "2026-12-16T20:23:54Z",
    "lead_hours": 1.3,
    "osv_public_at": "2026-12-16T20:36:21.133Z",
    "lead_hours_public": 1.5,
@@ -519,11 +455,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:24:01.000Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 1,
-   "osv_public_at": "2026-12-16T20:13:16Z",
-   "lead_hours_public": 1,
+   "lead_hours": 1.2,
+   "osv_public_at": "2026-12-16T20:36:21.215Z",
+   "lead_hours_public": 1.4,
    "commitment": "5ef049f9cc779c37f835e725c5d3c763bcc05fa3efb4a95510d59822bc39d1bf",
    "batch": "commitments/2026-12-16/192101.txt",
    "salt": "2c09af7a3d2d7d93fe903fa6651f05d6",
@@ -540,11 +476,11 @@
    "osv_ids": [
     "MAL-2026-21943"
    ],
-   "earliest_public": "2026-12-16T19:25:53Z",
+   "earliest_public": "2026-12-16T19:25:53.000Z",
    "osv_published_first_seen": "2026-12-16T20:33:35Z",
    "lead_hours": 0.1,
-   "osv_public_at": "2026-12-16T19:25:53Z",
-   "lead_hours_public": 0.1,
+   "osv_public_at": "2026-12-16T21:10:53.641Z",
+   "lead_hours_public": 1.8,
    "commitment": "c0baaaaf7df1287570a39155f1981ce085f4a1ca940e143a90206e94fe3aeb0b",
    "batch": "commitments/2026-12-16/193319.txt",
    "salt": "7de0b3e99cb96d02e2ee37b23efbe9c1",
@@ -561,9 +497,9 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:23:47.000Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.8,
+   "lead_hours": 1,
    "osv_public_at": "2026-12-16T20:36:21.105Z",
    "lead_hours_public": 1.2,
    "commitment": "b4124db889e1990bb7cb7e9bb87e75a0bf494d4932d0c26f489db997527a0e3d",
@@ -582,11 +518,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:31:38.037Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.7,
-   "osv_public_at": "2026-12-16T20:36:21.105Z",
-   "lead_hours_public": 1.1,
+   "lead_hours": 1,
+   "osv_public_at": "2026-12-16T21:10:53.640Z",
+   "lead_hours_public": 1.7,
    "commitment": "6d242e12144276f561212f82f1b37b64a159b4bd37876c63d0fbf225d947f4a8",
    "batch": "commitments/2026-12-16/193319.txt",
    "salt": "d5ff5d90de8dce8aca54fe00a854c04e",
@@ -621,11 +557,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:31:38.037Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.5,
-   "osv_public_at": "2026-12-16T20:13:16Z",
-   "lead_hours_public": 0.5,
+   "lead_hours": 0.8,
+   "osv_public_at": "2026-12-16T21:10:53.640Z",
+   "lead_hours_public": 1.5,
    "commitment": "fed715ed52779b276f34f0928e79abe7f9d7cfe73b67f19dbd82e056a4485c88",
    "batch": "commitments/2026-12-16/194413.txt",
    "salt": "5b8b935df730e9afaf0f402ec7891cc3",
@@ -642,11 +578,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:31:38.037Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.5,
-   "osv_public_at": "2026-12-16T20:13:16Z",
-   "lead_hours_public": 0.5,
+   "lead_hours": 0.8,
+   "osv_public_at": "2026-12-16T21:10:53.640Z",
+   "lead_hours_public": 1.4,
    "commitment": "3547cbaf1f64d091887db4059d29222bf219c392a0a789712f085a19082c4d3a",
    "batch": null,
    "salt": "75b83e10e17071af37cf79b4d246f143",
@@ -663,11 +599,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:31:38.037Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.4,
-   "osv_public_at": "2026-12-16T20:36:21.105Z",
-   "lead_hours_public": 0.8,
+   "lead_hours": 0.7,
+   "osv_public_at": "2026-12-16T21:10:53.640Z",
+   "lead_hours_public": 1.4,
    "commitment": "b13b44850886a92d3af49880bb934f04764b7fd5e478c8d85e24023a9c617226",
    "batch": null,
    "salt": "a397d4e0079134e271878fbb55beea02",
@@ -684,11 +620,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:31:38.037Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.3,
-   "osv_public_at": "2026-12-16T20:36:21.105Z",
-   "lead_hours_public": 0.7,
+   "lead_hours": 0.6,
+   "osv_public_at": "2026-12-16T21:10:53.640Z",
+   "lead_hours_public": 1.3,
    "commitment": "d9be0d1c47d2d354bf5e53a9d42f8dbe66b6b2bf435cff6c44666d45540a2caf",
    "batch": null,
    "salt": "14d4c533d27e1866eb4a5c82890fa87c",
@@ -723,11 +659,11 @@
    "osv_ids": [
     "MAL-2026-21933"
    ],
-   "earliest_public": "2026-12-16T20:13:16Z",
+   "earliest_public": "2026-12-16T20:31:38.037Z",
    "osv_published_first_seen": "2026-12-16T20:23:47Z",
-   "lead_hours": 0.1,
-   "osv_public_at": "2026-12-16T20:36:21.105Z",
-   "lead_hours_public": 0.4,
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-16T21:10:53.640Z",
+   "lead_hours_public": 1,
    "commitment": "58cb359cce79bd54949d46b3a1cd8ade876f962ca09606422e041d4a703fcc0d",
    "batch": "commitments/2026-12-16/201706.txt",
    "salt": "b11378334a0590d48fbd67ee4b3a3ace",
@@ -870,7 +806,7 @@
    "osv_ids": [
     "MAL-2026-22004"
    ],
-   "earliest_public": "2026-12-17T18:30:42Z",
+   "earliest_public": "2026-12-17T18:30:42.000Z",
    "osv_published_first_seen": "2026-12-17T20:06:15Z",
    "lead_hours": 0.4,
    "osv_public_at": "2026-12-17T20:37:13.591Z",
@@ -891,7 +827,7 @@
    "osv_ids": [
     "MAL-2026-22005"
    ],
-   "earliest_public": "2026-12-17T18:35:41Z",
+   "earliest_public": "2026-12-17T18:35:41.000Z",
    "osv_published_first_seen": "2026-12-17T20:06:24Z",
    "lead_hours": 0.2,
    "osv_public_at": "2026-12-17T20:37:13.644Z",
@@ -912,7 +848,7 @@
    "osv_ids": [
     "MAL-2026-22006"
    ],
-   "earliest_public": "2026-12-17T19:18:31Z",
+   "earliest_public": "2026-12-17T19:18:31.000Z",
    "osv_published_first_seen": "2026-12-17T20:02:41Z",
    "lead_hours": 0.1,
    "osv_public_at": "2026-12-17T20:37:13.673Z",
@@ -933,7 +869,8 @@
    "osv_ids": [
     "MAL-2026-22037"
    ],
-   "earliest_public": "2026-12-18T13:45:36Z",
+   "earliest_public": "2026-12-18T13:45:36.000Z",
+   "osv_published_first_seen": "2026-12-18T13:45:36Z",
    "lead_hours": 0.4,
    "osv_public_at": "2026-12-18T14:11:41.278Z",
    "lead_hours_public": 0.8,
@@ -953,7 +890,8 @@
    "osv_ids": [
     "MAL-2026-22039"
    ],
-   "earliest_public": "2026-12-18T13:45:20Z",
+   "earliest_public": "2026-12-18T13:45:20.000Z",
+   "osv_published_first_seen": "2026-12-18T13:45:20Z",
    "lead_hours": 0.4,
    "osv_public_at": "2026-12-18T14:11:41.000Z",
    "lead_hours_public": 0.8,
@@ -973,7 +911,8 @@
    "osv_ids": [
     "MAL-2026-22040"
    ],
-   "earliest_public": "2026-12-18T13:46:44Z",
+   "earliest_public": "2026-12-18T13:46:44.000Z",
+   "osv_published_first_seen": "2026-12-18T13:46:44Z",
    "lead_hours": 0.4,
    "osv_public_at": "2026-12-18T14:11:41.343Z",
    "lead_hours_public": 0.8,
@@ -993,10 +932,11 @@
    "osv_ids": [
     "MAL-2026-22038"
    ],
-   "earliest_public": "2026-12-18T13:45:28Z",
+   "earliest_public": "2026-12-18T13:45:28.000Z",
+   "osv_published_first_seen": "2026-12-18T13:45:28Z",
    "lead_hours": 0.4,
-   "osv_public_at": "2026-12-18T13:45:28Z",
-   "lead_hours_public": 0.4,
+   "osv_public_at": "2026-12-18T14:11:41.164Z",
+   "lead_hours_public": 0.8,
    "commitment": "0a6f440a874dcae850087f0810a3227fa6670099366a63bfdf4d7babfa6b9a9c",
    "batch": "commitments/2026-12-18/132227.txt",
    "salt": "6f37710579c759170906300de85cc576",
@@ -1013,7 +953,8 @@
    "osv_ids": [
     "MAL-2026-22046"
    ],
-   "earliest_public": "2026-12-18T15:17:48Z",
+   "earliest_public": "2026-12-18T15:17:48.934Z",
+   "osv_published_first_seen": "2026-12-18T15:17:48Z",
    "lead_hours": 1.6,
    "osv_public_at": "2026-12-18T15:37:12.908Z",
    "lead_hours_public": 2,
@@ -1033,7 +974,8 @@
    "osv_ids": [
     "MAL-2026-22045"
    ],
-   "earliest_public": "2026-12-18T15:17:23Z",
+   "earliest_public": "2026-12-18T15:17:23.785Z",
+   "osv_published_first_seen": "2026-12-18T15:17:23Z",
    "lead_hours": 1.6,
    "osv_public_at": "2026-12-18T15:37:12.908Z",
    "lead_hours_public": 2,
@@ -1053,7 +995,8 @@
    "osv_ids": [
     "MAL-2026-22044"
    ],
-   "earliest_public": "2026-12-18T15:16:53Z",
+   "earliest_public": "2026-12-18T15:16:53.446Z",
+   "osv_published_first_seen": "2026-12-18T15:16:53Z",
    "lead_hours": 1.6,
    "osv_public_at": "2026-12-18T15:37:12.907Z",
    "lead_hours_public": 2,
@@ -1073,7 +1016,8 @@
    "osv_ids": [
     "MAL-2026-22043"
    ],
-   "earliest_public": "2026-12-18T15:16:16Z",
+   "earliest_public": "2026-12-18T15:16:16.401Z",
+   "osv_published_first_seen": "2026-12-18T15:16:16Z",
    "lead_hours": 1.6,
    "osv_public_at": "2026-12-18T15:37:12.907Z",
    "lead_hours_public": 1.9,
@@ -1093,10 +1037,11 @@
    "osv_ids": [
     "MAL-2026-22049"
    ],
-   "earliest_public": "2026-12-18T15:09:30Z",
+   "earliest_public": "2026-12-18T15:09:30.762Z",
+   "osv_published_first_seen": "2026-12-18T15:09:30Z",
    "lead_hours": 1.4,
-   "osv_public_at": "2026-12-18T15:09:30Z",
-   "lead_hours_public": 1.4,
+   "osv_public_at": "2026-12-18T15:37:12.910Z",
+   "lead_hours_public": 1.9,
    "commitment": "901f71eb1e8a239254fb9138a796f867452203d6ded3b2e07930c80e1152dca2",
    "batch": "commitments/2026-12-18/134817.txt",
    "salt": "2eda8b67f43ec243726a7ddbcd10e854",
@@ -1113,7 +1058,8 @@
    "osv_ids": [
     "MAL-2026-22047"
    ],
-   "earliest_public": "2026-12-18T15:08:57Z",
+   "earliest_public": "2026-12-18T15:08:57.821Z",
+   "osv_published_first_seen": "2026-12-18T15:08:57Z",
    "lead_hours": 1.4,
    "osv_public_at": "2026-12-18T15:37:12.909Z",
    "lead_hours_public": 1.9,
@@ -1133,7 +1079,8 @@
    "osv_ids": [
     "MAL-2026-22048"
    ],
-   "earliest_public": "2026-12-18T15:10:01Z",
+   "earliest_public": "2026-12-18T15:10:01.407Z",
+   "osv_published_first_seen": "2026-12-18T15:10:01Z",
    "lead_hours": 1.4,
    "osv_public_at": "2026-12-18T15:37:12.909Z",
    "lead_hours_public": 1.9,
@@ -1153,7 +1100,8 @@
    "osv_ids": [
     "MAL-2026-22050"
    ],
-   "earliest_public": "2026-12-18T15:07:31Z",
+   "earliest_public": "2026-12-18T15:07:32.013Z",
+   "osv_published_first_seen": "2026-12-18T15:07:31Z",
    "lead_hours": 1.4,
    "osv_public_at": "2026-12-18T15:37:12.914Z",
    "lead_hours_public": 1.9,
@@ -1173,7 +1121,8 @@
    "osv_ids": [
     "MAL-2026-22052"
    ],
-   "earliest_public": "2026-12-18T15:13:18Z",
+   "earliest_public": "2026-12-18T15:13:18.295Z",
+   "osv_published_first_seen": "2026-12-18T15:13:18Z",
    "lead_hours": 1.4,
    "osv_public_at": "2026-12-18T15:37:12.915Z",
    "lead_hours_public": 1.8,
@@ -1193,10 +1142,11 @@
    "osv_ids": [
     "MAL-2026-22051"
    ],
-   "earliest_public": "2026-12-18T15:12:42Z",
+   "earliest_public": "2026-12-18T15:12:42.976Z",
+   "osv_published_first_seen": "2026-12-18T15:12:42Z",
    "lead_hours": 1.4,
-   "osv_public_at": "2026-12-18T15:12:42Z",
-   "lead_hours_public": 1.4,
+   "osv_public_at": "2026-12-18T15:37:12.914Z",
+   "lead_hours_public": 1.8,
    "commitment": "10db9799937d69598f96609a2b0761ba4610e131de9a6af66322b8c3984ce6d9",
    "batch": "commitments/2026-12-18/135209.txt",
    "salt": "4e0874f1d45286261ede36eedfb2de74",
@@ -1213,10 +1163,11 @@
    "osv_ids": [
     "MAL-2026-22049"
    ],
-   "earliest_public": "2026-12-18T15:09:30Z",
+   "earliest_public": "2026-12-18T15:09:30.762Z",
+   "osv_published_first_seen": "2026-12-18T15:09:30Z",
    "lead_hours": 1,
-   "osv_public_at": "2026-12-18T15:09:30Z",
-   "lead_hours_public": 1,
+   "osv_public_at": "2026-12-18T15:37:12.910Z",
+   "lead_hours_public": 1.5,
    "commitment": "050ddbbfbc8a46840be65570c1d8a39a42e35f5d0a84ea710524f51a9fe1d187",
    "batch": "commitments/2026-12-18/140936.txt",
    "salt": "1eeb4829ea485f13e13296b200502426",
@@ -1233,7 +1184,8 @@
    "osv_ids": [
     "MAL-2026-22047"
    ],
-   "earliest_public": "2026-12-18T15:08:57Z",
+   "earliest_public": "2026-12-18T15:08:57.821Z",
+   "osv_published_first_seen": "2026-12-18T15:08:57Z",
    "lead_hours": 1,
    "osv_public_at": "2026-12-18T15:37:12.909Z",
    "lead_hours_public": 1.5,
@@ -1253,7 +1205,8 @@
    "osv_ids": [
     "MAL-2026-22048"
    ],
-   "earliest_public": "2026-12-18T15:10:01Z",
+   "earliest_public": "2026-12-18T15:10:01.407Z",
+   "osv_published_first_seen": "2026-12-18T15:10:01Z",
    "lead_hours": 1,
    "osv_public_at": "2026-12-18T15:37:12.909Z",
    "lead_hours_public": 1.5,
@@ -1273,7 +1226,8 @@
    "osv_ids": [
     "MAL-2026-22043"
    ],
-   "earliest_public": "2026-12-18T15:16:16Z",
+   "earliest_public": "2026-12-18T15:16:16.401Z",
+   "osv_published_first_seen": "2026-12-18T15:16:16Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T15:37:12.907Z",
    "lead_hours_public": 1.5,
@@ -1293,7 +1247,8 @@
    "osv_ids": [
     "MAL-2026-22052"
    ],
-   "earliest_public": "2026-12-18T15:13:18Z",
+   "earliest_public": "2026-12-18T15:13:18.295Z",
+   "osv_published_first_seen": "2026-12-18T15:13:18Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T15:37:12.915Z",
    "lead_hours_public": 1.5,
@@ -1313,7 +1268,8 @@
    "osv_ids": [
     "MAL-2026-22051"
    ],
-   "earliest_public": "2026-12-18T15:12:42Z",
+   "earliest_public": "2026-12-18T15:12:42.976Z",
+   "osv_published_first_seen": "2026-12-18T15:12:42Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T15:37:12.914Z",
    "lead_hours_public": 1.5,
@@ -1333,7 +1289,8 @@
    "osv_ids": [
     "MAL-2026-22050"
    ],
-   "earliest_public": "2026-12-18T15:07:31Z",
+   "earliest_public": "2026-12-18T15:07:32.013Z",
+   "osv_published_first_seen": "2026-12-18T15:07:31Z",
    "lead_hours": 1,
    "osv_public_at": "2026-12-18T15:37:12.914Z",
    "lead_hours_public": 1.5,
@@ -1353,10 +1310,11 @@
    "osv_ids": [
     "MAL-2026-22040"
    ],
-   "earliest_public": "2026-12-18T13:46:44Z",
-   "lead_hours": -0.4,
-   "osv_public_at": "2026-12-18T14:11:41.343Z",
-   "lead_hours_public": 0,
+   "earliest_public": "2026-12-18T15:15:52.348Z",
+   "osv_published_first_seen": "2026-12-18T13:46:44Z",
+   "lead_hours": 1.1,
+   "osv_public_at": "2026-12-18T15:37:12.906Z",
+   "lead_hours_public": 1.5,
    "commitment": "14e24a5d37e86f50f8e4b67c80d829baa9b8fc432233db98691b643c78353b14",
    "batch": "commitments/2026-12-18/141221.txt",
    "salt": "2b867f0d3cfe885f045e25a89a2f7a16",
@@ -1373,7 +1331,8 @@
    "osv_ids": [
     "MAL-2026-22045"
    ],
-   "earliest_public": "2026-12-18T15:17:23Z",
+   "earliest_public": "2026-12-18T15:17:23.785Z",
+   "osv_published_first_seen": "2026-12-18T15:17:23Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T15:37:12.908Z",
    "lead_hours_public": 1.5,
@@ -1393,10 +1352,11 @@
    "osv_ids": [
     "MAL-2026-22038"
    ],
-   "earliest_public": "2026-12-18T13:45:28Z",
-   "lead_hours": -0.4,
-   "osv_public_at": "2026-12-18T14:11:41.164Z",
-   "lead_hours_public": 0,
+   "earliest_public": "2026-12-18T15:26:13.260Z",
+   "osv_published_first_seen": "2026-12-18T13:45:28Z",
+   "lead_hours": 1.3,
+   "osv_public_at": "2026-12-18T16:12:32.845Z",
+   "lead_hours_public": 2.1,
    "commitment": "3546da2b4f1b8d126cfe3d5a71a0d9a084f5986e773bc865e352560d509e4692",
    "batch": "commitments/2026-12-18/141221.txt",
    "salt": "5589e906ef013446a55bfcaed54eb1df",
@@ -1413,10 +1373,11 @@
    "osv_ids": [
     "MAL-2026-22037"
    ],
-   "earliest_public": "2026-12-18T13:45:36Z",
-   "lead_hours": -0.4,
-   "osv_public_at": "2026-12-18T13:45:36Z",
-   "lead_hours_public": -0.4,
+   "earliest_public": "2026-12-18T15:25:53.162Z",
+   "osv_published_first_seen": "2026-12-18T13:45:36Z",
+   "lead_hours": 1.3,
+   "osv_public_at": "2026-12-18T15:37:12.822Z",
+   "lead_hours_public": 1.5,
    "commitment": "0117d1d0c291f609a2da6548e62bf295e485cb882a4cde2f8ca17128a95caad2",
    "batch": "commitments/2026-12-18/141221.txt",
    "salt": "a43d1f9a7928c2be0b0462bcb80cb599",
@@ -1433,7 +1394,8 @@
    "osv_ids": [
     "MAL-2026-22044"
    ],
-   "earliest_public": "2026-12-18T15:16:53Z",
+   "earliest_public": "2026-12-18T15:16:53.446Z",
+   "osv_published_first_seen": "2026-12-18T15:16:53Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T15:37:12.907Z",
    "lead_hours_public": 1.5,
@@ -1453,7 +1415,8 @@
    "osv_ids": [
     "MAL-2026-22046"
    ],
-   "earliest_public": "2026-12-18T15:17:48Z",
+   "earliest_public": "2026-12-18T15:17:48.934Z",
+   "osv_published_first_seen": "2026-12-18T15:17:48Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T15:37:12.908Z",
    "lead_hours_public": 1.5,
@@ -1473,10 +1436,11 @@
    "osv_ids": [
     "MAL-2026-22039"
    ],
-   "earliest_public": "2026-12-18T13:45:20Z",
-   "lead_hours": -0.5,
-   "osv_public_at": "2026-12-18T14:11:41.000Z",
-   "lead_hours_public": 0,
+   "earliest_public": "2026-12-18T15:13:57.296Z",
+   "osv_published_first_seen": "2026-12-18T13:45:20Z",
+   "lead_hours": 1,
+   "osv_public_at": "2026-12-18T15:37:12.905Z",
+   "lead_hours_public": 1.4,
    "commitment": "f297cb32907b3f0c574a29af15ffcd956bfc13ea702afb562c00b2c4d741f117",
    "batch": "commitments/2026-12-18/142243.txt",
    "salt": "c284be185ebbbb83126ca7d7c5f04f2d",
@@ -1493,9 +1457,10 @@
    "osv_ids": [
     "MAL-2026-22056"
    ],
-   "earliest_public": "2026-12-18T16:43:42Z",
+   "earliest_public": "2026-12-18T16:43:51.000Z",
+   "osv_published_first_seen": "2026-12-18T16:43:42Z",
    "lead_hours": -0.4,
-   "osv_public_at": "2026-12-18T17:10:35.871Z",
+   "osv_public_at": "2026-12-18T17:10:35.995Z",
    "lead_hours_public": 0.1,
    "commitment": "033fd77317e96682193ee9b323ce3be7a4e4387024d5b4d134fff93b68250efd",
    "batch": "commitments/2026-12-18/170909.txt",
@@ -1513,7 +1478,8 @@
    "osv_ids": [
     "MAL-2026-22057"
    ],
-   "earliest_public": "2026-12-18T19:48:43Z",
+   "earliest_public": "2026-12-18T19:48:43.053Z",
+   "osv_published_first_seen": "2026-12-18T19:48:43Z",
    "lead_hours": 1.2,
    "osv_public_at": "2026-12-18T20:11:21.442Z",
    "lead_hours_public": 1.5,
@@ -1533,7 +1499,8 @@
    "osv_ids": [
     "MAL-2026-22059"
    ],
-   "earliest_public": "2026-12-18T19:49:48Z",
+   "earliest_public": "2026-12-18T19:49:48.440Z",
+   "osv_published_first_seen": "2026-12-18T19:49:48Z",
    "lead_hours": 0.8,
    "osv_public_at": "2026-12-18T20:11:21.673Z",
    "lead_hours_public": 1.1,
@@ -1553,7 +1520,8 @@
    "osv_ids": [
     "MAL-2026-22060"
    ],
-   "earliest_public": "2026-12-18T19:51:41Z",
+   "earliest_public": "2026-12-18T19:51:41.732Z",
+   "osv_published_first_seen": "2026-12-18T19:51:41Z",
    "lead_hours": 0.7,
    "osv_public_at": "2026-12-18T20:11:21.674Z",
    "lead_hours_public": 1,
@@ -1573,10 +1541,11 @@
    "osv_ids": [
     "MAL-2026-22061"
    ],
-   "earliest_public": "2026-12-18T19:50:04Z",
+   "earliest_public": "2026-12-18T19:50:04.267Z",
+   "osv_published_first_seen": "2026-12-18T19:50:04Z",
    "lead_hours": 0.7,
-   "osv_public_at": "2026-12-18T19:50:04Z",
-   "lead_hours_public": 0.7,
+   "osv_public_at": "2026-12-18T20:11:21.675Z",
+   "lead_hours_public": 1,
    "commitment": "b56b30b74b1d389d9d552b810ad18dcad651bb1953a6cb3b969545e3eb28cf69",
    "batch": "commitments/2026-12-18/191142.txt",
    "salt": "0a9d41155d8ccfe98b564c0e93e1b68c",
@@ -1593,7 +1562,8 @@
    "osv_ids": [
     "MAL-2026-22063"
    ],
-   "earliest_public": "2026-12-18T19:50:52Z",
+   "earliest_public": "2026-12-18T19:50:52.517Z",
+   "osv_published_first_seen": "2026-12-18T19:50:52Z",
    "lead_hours": 0.3,
    "osv_public_at": "2026-12-18T20:11:21.708Z",
    "lead_hours_public": 0.6,
@@ -1613,7 +1583,8 @@
    "osv_ids": [
     "MAL-2026-22069"
    ],
-   "earliest_public": "2026-12-18T20:49:08Z",
+   "earliest_public": "2026-12-18T20:49:08.542Z",
+   "osv_published_first_seen": "2026-12-18T20:49:08Z",
    "lead_hours": 1.1,
    "osv_public_at": "2026-12-18T21:09:42.770Z",
    "lead_hours_public": 1.4,
@@ -1633,7 +1604,8 @@
    "osv_ids": [
     "MAL-2026-22070"
    ],
-   "earliest_public": "2026-12-18T20:49:22Z",
+   "earliest_public": "2026-12-18T20:49:22.291Z",
+   "osv_published_first_seen": "2026-12-18T20:49:22Z",
    "lead_hours": 1,
    "osv_public_at": "2026-12-18T21:09:42.872Z",
    "lead_hours_public": 1.4,
@@ -1653,7 +1625,8 @@
    "osv_ids": [
     "MAL-2026-22064"
    ],
-   "earliest_public": "2026-12-18T19:57:19Z",
+   "earliest_public": "2026-12-18T19:59:48.100Z",
+   "osv_published_first_seen": "2026-12-18T19:57:19Z",
    "lead_hours": 0,
    "osv_public_at": "2026-12-18T20:36:54.440Z",
    "lead_hours_public": 0.7,
@@ -1673,7 +1646,8 @@
    "osv_ids": [
     "MAL-2026-22068"
    ],
-   "earliest_public": "2026-12-18T20:34:00Z",
+   "earliest_public": "2026-12-18T20:36:09.694Z",
+   "osv_published_first_seen": "2026-12-18T20:34:00Z",
    "lead_hours": 0,
    "osv_public_at": "2026-12-18T21:09:43.458Z",
    "lead_hours_public": 0.6,
@@ -1681,6 +1655,106 @@
    "batch": "commitments/2026-12-18/203532.txt",
    "salt": "cdf8d3cb7c8c1765ac362ca4e2332c99",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-18T20:34:02.154Z\",\"package\":\"cli-anything-adguardhome\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "rdxheal202",
+   "version": "1.0.0",
+   "uploaded_at": "2026-12-19T07:09:21.984Z",
+   "flagged_at": "2026-12-19T07:09:35.504Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22077"
+   ],
+   "earliest_public": "2026-12-19T07:52:26.665Z",
+   "lead_hours": 0.7,
+   "osv_public_at": "2026-12-19T08:13:30.438Z",
+   "lead_hours_public": 1.1,
+   "commitment": "976f7f333cc50f289a3b765b5bb49eb8cef5e91c46f3f985616edee182d76566",
+   "batch": "commitments/2026-12-19/071054.txt",
+   "salt": "af26b229924cc11b237bdfafe5a96adc",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T07:09:35.504Z\",\"package\":\"rdxheal202\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "rdxheal202",
+   "version": "1.0.1",
+   "uploaded_at": "2026-12-19T07:32:58.520Z",
+   "flagged_at": "2026-12-19T07:33:15.832Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22077"
+   ],
+   "earliest_public": "2026-12-19T07:52:26.665Z",
+   "lead_hours": 0.3,
+   "osv_public_at": "2026-12-19T08:13:30.438Z",
+   "lead_hours_public": 0.7,
+   "commitment": "5b296deedd210acd3b800133885c9a2ff6fd2c032ec6cd933ff81b190cdc5083",
+   "batch": "commitments/2026-12-19/073350.txt",
+   "salt": "386d816f8a6b5dca5ac39828435c5e8b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T07:33:15.832Z\",\"package\":\"rdxheal202\",\"verdict\":\"malicious\",\"version\":\"1.0.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "rdxheal202",
+   "version": "1.0.2",
+   "uploaded_at": "2026-12-19T07:39:55.986Z",
+   "flagged_at": "2026-12-19T07:40:07.344Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22077"
+   ],
+   "earliest_public": "2026-12-19T07:52:26.665Z",
+   "lead_hours": 0.2,
+   "osv_public_at": "2026-12-19T08:13:30.438Z",
+   "lead_hours_public": 0.6,
+   "commitment": "ebd574bcd37fb98d1f5ec4f8fdea6d43cbe802d93abb628bb569d9ed898054c7",
+   "batch": "commitments/2026-12-19/074104.txt",
+   "salt": "4e89c8c68a5e3d5380d228c357c9af17",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T07:40:07.344Z\",\"package\":\"rdxheal202\",\"verdict\":\"malicious\",\"version\":\"1.0.2\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "rdxheal202",
+   "version": "1.0.3",
+   "uploaded_at": "2026-12-19T07:45:55.494Z",
+   "flagged_at": "2026-12-19T07:46:07.302Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22077"
+   ],
+   "earliest_public": "2026-12-19T07:52:26.665Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-19T08:13:30.438Z",
+   "lead_hours_public": 0.5,
+   "commitment": "52e455e25be98d6ce2ef2f9feaa97f2da55dd7258b7c1070079f0b6b24d6e639",
+   "batch": "commitments/2026-12-19/074721.txt",
+   "salt": "607189e6c489504737b03b86ae9c8cb0",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T07:46:07.302Z\",\"package\":\"rdxheal202\",\"verdict\":\"malicious\",\"version\":\"1.0.3\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "rdxheal202",
+   "version": "1.0.4",
+   "uploaded_at": "2026-12-19T07:47:56.260Z",
+   "flagged_at": "2026-12-19T07:48:15.716Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22077"
+   ],
+   "earliest_public": "2026-12-19T07:52:26.665Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-19T08:13:30.438Z",
+   "lead_hours_public": 0.4,
+   "commitment": "3149a9aa145c716a6db6faabfc29d3d6a077adeff6ac60a664fa876511a9fdd3",
+   "batch": "commitments/2026-12-19/074846.txt",
+   "salt": "318fb865620aa065833eb2033cc60798",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T07:48:15.716Z\",\"package\":\"rdxheal202\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
   }
  ],
  "sealed_revealed": []
