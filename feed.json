@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-19T12:45:12.599Z",
+ "updated": "2026-12-19T12:52:23.546Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 227796,
-  "judged": 11472,
+  "scanned": 228608,
+  "judged": 11504,
   "flagged": 106,
   "retracted": 204,
   "retractedBeforeGate": 146,
@@ -20,7 +20,7 @@
    "open": 9,
    "precisionDecided": 1
   },
-  "medianLeadHoursPublic": 1.45,
+  "medianLeadHoursPublic": 1.4,
   "medianLeadHours": 1,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
@@ -54,27 +54,27 @@
     "sample": 2000
    },
    "2026-12-19": {
-    "checked": 55403,
+    "checked": 56215,
     "byEcosystem": {
-     "huggingface": 6743,
-     "npm": 36634,
-     "crates": 6593,
-     "pypi": 4752,
-     "openvsx": 374,
+     "huggingface": 6794,
+     "npm": 37276,
+     "crates": 6645,
+     "pypi": 4816,
+     "openvsx": 377,
      "rubygems": 307
     },
-    "judgedByAI": 2651,
-    "medianSecondsUploadToVerdict": 50,
+    "judgedByAI": 2683,
+    "medianSecondsUploadToVerdict": 52,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 218796,
-   "metaScore2": 64025,
-   "strongStaticRule": 1732,
-   "registryFact": 166,
-   "judged": 10938,
+   "scanned": 219608,
+   "metaScore2": 64072,
+   "strongStaticRule": 1742,
+   "registryFact": 168,
+   "judged": 10970,
    "blockDecisionsBeforeGate": 1509,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 165,
@@ -82,10 +82,10 @@
    "retracted": 204
   },
   "sealed": {
-   "open": 1742,
-   "stamped": 1732,
-   "pending": 10,
-   "confirmed": 0
+   "open": 1752,
+   "stamped": 1730,
+   "pending": 22,
+   "confirmed": 2
   }
  },
  "flags": [
@@ -726,8 +726,8 @@
    "earliest_public": "2026-12-17T18:35:41.000Z",
    "osv_published_first_seen": "2026-12-17T20:06:24Z",
    "lead_hours": 0.2,
-   "osv_public_at": "2026-12-17T20:37:13.644Z",
-   "lead_hours_public": 2.3,
+   "osv_public_at": "2026-12-17T18:35:41Z",
+   "lead_hours_public": 0.2,
    "commitment": "aa01b894ec06daf5f82a202c1d31949aa6615a84bcc29cbc10eeaea04b2de979",
    "batch": "commitments/2026-12-17/182237.txt",
    "salt": "9d5b1d6aca0c5ba67bb48b7e5060ba46",
@@ -2033,5 +2033,46 @@
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T10:56:22.913Z\",\"package\":\"veltra-tools\",\"verdict\":\"malicious\",\"version\":\"1.1.0\"}"
   }
  ],
- "sealed_revealed": []
+ "sealed_revealed": [
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "qorin-ui",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-19T06:15:15.328Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22081"
+   ],
+   "earliest_public": "2026-12-19T09:18:49.000Z",
+   "osv_public_at": "2026-12-19T09:36:23.243Z",
+   "commitment": "c77e0799624816d591f16ff7f5272fc4a9f423e155cd0c0fc3170484474183bb",
+   "batch": "commitments/2026-12-19/sealed-063125.txt",
+   "salt": "4d54edbd6965077316daf792f123e401",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T06:15:15.328Z\",\"package\":\"qorin-ui\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "qorin-ui",
+   "version": "1.2.3",
+   "recorded_at": "2026-12-19T06:22:13.933Z",
+   "verdict": "warn",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22081"
+   ],
+   "earliest_public": "2026-12-19T10:31:48.018Z",
+   "osv_public_at": "2026-12-19T11:09:42.431Z",
+   "commitment": "8aeb25ce573c03368892be1d811edc3aa4a383e02f71b288409eb5190b76784b",
+   "batch": "commitments/2026-12-19/sealed-063125.txt",
+   "salt": "df760dd9044632b25b7c9d929c462bf3",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-19T06:22:13.933Z\",\"package\":\"qorin-ui\",\"verdict\":\"watch:warn\",\"version\":\"1.2.3\"}"
+  }
+ ]
 }
