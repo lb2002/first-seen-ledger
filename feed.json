@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-20T20:42:52.628Z",
+ "updated": "2026-12-20T21:11:51.742Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 383365,
-  "judged": 18114,
+  "scanned": 385293,
+  "judged": 18187,
   "flagged": 132,
   "retracted": 204,
   "retractedBeforeGate": 146,
@@ -54,27 +54,27 @@
     "sample": 2000
    },
    "2026-12-20": {
-    "checked": 99214,
+    "checked": 102879,
     "byEcosystem": {
-     "pypi": 9529,
-     "npm": 69080,
-     "huggingface": 8787,
-     "crates": 10656,
-     "rubygems": 534,
-     "openvsx": 628
+     "pypi": 9975,
+     "npm": 71328,
+     "huggingface": 9348,
+     "crates": 11002,
+     "rubygems": 554,
+     "openvsx": 672
     },
-    "judgedByAI": 4253,
+    "judgedByAI": 4327,
     "medianSecondsUploadToVerdict": 27,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 374365,
-   "metaScore2": 79286,
-   "strongStaticRule": 3536,
-   "registryFact": 269,
-   "judged": 17580,
+   "scanned": 376293,
+   "metaScore2": 79421,
+   "strongStaticRule": 3556,
+   "registryFact": 270,
+   "judged": 17653,
    "blockDecisionsBeforeGate": 1640,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 191,
@@ -82,9 +82,9 @@
    "retracted": 204
   },
   "sealed": {
-   "open": 3813,
-   "stamped": 3805,
-   "pending": 8,
+   "open": 3834,
+   "stamped": 3828,
+   "pending": 6,
    "confirmed": 5
   }
  },
@@ -2307,10 +2307,11 @@
    "osv_ids": [
     "MAL-2026-22106"
    ],
-   "earliest_public": "2026-12-19T23:13:50.000Z",
-   "lead_hours": 0.1,
-   "osv_public_at": "2026-12-19T23:36:29.827Z",
-   "lead_hours_public": 0.5,
+   "earliest_public": "2026-12-19T12:00:00Z",
+   "osv_published_first_seen": "2026-12-19T23:13:50.000Z",
+   "lead_hours": -11.1,
+   "osv_public_at": "2026-12-19T12:00:00Z",
+   "lead_hours_public": -11.1,
    "commitment": "735ab2bfda8de23d017664cb653f7e0d2a94c372687734fd69205e136051490a",
    "batch": "commitments/2026-12-19/231034.txt",
    "salt": "cafc4ead8d6695afff67a0d44b58ae40",
@@ -2327,10 +2328,11 @@
    "osv_ids": [
     "MAL-2026-22108"
    ],
-   "earliest_public": "2026-12-19T23:13:41.000Z",
-   "lead_hours": 0.1,
-   "osv_public_at": "2026-12-19T23:36:29.771Z",
-   "lead_hours_public": 0.5,
+   "earliest_public": "2026-12-19T12:00:00Z",
+   "osv_published_first_seen": "2026-12-19T23:13:41.000Z",
+   "lead_hours": -11.1,
+   "osv_public_at": "2026-12-19T12:00:00Z",
+   "lead_hours_public": -11.1,
    "commitment": "364ace881b7c98c7adb4d2567e1f3ada03581a93f1cb35af7fd5ebd604b9da08",
    "batch": "commitments/2026-12-19/231034.txt",
    "salt": "99e7404da57f319eb8c13f1844550cac",
@@ -2347,10 +2349,11 @@
    "osv_ids": [
     "MAL-2026-22107"
    ],
-   "earliest_public": "2026-12-19T23:13:29.000Z",
-   "lead_hours": 0.1,
-   "osv_public_at": "2026-12-19T23:36:29.689Z",
-   "lead_hours_public": 0.5,
+   "earliest_public": "2026-12-19T12:00:00Z",
+   "osv_published_first_seen": "2026-12-19T23:13:29.000Z",
+   "lead_hours": -11.1,
+   "osv_public_at": "2026-12-19T12:00:00Z",
+   "lead_hours_public": -11.1,
    "commitment": "e39c67db85af9dd561f9b130bb0da1e38e94d47feefd4e9b9aeabb56b8f945c0",
    "batch": "commitments/2026-12-19/231034.txt",
    "salt": "0d888743d95cc2f0aedb859f0fd1bcd0",
