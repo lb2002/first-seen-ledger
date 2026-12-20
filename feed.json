@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-20T22:15:46.054Z",
+ "updated": "2026-12-20T23:19:50.352Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 390670,
-  "judged": 18426,
+  "scanned": 395586,
+  "judged": 18667,
   "flagged": 132,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-20": {
-    "checked": 108256,
+    "checked": 113172,
     "byEcosystem": {
-     "pypi": 10560,
-     "npm": 74233,
-     "huggingface": 10443,
-     "crates": 11721,
-     "rubygems": 587,
-     "openvsx": 712
+     "pypi": 11033,
+     "npm": 77262,
+     "huggingface": 11175,
+     "crates": 12343,
+     "rubygems": 617,
+     "openvsx": 742
     },
-    "judgedByAI": 4566,
-    "medianSecondsUploadToVerdict": 34,
+    "judgedByAI": 4807,
+    "medianSecondsUploadToVerdict": 35,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 381670,
-   "metaScore2": 80079,
-   "strongStaticRule": 3605,
-   "registryFact": 273,
-   "judged": 17892,
-   "blockDecisionsBeforeGate": 1642,
+   "scanned": 386586,
+   "metaScore2": 80573,
+   "strongStaticRule": 3645,
+   "registryFact": 274,
+   "judged": 18133,
+   "blockDecisionsBeforeGate": 1646,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 192,
    "confirmed": 110,
    "retracted": 205
   },
   "sealed": {
-   "open": 3898,
-   "stamped": 3885,
-   "pending": 13,
-   "confirmed": 5
+   "open": 3926,
+   "stamped": 3914,
+   "pending": 12,
+   "confirmed": 27
   }
  },
  "flags": [
@@ -2642,6 +2642,446 @@
    "batch": "commitments/2026-12-19/sealed-020602.txt",
    "salt": "cfeaaf619c789e0e0cb4314f6b716a18",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-19T02:02:58.367Z\",\"package\":\"@kazehayadev1/raidenx-baileys\",\"verdict\":\"watch:warn\",\"version\":\"1.1.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "f9d6-probe-depurl3",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:30:12.929Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22134"
+   ],
+   "earliest_public": "2026-12-20T20:12:18.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.691Z",
+   "commitment": "a881a736a1c06cf920f3fc7afe95609155fcf83e1a33257f3dd1f5af2e3953d6",
+   "batch": "commitments/2026-12-20/sealed-163130.txt",
+   "salt": "0f251a019293f3096a0a371a36c2bd58",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:30:12.929Z\",\"package\":\"f9d6-probe-depurl3\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "electron-mac-core-location",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:49:32.144Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22133"
+   ],
+   "earliest_public": "2026-12-20T20:11:50.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.347Z",
+   "commitment": "c56d3d633b0dc1c2c75f84998a8fa3dfd478a228ebaa393cf438f75b97c7b7c6",
+   "batch": "commitments/2026-12-20/sealed-165148.txt",
+   "salt": "e0c34726ad603cdebfc8785ce633fcdf",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:49:32.144Z\",\"package\":\"electron-mac-core-location\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-electron-common",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:49:33.739Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22128"
+   ],
+   "earliest_public": "2026-12-20T20:12:03.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.519Z",
+   "commitment": "31969d427d27b774686f6d39e9e2abe05d0b95fc2843382612069a7e97c07080",
+   "batch": "commitments/2026-12-20/sealed-165148.txt",
+   "salt": "8f25b44b61a76386f44ad15c32eae9a1",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:49:33.739Z\",\"package\":\"digits-electron-common\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "cdigits-common",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:50:09.764Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22158"
+   ],
+   "earliest_public": "2026-12-20T22:20:55.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.666Z",
+   "commitment": "89324b8bae7c89d24a6b1a04852fcbeb7c98071ae95ae899b173aeefe0103c13",
+   "batch": "commitments/2026-12-20/sealed-165148.txt",
+   "salt": "c82e33ae44716f3e104f234b1e880612",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:50:09.764Z\",\"package\":\"cdigits-common\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "daaswebclient-common",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:50:09.764Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22159"
+   ],
+   "earliest_public": "2026-12-20T22:21:06.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.738Z",
+   "commitment": "dc4afe2aba09af6c381c4ea10ca9b57a2a1be9931af11e8fb8ccd163afc2b0bf",
+   "batch": "commitments/2026-12-20/sealed-165148.txt",
+   "salt": "6f8512d8537aab577436dd02fe126327",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:50:09.764Z\",\"package\":\"daaswebclient-common\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-desktop",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:50:09.764Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22127"
+   ],
+   "earliest_public": "2026-12-20T20:12:10.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.607Z",
+   "commitment": "0164c4b37f5dc2be146aa9b1309549455be8a907e6b197bec9869eb4e3162f9e",
+   "batch": "commitments/2026-12-20/sealed-165148.txt",
+   "salt": "2de03a1d88533c0e6af7371cc31f3acd",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:50:09.764Z\",\"package\":\"digits-desktop\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-common-lib",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T16:50:45.388Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22126"
+   ],
+   "earliest_public": "2026-12-20T20:11:43.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.257Z",
+   "commitment": "f63e1dd9ff7e3f98df8b702af8e2134033164b37b179f242d2d11c6dd31619cc",
+   "batch": "commitments/2026-12-20/sealed-165148.txt",
+   "salt": "19b79b8d002308d3069da4094876ec56",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T16:50:45.388Z\",\"package\":\"digits-common-lib\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-api",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:01:53.187Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22160"
+   ],
+   "earliest_public": "2026-12-20T22:20:03.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.199Z",
+   "commitment": "9d95f38f76e4b0f70861dc9527a431906db446aa86e5fac7ae44568ee3bf1463",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "ff13a87a63ffe311a14057278c20df26",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:01:53.187Z\",\"package\":\"digits-api\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-ui",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:01:53.187Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22165"
+   ],
+   "earliest_public": "2026-12-20T22:20:15.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.356Z",
+   "commitment": "787425b68f9ede9da16446f8a8904a13d01717fda71c2e8532e47906e0ff8e6c",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "1d22f3178c2856c0dc0f96fb56aaf359",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:01:53.187Z\",\"package\":\"digits-ui\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-auth",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:01:53.187Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22161"
+   ],
+   "earliest_public": "2026-12-20T22:19:57.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.114Z",
+   "commitment": "7f69f9bcf08a077ac5d5b1d87bf014d508ce42d2bd9d1914af9d4b773da89eda",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "24152a68e463df12e77fdf3c620be552",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:01:53.187Z\",\"package\":\"digits-auth\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-store",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:02:10.566Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22163"
+   ],
+   "earliest_public": "2026-12-20T22:20:49.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.577Z",
+   "commitment": "fc5ba47297d00492cca3997cc55fd886d7fb11b28adfeebc937b3cb7af6d7dc5",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "88e20c8b53cd598c97a036da3ff887a5",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:02:10.566Z\",\"package\":\"digits-store\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-ipc",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:02:28.588Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22162"
+   ],
+   "earliest_public": "2026-12-20T22:20:37.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.500Z",
+   "commitment": "f4966c9ece06ef5e4e86cd0f52277da37fce3211de3862d5c8844a44191ac024",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "f1429039f46d0d8bcd44e238eefca22c",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:02:28.588Z\",\"package\":\"digits-ipc\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-telemetry",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:03:07.186Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22131"
+   ],
+   "earliest_public": "2026-12-20T20:11:37.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.178Z",
+   "commitment": "0bccd5d41d6be5437f7ca7910dfb8024ff729d4e113a073c1be4bbadc4f497d0",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "76f907c9ea58ca5fec4234b58340a57a",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:03:07.186Z\",\"package\":\"digits-telemetry\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-logging",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:03:45.518Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22129"
+   ],
+   "earliest_public": "2026-12-20T20:11:30.000Z",
+   "osv_public_at": "2026-12-20T20:14:52.091Z",
+   "commitment": "cdaf5e00a8dc684799e849c7e020ad141b5e31ca51d695066fcae35c382c94b7",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "70381a677aa90a80521d816801426c98",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:03:45.518Z\",\"package\":\"digits-logging\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digits-types",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:03:45.517Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22164"
+   ],
+   "earliest_public": "2026-12-20T22:20:09.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.273Z",
+   "commitment": "1df14b0b614a12db45cae3e7dae63e43eb80252b1a7d520f88760d585b2e06ec",
+   "batch": "commitments/2026-12-20/sealed-171201.txt",
+   "salt": "8ed65836b4488868b51eb5013f9c7c97",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:03:45.517Z\",\"package\":\"digits-types\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "daas-common",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:13:51.397Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22125"
+   ],
+   "earliest_public": "2026-12-20T20:11:08.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.826Z",
+   "commitment": "cfb299c14834a0bdcea3d0ed74e8892d5085334900462297b53ab7639d6eccdd",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "9e67082600a9f52a8d170f256507de5b",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:13:51.397Z\",\"package\":\"daas-common\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "phoenix-commons",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:14:30.715Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22168"
+   ],
+   "earliest_public": "2026-12-20T22:19:50.000Z",
+   "osv_public_at": "2026-12-20T22:39:02.049Z",
+   "commitment": "1f366280555f6c09762b687424d06fbcea9b995102a8a0b9c1ae423851f7841c",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "636e40de10ad61b1475b1bf8c948ac62",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:30.715Z\",\"package\":\"phoenix-commons\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "ngp-api-client",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:14:30.715Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22135"
+   ],
+   "earliest_public": "2026-12-20T20:11:02.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.742Z",
+   "commitment": "3130e67e79116fe75af72ec6018b16997b8041694404e5ceba636e5e927b0718",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "fbf09409f824e515041adf17e4332519",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:30.715Z\",\"package\":\"ngp-api-client\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "phoenix-commerce",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:14:32.399Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22136"
+   ],
+   "earliest_public": "2026-12-20T20:11:15.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.914Z",
+   "commitment": "456686857b183badbea3f09ec5779e61ee53205a8641df8e6fba700ed1e7303e",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "3c079bc46b74d1b93c06d42368c586ba",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:32.399Z\",\"package\":\"phoenix-commerce\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "phoenix-webpack-aemsync",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:14:32.399Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22137"
+   ],
+   "earliest_public": "2026-12-20T20:10:49.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.570Z",
+   "commitment": "ee34f7acac746a6478483383d402516f6d08f8f1ee49542f14828dd2b22fc2b3",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "a28954400eff09efd6ee7bfa8b4da63a",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:32.399Z\",\"package\":\"phoenix-webpack-aemsync\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "phoenix-metro-upper-funnel",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:14:31.740Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22169"
+   ],
+   "earliest_public": "2026-12-20T22:19:44.000Z",
+   "osv_public_at": "2026-12-20T22:39:01.987Z",
+   "commitment": "410e130ace68643c6b3956385553185bf96d329f508e51b742403eb6b4887ed6",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "907cc8f36a18068c7a11ba64b10f8645",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:31.740Z\",\"package\":\"phoenix-metro-upper-funnel\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "ngp-ui-components",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:14:34.446Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22167"
+   ],
+   "earliest_public": "2026-12-20T22:19:37.000Z",
+   "osv_public_at": "2026-12-20T22:39:01.927Z",
+   "commitment": "f7bb88df27441aa711acee0bae4aa9af4aecf3dd3ebc4b0b97d998797f2de746",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "928d9dca44830791bd553ec160389089",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:34.446Z\",\"package\":\"ngp-ui-components\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
   }
  ]
 }
