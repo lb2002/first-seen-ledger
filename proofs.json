@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-20T06:36:43.449Z",
+ "updated": "2026-12-20T06:40:08.434Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 3,
+  "upgraded": 0,
   "restamped": 0,
   "resubmitted": 0,
-  "pending": 3,
+  "pending": 5,
   "bitcoin": 236,
   "verified": 236,
   "failed": 0,
   "stale": 0,
-  "batches": 239
+  "batches": 241
  },
  "batches": [
   {
@@ -5705,6 +5705,22 @@
    "status": "pending"
   },
   {
+   "batch": "commitments/2026-12-20/063743.txt",
+   "sha256": "b9a264f5475a08f794417280f465a230277340c5f8855a1716e0d0e8e99a4055",
+   "created": "2026-12-20T06:37:43.590Z",
+   "tsa": {
+    "digicert": "2026-12-20T06:37:43Z",
+    "sectigo": "2026-12-20T06:37:43Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
    "batch": "commitments/2026-12-20/sealed-001353.txt",
    "sha256": "167351cf54e57351a028a80615d5662125f2e41cb90480bbf2ac44ee9423d55e",
    "created": "2026-12-20T00:13:53.361Z",
@@ -6159,6 +6175,21 @@
    },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-20/sealed-063757.txt",
+   "sha256": "6bc58314abef4c9b787e18d74d9a4e524dbb2213548e085bc25cc9747212f904",
+   "created": "2026-12-20T06:37:57.822Z",
+   "tsa": {
+    "digicert": "2026-12-20T06:38:03Z",
+    "sectigo": "2026-12-20T06:38:02Z"
+   },
+   "calendars": [
     "https://bob.btc.calendar.opentimestamps.org",
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
