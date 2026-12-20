@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-20T06:40:08.434Z",
+ "updated": "2026-12-20T07:43:07.551Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 0,
+  "upgraded": 3,
   "restamped": 0,
   "resubmitted": 0,
   "pending": 5,
-  "bitcoin": 236,
-  "verified": 236,
+  "bitcoin": 239,
+  "verified": 239,
   "failed": 0,
   "stale": 0,
-  "batches": 241
+  "batches": 244
  },
  "batches": [
   {
@@ -5702,7 +5702,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 980889,
+    "block_time": "2026-12-20T06:06:48.000Z",
+    "block_hash": "00000000000000000001f02cc1afc218d78b45c86a28a537dea39defdaf58549",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-20T07:42:47.090Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2026-12-20/063743.txt",
@@ -6163,7 +6174,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 980889,
+    "block_time": "2026-12-20T06:06:48.000Z",
+    "block_hash": "00000000000000000001f02cc1afc218d78b45c86a28a537dea39defdaf58549",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-20T07:43:02.694Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2026-12-20/sealed-061558.txt",
@@ -6179,7 +6201,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 980892,
+    "block_time": "2026-12-20T06:34:22.000Z",
+    "block_hash": "00000000000000000000372ca9a37d03aa0630d4d7d0bae6689d0e0dff82a764",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-20T07:43:05.277Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2026-12-20/sealed-063757.txt",
@@ -6190,6 +6223,54 @@
     "sectigo": "2026-12-20T06:38:02Z"
    },
    "calendars": [
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-20/sealed-064908.txt",
+   "sha256": "3ae1f44cb003b426dfa590381afdcee1a427af1000873c0f36c31cef13867e0a",
+   "created": "2026-12-20T06:49:08.829Z",
+   "tsa": {
+    "digicert": "2026-12-20T06:49:09Z",
+    "sectigo": "2026-12-20T06:49:09Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-20/sealed-070911.txt",
+   "sha256": "edae01f24528f3291fe6d8743fa9d45d1fa20bcb3e0286c44f551ab563223602",
+   "created": "2026-12-20T07:09:11.585Z",
+   "tsa": {
+    "digicert": "2026-12-20T07:09:11Z",
+    "sectigo": "2026-12-20T07:09:11Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-20/sealed-072916.txt",
+   "sha256": "89c4239d8da6b7efee7f6d1677dec2b6616e39f2251fbe4b3a281eda4d0eaa81",
+   "created": "2026-12-20T07:29:16.353Z",
+   "tsa": {
+    "digicert": "2026-12-20T07:29:16Z",
+    "sectigo": "2026-12-20T07:29:16Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
