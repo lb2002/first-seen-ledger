@@ -42,5 +42,27 @@
    "open": 23,
    "precisionDecided": 23
   }
+ },
+ {
+  "day": "2026-12-20",
+  "flagged_before": 84,
+  "flagged_after": 1,
+  "passed": 19,
+  "retracted": 0,
+  "removed_before_fetch": 4,
+  "dropped": 2,
+  "skipped": 0,
+  "not_seen": 419,
+  "recallSeen": 81.7,
+  "coverage": 20.8,
+  "leadVsPublicMin": 85.18714166666666,
+  "leadVsOsvMin": 54.73823333333333,
+  "ledger": {
+   "flagged": 324,
+   "confirmed": 99,
+   "retracted": 204,
+   "open": 21,
+   "precisionDecided": 32.7
+  }
  }
 ]
