@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-20T23:19:50.352Z",
+ "updated": "2026-12-21T00:26:35.933Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 395586,
-  "judged": 18667,
+  "scanned": 400664,
+  "judged": 18934,
   "flagged": 132,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -25,20 +25,6 @@
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
-   "2026-12-18": {
-    "checked": 78542,
-    "byEcosystem": {
-     "npm": 45969,
-     "crates": 11349,
-     "huggingface": 9410,
-     "pypi": 10318,
-     "rubygems": 677,
-     "openvsx": 819
-    },
-    "judgedByAI": 4528,
-    "medianSecondsUploadToVerdict": 53,
-    "sample": 2000
-   },
    "2026-12-19": {
     "checked": 117138,
     "byEcosystem": {
@@ -54,38 +40,52 @@
     "sample": 2000
    },
    "2026-12-20": {
-    "checked": 113172,
+    "checked": 115867,
     "byEcosystem": {
-     "pypi": 11033,
-     "npm": 77262,
-     "huggingface": 11175,
-     "crates": 12343,
-     "rubygems": 617,
-     "openvsx": 742
+     "pypi": 11294,
+     "npm": 79039,
+     "huggingface": 11427,
+     "crates": 12709,
+     "rubygems": 628,
+     "openvsx": 770
     },
-    "judgedByAI": 4807,
-    "medianSecondsUploadToVerdict": 35,
+    "judgedByAI": 4966,
+    "medianSecondsUploadToVerdict": 36,
+    "sample": 2000
+   },
+   "2026-12-21": {
+    "checked": 2383,
+    "byEcosystem": {
+     "npm": 1782,
+     "pypi": 211,
+     "huggingface": 172,
+     "crates": 206,
+     "rubygems": 9,
+     "openvsx": 3
+    },
+    "judgedByAI": 108,
+    "medianSecondsUploadToVerdict": 49,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 386586,
-   "metaScore2": 80573,
-   "strongStaticRule": 3645,
-   "registryFact": 274,
-   "judged": 18133,
-   "blockDecisionsBeforeGate": 1646,
+   "scanned": 391664,
+   "metaScore2": 81039,
+   "strongStaticRule": 3748,
+   "registryFact": 277,
+   "judged": 18400,
+   "blockDecisionsBeforeGate": 1647,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 192,
    "confirmed": 110,
    "retracted": 205
   },
   "sealed": {
-   "open": 3926,
-   "stamped": 3914,
-   "pending": 12,
-   "confirmed": 27
+   "open": 4015,
+   "stamped": 3962,
+   "pending": 53,
+   "confirmed": 37
   }
  },
  "flags": [
@@ -3082,6 +3082,206 @@
    "batch": "commitments/2026-12-20/sealed-173316.txt",
    "salt": "928d9dca44830791bd553ec160389089",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:14:34.446Z\",\"package\":\"ngp-ui-components\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tlife-react-components",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:24:09.346Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22139"
+   ],
+   "earliest_public": "2026-12-20T20:10:35.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.367Z",
+   "commitment": "e3436b4ec6f94e7e89f29193a97f11971289cf9446ca9e56167b53423fc656b1",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "6690961a38cd40db221e79fb7af03a24",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:24:09.346Z\",\"package\":\"tlife-react-components\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmo-ui",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:24:46.080Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22170"
+   ],
+   "earliest_public": "2026-12-20T22:19:22.000Z",
+   "osv_public_at": "2026-12-20T22:39:01.801Z",
+   "commitment": "7ddbbe6281a66462481727fbe33ed3ad91f96911a531a12ba47481029dc30baa",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "fc8bb04df1a23f32f2a7ff38908f8c83",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:24:46.080Z\",\"package\":\"tmo-ui\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmobile-web-components",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:24:46.079Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22145"
+   ],
+   "earliest_public": "2026-12-20T20:10:28.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.273Z",
+   "commitment": "76b428d811d39ce2e405a66977c28acb57ae6bc8704b57122d83070a9e80ee20",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "4df48afac16708ade7791ce4b99260a2",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:24:46.079Z\",\"package\":\"tmobile-web-components\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "digx-design-tokens",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:25:02.026Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22132"
+   ],
+   "earliest_public": "2026-12-20T20:10:14.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.104Z",
+   "commitment": "ca31a4f40c4dae13685dbfd4d70397186128809aa432d073c3e85a5e3dd7e725",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "b0c32be57c8154c05f35e55905f22da9",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:25:02.026Z\",\"package\":\"digx-design-tokens\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmobile-design-tokens",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:25:03.642Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22141"
+   ],
+   "earliest_public": "2026-12-20T20:10:22.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.184Z",
+   "commitment": "e48d88fd74473ca065dbe87fe06a91d6022f2c89c81a9c977d23c990d2aa972a",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "d25f95a4e6b325f975d11fdf1c996fc2",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:25:03.642Z\",\"package\":\"tmobile-design-tokens\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmobile-js-utils",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:25:03.642Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22143"
+   ],
+   "earliest_public": "2026-12-20T20:10:08.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.011Z",
+   "commitment": "1e98ff6051626acb5aff4a8aff27aba5590c32677d765cda136a1c45758c984c",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "c7486dcae85d696fc228337aa867f845",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:25:03.642Z\",\"package\":\"tmobile-js-utils\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmous-design-system",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:25:03.642Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22146"
+   ],
+   "earliest_public": "2026-12-20T20:10:56.000Z",
+   "osv_public_at": "2026-12-20T20:14:51.656Z",
+   "commitment": "c57e415dfee4cb575536e6ed30179cc4ae5a0ffc3729405052572d06a6084915",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "f2e79782704ad2d410412cb9cf5854d5",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:25:03.642Z\",\"package\":\"tmous-design-system\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tdds-tmobile-base",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:25:21.359Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22138"
+   ],
+   "earliest_public": "2026-12-20T20:10:01.000Z",
+   "osv_public_at": "2026-12-20T20:14:50.912Z",
+   "commitment": "f9392bba42bb2698029461b9824e9c74dbf12d8e22bf98aaec444d17c9f3dbad",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "064e627b507d519e8edc6e647dbe7068",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:25:21.359Z\",\"package\":\"tdds-tmobile-base\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmobile-mfe",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:27:54.291Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22144"
+   ],
+   "earliest_public": "2026-12-20T20:09:52.000Z",
+   "osv_public_at": "2026-12-20T20:14:50.816Z",
+   "commitment": "4c5e1d3ea9dc1f1898416e28828c9e3f46e2040bdd04878a1b0f22ed4b62b532",
+   "batch": "commitments/2026-12-20/sealed-173316.txt",
+   "salt": "04d08ddc0b84ff422d65f974b275323b",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:27:54.291Z\",\"package\":\"tmobile-mfe\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "tmobile-employee-ui",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-20T17:34:44.312Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22142"
+   ],
+   "earliest_public": "2026-12-20T20:09:45.000Z",
+   "osv_public_at": "2026-12-20T20:14:50.734Z",
+   "commitment": "22a2399e82d3d2ad86614653c85b638d641a6d68452b73510b1999a637d87f2d",
+   "batch": "commitments/2026-12-20/sealed-175322.txt",
+   "salt": "7d857246a3e809c61f7110a4e50f8cf9",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:34:44.312Z\",\"package\":\"tmobile-employee-ui\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
   }
  ]
 }
