@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-21T07:59:06.510Z",
+ "updated": "2026-12-21T08:52:44.698Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 438979,
-  "judged": 20728,
+  "scanned": 445326,
+  "judged": 20910,
   "flagged": 133,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -40,52 +40,52 @@
     "sample": 2000
    },
    "2026-12-20": {
-    "checked": 115867,
+    "checked": 116283,
     "byEcosystem": {
-     "pypi": 11294,
-     "npm": 79039,
-     "huggingface": 11427,
-     "crates": 12709,
-     "rubygems": 628,
-     "openvsx": 770
+     "pypi": 11363,
+     "npm": 79325,
+     "huggingface": 11429,
+     "crates": 12743,
+     "rubygems": 639,
+     "openvsx": 784
     },
     "judgedByAI": 4966,
     "medianSecondsUploadToVerdict": 36,
     "sample": 2000
    },
    "2026-12-21": {
-    "checked": 40698,
+    "checked": 52042,
     "byEcosystem": {
-     "npm": 29473,
-     "pypi": 4244,
-     "huggingface": 2203,
-     "crates": 4313,
-     "rubygems": 191,
-     "openvsx": 274
+     "crates": 5062,
+     "npm": 37617,
+     "pypi": 5626,
+     "huggingface": 3083,
+     "rubygems": 230,
+     "openvsx": 424
     },
-    "judgedByAI": 1902,
-    "medianSecondsUploadToVerdict": 269,
+    "judgedByAI": 2084,
+    "medianSecondsUploadToVerdict": 53,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 429979,
-   "metaScore2": 84923,
-   "strongStaticRule": 4405,
-   "registryFact": 316,
-   "judged": 20194,
-   "blockDecisionsBeforeGate": 1666,
+   "scanned": 436326,
+   "metaScore2": 85381,
+   "strongStaticRule": 4532,
+   "registryFact": 328,
+   "judged": 20376,
+   "blockDecisionsBeforeGate": 1668,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 193,
    "confirmed": 112,
    "retracted": 205
   },
   "sealed": {
-   "open": 4590,
-   "stamped": 4546,
-   "pending": 44,
-   "confirmed": 37
+   "open": 4677,
+   "stamped": 4660,
+   "pending": 17,
+   "confirmed": 38
   }
  },
  "flags": [
@@ -3310,6 +3310,26 @@
    "batch": "commitments/2026-12-20/sealed-175322.txt",
    "salt": "7d857246a3e809c61f7110a4e50f8cf9",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T17:34:44.312Z\",\"package\":\"tmobile-employee-ui\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "supunfernando-vip-baileys",
+   "version": "0.0.14",
+   "recorded_at": "2026-12-21T02:46:52.369Z",
+   "verdict": "benign",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22076"
+   ],
+   "earliest_public": "2026-12-21T05:05:29.000Z",
+   "osv_public_at": "2026-12-21T05:13:57.126Z",
+   "commitment": "158251df0cce708342e61884696a7d8a772e3ed96a145c0d85989462e0a80c41",
+   "batch": "commitments/2026-12-21/sealed-025921.txt",
+   "salt": "a342ea7f6591f41a1f51b45410bc1346",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-21T02:46:52.369Z\",\"package\":\"supunfernando-vip-baileys\",\"verdict\":\"watch:benign\",\"version\":\"0.0.14\"}"
   }
  ]
 }
