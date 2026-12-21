@@ -1,26 +1,26 @@
 {
  "version": 1,
- "updated": "2026-12-21T03:42:52.285Z",
+ "updated": "2026-12-21T04:46:51.050Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 415728,
-  "judged": 19703,
+  "scanned": 420729,
+  "judged": 19940,
   "flagged": 133,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 111,
+  "confirmed": 112,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 91,
-   "confirmed": 80,
+   "confirmed": 81,
    "retracted": 1,
-   "open": 10,
+   "open": 9,
    "precisionDecided": 0.988
   },
-  "medianLeadHoursPublic": 1.25,
+  "medianLeadHoursPublic": 1.2,
   "medianLeadHours": 0.8,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-21": {
-    "checked": 17447,
+    "checked": 22448,
     "byEcosystem": {
-     "npm": 11795,
-     "pypi": 1782,
-     "huggingface": 1479,
-     "crates": 2142,
-     "rubygems": 120,
-     "openvsx": 129
+     "npm": 15581,
+     "pypi": 2333,
+     "huggingface": 1618,
+     "crates": 2628,
+     "rubygems": 134,
+     "openvsx": 154
     },
-    "judgedByAI": 877,
-    "medianSecondsUploadToVerdict": 114,
+    "judgedByAI": 1114,
+    "medianSecondsUploadToVerdict": 53,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 406728,
-   "metaScore2": 82735,
-   "strongStaticRule": 3954,
-   "registryFact": 285,
-   "judged": 19169,
-   "blockDecisionsBeforeGate": 1658,
+   "scanned": 411729,
+   "metaScore2": 83289,
+   "strongStaticRule": 4043,
+   "registryFact": 293,
+   "judged": 19406,
+   "blockDecisionsBeforeGate": 1659,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 193,
-   "confirmed": 111,
+   "confirmed": 112,
    "retracted": 205
   },
   "sealed": {
-   "open": 4249,
-   "stamped": 4211,
-   "pending": 38,
+   "open": 4314,
+   "stamped": 4297,
+   "pending": 17,
    "confirmed": 37
   }
  },
@@ -287,19 +287,6 @@
    ],
    "commitment": "feb4dc81775c254004dfe69e77f970b2b0f606049b70c20e4260f0bec72cb0eb",
    "batch": "commitments/2026-12-20/171509.txt",
-   "reported": null
-  },
-  {
-   "id": "aff158e680b0a64aa161e4a897fe64ad27ebb83146b8c96b801545bee963c6b8",
-   "at": "2026-12-21T03:17:44.285Z",
-   "category": "malicious",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "e72acde04784538607c2be515e25285cf290faaa09391ef31a73ba4ec4725716",
-   "batch": "commitments/2026-12-21/031844.txt",
    "reported": null
   }
  ],
@@ -2561,6 +2548,26 @@
    "batch": "commitments/2026-12-20/202709.txt",
    "salt": "05b01c1f6aca49f3af3789ca1c501bb2",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-20T20:25:37.603Z\",\"package\":\"pyhrev222\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "python-lib-tmobile-poptoken-builder",
+   "version": "0.0.1",
+   "uploaded_at": "2026-12-21T03:16:48.668Z",
+   "flagged_at": "2026-12-21T03:17:44.285Z",
+   "reported": null,
+   "category": "malicious",
+   "osv_ids": [
+    "MAL-2026-22174"
+   ],
+   "earliest_public": "2026-12-21T03:22:18.207Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-21T03:38:21.088Z",
+   "lead_hours_public": 0.3,
+   "commitment": "e72acde04784538607c2be515e25285cf290faaa09391ef31a73ba4ec4725716",
+   "batch": "commitments/2026-12-21/031844.txt",
+   "salt": "8968614b03d67cb8876b6c4fa00a5351",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-21T03:17:44.285Z\",\"package\":\"python-lib-tmobile-poptoken-builder\",\"verdict\":\"malicious\",\"version\":\"0.0.1\"}"
   }
  ],
  "sealed_revealed": [
