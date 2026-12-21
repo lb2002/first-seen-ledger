@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-21T05:51:06.749Z",
+ "updated": "2026-12-21T06:54:51.868Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 8,
+  "upgraded": 1,
   "restamped": 0,
   "resubmitted": 0,
-  "pending": 1,
-  "bitcoin": 320,
-  "verified": 320,
+  "pending": 3,
+  "bitcoin": 321,
+  "verified": 321,
   "failed": 0,
   "stale": 0,
-  "batches": 321
+  "batches": 324
  },
  "batches": [
   {
@@ -8379,6 +8379,65 @@
    "tsa": {
     "digicert": "2026-12-21T05:28:12Z",
     "sectigo": "2026-12-21T05:28:12Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "bitcoin": {
+    "height": 981025,
+    "block_time": "2026-12-21T05:30:19.000Z",
+    "block_hash": "000000000000000000016e399c43556c966aa64eca28b29eb1634a5422d284a3",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-21T06:54:07.402Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-21/sealed-055206.txt",
+   "sha256": "c0270f8efd7fcaa8ca5634f1fa56ad94b60d3ab70d00205de1193c70228346c3",
+   "created": "2026-12-21T05:52:06.935Z",
+   "tsa": {
+    "digicert": "2026-12-21T05:52:07Z",
+    "sectigo": "2026-12-21T05:52:07Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-21/sealed-061209.txt",
+   "sha256": "7200571c38491e6167f61115aac268edee5ca4985deaf8d5c9995c0cac17f736",
+   "created": "2026-12-21T06:12:09.579Z",
+   "tsa": {
+    "digicert": "2026-12-21T06:12:09Z",
+    "sectigo": "2026-12-21T06:12:09Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-21/sealed-063218.txt",
+   "sha256": "5b0d9cbb35b70d53f259ad73bbf40afd1f7681483ffc137473354c6b264f571f",
+   "created": "2026-12-21T06:32:18.718Z",
+   "tsa": {
+    "digicert": "2026-12-21T06:32:19Z",
+    "sectigo": "2026-12-21T06:32:18Z"
    },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
