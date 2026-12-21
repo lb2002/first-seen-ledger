@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-21T15:10:35.681Z",
+ "updated": "2026-12-21T15:11:42.784Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 490540,
-  "judged": 22306,
-  "flagged": 142,
+  "scanned": 490723,
+  "judged": 22310,
+  "flagged": 144,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
@@ -14,10 +14,10 @@
   "confirmed": 112,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 100,
+   "flagged": 102,
    "confirmed": 81,
    "retracted": 1,
-   "open": 18,
+   "open": 20,
    "precisionDecided": 0.988
   },
   "medianLeadHoursPublic": 1.2,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-21": {
-    "checked": 101226,
+    "checked": 101409,
     "byEcosystem": {
-     "crates": 8224,
-     "npm": 76698,
-     "pypi": 10176,
+     "crates": 8278,
+     "npm": 76812,
+     "pypi": 10189,
      "huggingface": 4962,
-     "rubygems": 486,
-     "openvsx": 680
+     "rubygems": 487,
+     "openvsx": 681
     },
-    "judgedByAI": 3483,
-    "medianSecondsUploadToVerdict": 370,
+    "judgedByAI": 3487,
+    "medianSecondsUploadToVerdict": 368,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 481540,
-   "metaScore2": 88921,
-   "strongStaticRule": 5085,
+   "scanned": 481723,
+   "metaScore2": 88934,
+   "strongStaticRule": 5088,
    "registryFact": 363,
-   "judged": 21772,
-   "blockDecisionsBeforeGate": 1702,
+   "judged": 21776,
+   "blockDecisionsBeforeGate": 1703,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 202,
+   "ledger": 204,
    "confirmed": 112,
    "retracted": 205
   },
   "sealed": {
-   "open": 5275,
+   "open": 5277,
    "stamped": 5251,
-   "pending": 24,
+   "pending": 26,
    "confirmed": 39
   }
  },
@@ -403,6 +403,32 @@
    ],
    "commitment": "77f8180ee0c8011cc5ec3daedb133ac0fc3d0b016a4ae507c747cf7d7d1da99e",
    "batch": "commitments/2026-12-21/151019.txt",
+   "reported": null
+  },
+  {
+   "id": "1cc9c2100af5cb80fc53b097c99bc541ffb8ea60dd09ffdcf4ed5abb5772e1d7",
+   "at": "2026-12-21T15:08:44.073Z",
+   "category": "exfiltration",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "d847309f403f0ef1b9d60d2702a56de8d7db461c4e56b9c9b644196bbb5ebee9",
+   "batch": "commitments/2026-12-21/151136.txt",
+   "reported": null
+  },
+  {
+   "id": "ffe2dcbad6f9a4ee668d6556610d1b4388df91e67c7135ddcd37ede4a190d888",
+   "at": "2026-12-21T15:09:02.888Z",
+   "category": "exfiltration",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "c029a010077694d400c5fd076709f6498498c70cc0ac8fc6464366d9bd3e59b4",
+   "batch": "commitments/2026-12-21/151136.txt",
    "reported": null
   }
  ],
