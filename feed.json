@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-21T20:53:12.454Z",
+ "updated": "2026-12-21T20:55:39.182Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 529960,
-  "judged": 23274,
-  "flagged": 155,
+  "scanned": 530170,
+  "judged": 23281,
+  "flagged": 157,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
@@ -14,10 +14,10 @@
   "confirmed": 133,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 113,
+   "flagged": 115,
    "confirmed": 101,
    "retracted": 1,
-   "open": 11,
+   "open": 13,
    "precisionDecided": 0.99
   },
   "medianLeadHoursPublic": 1.2,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-21": {
-    "checked": 140646,
+    "checked": 140856,
     "byEcosystem": {
-     "crates": 12015,
-     "npm": 105983,
-     "pypi": 14239,
-     "huggingface": 6768,
+     "crates": 12022,
+     "npm": 106129,
+     "pypi": 14266,
+     "huggingface": 6798,
      "rubygems": 746,
      "openvsx": 895
     },
-    "judgedByAI": 4451,
-    "medianSecondsUploadToVerdict": 65,
+    "judgedByAI": 4458,
+    "medianSecondsUploadToVerdict": 63,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 520960,
-   "metaScore2": 91922,
-   "strongStaticRule": 5691,
+   "scanned": 521170,
+   "metaScore2": 91941,
+   "strongStaticRule": 5696,
    "registryFact": 381,
-   "judged": 22740,
-   "blockDecisionsBeforeGate": 1724,
+   "judged": 22747,
+   "blockDecisionsBeforeGate": 1726,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 215,
+   "ledger": 217,
    "confirmed": 133,
    "retracted": 205
   },
   "sealed": {
-   "open": 5805,
-   "stamped": 5769,
-   "pending": 36,
+   "open": 5808,
+   "stamped": 5805,
+   "pending": 3,
    "confirmed": 42
   }
  },
@@ -303,6 +303,30 @@
    ],
    "commitment": "e6f5f785039776e693e293a79558eb5be666ad0353fe9f6e8268902fa7bdf8ea",
    "batch": "commitments/2026-12-21/205304.txt",
+   "reported": null
+  },
+  {
+   "id": "758257f41a0146859a2f4166591fb5d4f7f9e81f16be767812562913d877b80e",
+   "at": "2026-12-21T20:53:36.337Z",
+   "category": "other",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "commitment": "8994d964d74196b8a14f44153c023ec5c1ac425ad5c1afeff10019513d1da43b",
+   "batch": "commitments/2026-12-21/205519.txt",
+   "reported": null
+  },
+  {
+   "id": "ff9d428e40ec6a6257063afc192749fa198d61d71bc733dcf67c6faa66c90430",
+   "at": "2026-12-21T20:53:47.057Z",
+   "category": "other",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "commitment": "0d68ffe3f2544ccd43794c2256618976259ba3639ecdbc5dc5fb7f1564552d68",
+   "batch": "commitments/2026-12-21/205519.txt",
    "reported": null
   }
  ],
