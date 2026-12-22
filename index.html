@@ -116,9 +116,10 @@
         <a href="verify.html?run">Verify all proofs (browser)</a>
         <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">How to verify</a>
       </div>
-      <ol class="judge" aria-label="Try it in three steps">
-        <li><b>Install</b> both apps with the buttons above. In Bitbucket (a team workspace), open <i>Workspace settings → Custom merge checks</i> and, next to First Seen for Bitbucket, choose <i>Add check → First Seen dependency check</i>. That covers every repository.</li>
-        <li><b>Open a pull request</b> with real malware: fork our sample repository <a href="https://bitbucket.org/first-seen/try-first-seen">first-seen/try-first-seen</a> into your workspace and open a pull request from its branch <code>try-first-seen</code> into <code>main</code> (it adds <code>"f0-errors": "3.1.0"</code>; nothing in it installs the package). First Seen fails the merge check and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. (Locking the merge button needs Bitbucket Premium's required checks; the free Premium trial is enough. Also add the branch restriction <i>Prevent a merge with unresolved merge checks</i>.)</li>
+      <ol class="judge" aria-label="Try it in four steps">
+        <li><b>Install</b> both apps with the buttons above (Bitbucket: a team workspace; Forge apps don't run in personal workspaces).</li>
+        <li><b>Fork the sample repository</b> <a href="https://bitbucket.org/first-seen/try-first-seen">first-seen/try-first-seen</a> into that workspace. In your fork, open <i>Repository settings → Workflow → Custom merge checks</i>, add <i>First Seen dependency check</i> with <i>Branch: All branches</i>. This works on free Bitbucket. (On Premium you can instead add it once under <i>Workspace settings → Custom merge checks</i> for every repository.)</li>
+        <li><b>Open a pull request</b> in your fork from branch <code>try-first-seen</code> into <code>main</code>. It adds real malware, <code>"f0-errors": "3.1.0"</code>; nothing in it installs the package. Within about a minute the First Seen check fails and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. On free Bitbucket the pull request still says it is ready to merge: only Premium (the free trial is enough) can make the check required, and with the branch restriction <i>Prevent a merge with unresolved merge checks</i> the merge button is locked.</li>
         <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
       </ol>
     </div>
