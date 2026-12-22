@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-22T00:04:31.252Z",
+ "updated": "2026-12-22T01:09:36.042Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 546938,
-  "judged": 23661,
+  "scanned": 553380,
+  "judged": 23821,
   "flagged": 157,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-22": {
-    "checked": 459,
+    "checked": 6901,
     "byEcosystem": {
-     "npm": 366,
-     "pypi": 47,
-     "rubygems": 4,
-     "crates": 39,
-     "huggingface": 1,
-     "openvsx": 2
+     "npm": 5425,
+     "pypi": 732,
+     "rubygems": 24,
+     "crates": 534,
+     "huggingface": 152,
+     "openvsx": 34
     },
-    "judgedByAI": 12,
-    "medianSecondsUploadToVerdict": 105.5,
-    "sample": 422
+    "judgedByAI": 172,
+    "medianSecondsUploadToVerdict": 106,
+    "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 537938,
-   "metaScore2": 93107,
-   "strongStaticRule": 6015,
-   "registryFact": 402,
-   "judged": 23127,
-   "blockDecisionsBeforeGate": 1740,
+   "scanned": 544380,
+   "metaScore2": 93684,
+   "strongStaticRule": 6135,
+   "registryFact": 408,
+   "judged": 23287,
+   "blockDecisionsBeforeGate": 1742,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 217,
    "confirmed": 133,
    "retracted": 205
   },
   "sealed": {
-   "open": 6034,
-   "stamped": 6012,
-   "pending": 22,
-   "confirmed": 43
+   "open": 6110,
+   "stamped": 6079,
+   "pending": 31,
+   "confirmed": 45
   }
  },
  "flags": [
@@ -3886,6 +3886,46 @@
    "batch": "commitments/2026-12-21/sealed-151739.txt",
    "salt": "8374c1dabeea43327533aadb4a230336",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-21T15:08:44.070Z\",\"package\":\"deploykite\",\"verdict\":\"watch:warn\",\"version\":\"0.1.2\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "kurosaki-baileys",
+   "version": "1.0.9",
+   "recorded_at": "2026-12-19T01:07:04.522Z",
+   "verdict": "benign",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22190"
+   ],
+   "earliest_public": "2026-12-21T14:33:08.000Z",
+   "osv_public_at": "2026-12-21T15:18:08.683Z",
+   "commitment": "e58d09e7503baf650b2f09cae9fc6109c7e6ca90d0f379c5464dae184ac0441e",
+   "batch": "commitments/2026-12-19/sealed-012545.txt",
+   "salt": "fde186e1cbe3d246146d74d78907e790",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-19T01:07:04.522Z\",\"package\":\"kurosaki-baileys\",\"verdict\":\"watch:benign\",\"version\":\"1.0.9\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "tg-hosting-utils",
+   "version": "0.1.5",
+   "recorded_at": "2026-12-21T18:38:36.163Z",
+   "verdict": "warn",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22207"
+   ],
+   "earliest_public": "2026-12-21T20:08:44.295Z",
+   "osv_public_at": "2026-12-21T20:36:53.147Z",
+   "commitment": "d2e34c895eeef63175121af9fc33cb7a8a589e957957191f91aac6d881edc622",
+   "batch": "commitments/2026-12-21/sealed-184434.txt",
+   "salt": "cc4e83e1af893427c43b3f3b6985ea72",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-21T18:38:36.163Z\",\"package\":\"tg-hosting-utils\",\"verdict\":\"watch:warn\",\"version\":\"0.1.5\"}"
   }
  ]
 }
