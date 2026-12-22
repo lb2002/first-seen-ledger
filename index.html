@@ -60,10 +60,12 @@
   .camp h3 { margin:0 0 4px; font-size:1.02em; }
   .camp .big { font-size:1.6em; font-weight:700; color:var(--accent); line-height:1.1; }
   .camp ul { margin:6px 0 0; padding-left:18px; } .camp li { margin:2px 0; }
-  .hero { margin-top:22px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; }
+  .hero { margin-top:32px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; }
   .hero h2 { margin:0 0 4px; font-size:16px; }
   .hero ol { list-style:none; padding:0; margin:10px 0 6px; display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:8px; }
-  .hero li { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .hero li { border:1px solid var(--line); border-radius:8px; padding:10px 12px; line-height:1.4; }
+  .hero li span.sub { display:block; margin-top:4px; font-size:11.5px; }
+  .hero .cmd { margin-top:8px; }
   .hero li b { display:block; font-variant-numeric: tabular-nums; }
   .hero li span { color:var(--muted); font-size:12.5px; }
   .hero li.proof { border-color: var(--accent); }
@@ -89,11 +91,31 @@
   #confirmed td:nth-child(5)::before { content: "Advisory: "; color: var(--muted); }
 }
   header { align-items:flex-start; }
-  .try1 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
-  .try1 .trylabel { font-weight:600; font-size:14px; }
-  .try1 .cli { margin-top:0; font-size:14px; border-color:var(--accent); }
-  .try1 .copy { padding:8px 12px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-weight:600; font-size:14px; cursor:pointer; }
-  @media (max-width: 600px) { .try1 { display:block; } .try1 .cli { margin:6px 0; } .try1 .copy { width:100%; } }
+  header img { margin-top:2px; }
+  .try { margin-top:32px; }
+  .try h2 { margin:0 0 12px; }
+  .trygrid { display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap:14px; }
+  .tstep { position:relative; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .tstep h3 { margin:0; font-size:15px; padding-left:30px; line-height:22px; }
+  .tnum { position:absolute; top:16px; left:16px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .cmd { display:flex; align-items:stretch; border:1px solid var(--accent); border-radius:8px; overflow:hidden; background:var(--bg); }
+  .cmd code { flex:1; min-width:0; font-family:var(--mono); font-size:13.5px; padding:9px 10px; overflow-x:auto; white-space:nowrap; }
+  .cmd button { flex:none; border:0; border-left:1px solid var(--accent); background:var(--accent); color:#fff; font:600 13.5px system-ui, sans-serif; padding:0 14px; cursor:pointer; }
+  .btns { display:flex; flex-direction:column; gap:8px; }
+  .btn { display:block; text-align:center; text-decoration:none; padding:9px 12px; border-radius:8px; font-size:14px; font-weight:600; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn:hover { filter:brightness(1.08); }
+  .cap { margin:0; font-size:13px; color:var(--muted); }
+  .cap b { color:var(--fg); }
+  .more { margin:12px 0 0; font-size:14px; }
+  .more a, #showsteps { font-weight:500; }
+  .try .headline { margin-top:12px; max-width:none; }
+  details.steps { margin-top:10px; }
+  details.steps summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--accent); display:inline-flex; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  details.steps[open] summary { margin-bottom:4px; }
+  details.steps ol.judge { max-width:none; }
+  @media (max-width: 820px) { .trygrid { grid-template-columns:1fr; } .btns { flex-direction:row; flex-wrap:wrap; } .btns .btn { flex:1 1 150px; } }
+  @media (max-width: 600px) { header { display:flex; gap:12px; } header img { width:40px; height:40px; margin:3px 0 0; } .cmd code { font-size:12px; padding:9px 8px; } .cmd button { padding:0 10px; font-size:12.5px; } }
 </style>
 </head>
 <body>
@@ -102,28 +124,47 @@
     <img src="assets/first-seen-logo-144.png" alt="">
     <div>
       <h1>First Seen: malware flagged seconds after upload, with proof</h1>
-      <p class="lead">First Seen checks every new release on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face. Each flag is hashed and signed by DigiCert and Sectigo within about a minute, and later anchored in Bitcoin (blocks take hours), so nobody, including us, can backdate it. Names appear once OSV confirms or we file a public OpenSSF report.</p>
-      <p class="headline" id="headline" hidden></p>
-      <div class="try1"><span class="trylabel">Try it in one command, no install:</span>
-        <div class="cli"><span id="npxcmd">npx first-seen npm:f0-errors@3.1.0</span> &nbsp;<span class="muted"># real malware: BLOCK with the cited code lines</span></div>
-        <button type="button" class="copy" id="copynpx">Copy</button></div>
-      <div class="cta">
-        <a class="primary" href="https://developer.atlassian.com/console/install/40876ed7-60aa-4523-b5e8-397bf15fd809?signature=AYABeFd4uvzpOtXTve5fFoKjddkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBlTijy%2F3EwsWVvsLwzrNB%2FgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLNYRnQAbD%2B%2Fx%2B2dMgIBEIA7rjzYxLRwcmCJE6eFL3qOlHuNSqeLeC9viHhV8SBnfeZzc3c7yAdY4Lcce6N5VIQaVOAZtYNTdVojkDcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH4hIOGsKIeHTp72TmTiJhzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMseqT96KXPI7vAPq7AgEQgDt2pVJFTtwbwW%2FnyRLnlKnWERaTiYJLhDvYoqDEn16Y6AGQwiEzRJbIKUngTuCIDlgr8vljDljGm3ao%2BQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc8G0CFmN%2FFvsXvdJeLigZkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAztFolamSoQEu3gWb4CARCAO3X3JSMnaMNMmfCsLy%2F4T0xlhsAYkkUa1KixJvKHXfontJsEWZSBJWMF26m0Q%2BZl9VqXpv2KXat4BOE6AgAAAAAMAAAQAAAAAAAAAAAAAAAAADwYonh5EUG6WZ3WUAvoKo3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJbEp6jWjgmp4GyxIgrASo1XRuEzSrGdW4ZJj1wOi1ChKnMR0w7I3lFiovO1sSEoxkVhZ%2BR4qul4%2FCTlS%2B1mDk2XRA%3D&product=jira">Install for Jira (+ Rovo, MCP)</a>
-        <a class="primary" href="https://developer.atlassian.com/console/install/7ea712b8-3475-4b74-9913-e279b1eb5fa7?signature=AYABeHBif0DCp1fza4fkQRXEKsQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBhg4moM5vmYEz6Z%2F4Qo%2FJZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDI%2Bmd8X1LDNIhVmZvgIBEIA7bwqkB%2BHb7QeyXPP0GSi%2F2aAi54mTRNbniLN0VqKmdR7fNhWVj6qLE9dTBvOPsl4VXv3dZ7mutECCj6QAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFVjA%2F1MoMXYB9sTiCq7LknAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMKnx%2BQ%2B3CfOt3ekXqAgEQgDtx52OsN66C6lnAzOzLi%2BKQJVfqCoYO%2FTvLXOn9TuYv4wcpppofYrs6LrifIA5hVJHVUKi9fnQev0UCjgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdQBccczRCPHZFrW%2Bii5JvMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwrdYP7%2BjC4lL3YfUQCARCAO%2F1Cu4N2Cwf1Dq4FkjuE%2FH48LqlQ5KjskynjLlHpYnHLM3aWbeT4mh%2FDvWegbjftfHpS0UT3dlbaDg9pAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHzBftrdCoqRj5phcvaIvvD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI7mE8HDvAlzoZfgyRs98AinW4EYn3aMBKgjCzjw1ZWHh72t3vJeqZLVt%2BNAxFZr30tb5pJxDrv%2FncWHMr73W5C05M%3D&product=bitbucket">Install for Bitbucket (merge check)</a>
-        <a class="primary" href="https://bitbucket.org/first-seen/try-first-seen">Sample repo: fork it, open a PR</a>
-        <a href="#try">Check a package</a>
-        <a href="https://www.npmjs.com/package/first-seen">CLI on npm</a>
-        <a href="verify.html?run">Verify all proofs (browser)</a>
-        <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">How to verify</a>
-      </div>
-      <ol class="judge" aria-label="Try it in four steps">
-        <li><b>Install</b> both apps with the buttons above (Bitbucket: a team workspace; Forge apps don't run in personal workspaces).</li>
-        <li><b>Fork the sample repository</b> <a href="https://bitbucket.org/first-seen/try-first-seen">first-seen/try-first-seen</a> into that workspace. In your fork, open <i>Repository settings → Workflow → Custom merge checks</i>, add <i>First Seen dependency check</i> with <i>Branch: All branches</i>. This works on free Bitbucket. (On Premium you can instead add it once under <i>Workspace settings → Custom merge checks</i> for every repository.)</li>
-        <li><b>Open a pull request</b> in your fork from branch <code>try-first-seen</code> into <code>main</code>. It adds real malware, <code>"f0-errors": "3.1.0"</code>; nothing in it installs the package. Within about a minute the First Seen check fails and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. On free Bitbucket the pull request still says it is ready to merge: only Premium (the free trial is enough) can make the check required, and with the branch restriction <i>Prevent a merge with unresolved merge checks</i> the merge button is locked.</li>
-        <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
-      </ol>
+      <p class="lead">Watches every new release on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face, blocks malware in your Bitbucket pull requests, and timestamps each flag with DigiCert, Sectigo and Bitcoin so nobody, us included, can backdate it.</p>
     </div>
   </header>
+
+  <section class="try" aria-labelledby="try-h">
+    <h2 id="try-h">Try it</h2>
+    <div class="trygrid">
+      <div class="tstep">
+        <div class="tnum">1</div>
+        <h3>Run one command</h3>
+        <div class="cmd"><code id="npxcmd">npx first-seen npm:f0-errors@3.1.0</code><button type="button" id="copynpx" aria-label="Copy command">Copy</button></div>
+        <p class="cap">Real malware. Expect <b>BLOCK</b> with the cited code lines. Needs Node 18+, installs nothing.</p>
+      </div>
+      <div class="tstep">
+        <div class="tnum">2</div>
+        <h3>Install the apps</h3>
+        <div class="btns">
+          <a class="btn primary" href="https://developer.atlassian.com/console/install/40876ed7-60aa-4523-b5e8-397bf15fd809?signature=AYABeFd4uvzpOtXTve5fFoKjddkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBlTijy%2F3EwsWVvsLwzrNB%2FgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLNYRnQAbD%2B%2Fx%2B2dMgIBEIA7rjzYxLRwcmCJE6eFL3qOlHuNSqeLeC9viHhV8SBnfeZzc3c7yAdY4Lcce6N5VIQaVOAZtYNTdVojkDcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH4hIOGsKIeHTp72TmTiJhzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMseqT96KXPI7vAPq7AgEQgDt2pVJFTtwbwW%2FnyRLnlKnWERaTiYJLhDvYoqDEn16Y6AGQwiEzRJbIKUngTuCIDlgr8vljDljGm3ao%2BQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc8G0CFmN%2FFvsXvdJeLigZkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAztFolamSoQEu3gWb4CARCAO3X3JSMnaMNMmfCsLy%2F4T0xlhsAYkkUa1KixJvKHXfontJsEWZSBJWMF26m0Q%2BZl9VqXpv2KXat4BOE6AgAAAAAMAAAQAAAAAAAAAAAAAAAAADwYonh5EUG6WZ3WUAvoKo3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJbEp6jWjgmp4GyxIgrASo1XRuEzSrGdW4ZJj1wOi1ChKnMR0w7I3lFiovO1sSEoxkVhZ%2BR4qul4%2FCTlS%2B1mDk2XRA%3D&product=jira">Install for Jira</a>
+          <a class="btn primary" href="https://developer.atlassian.com/console/install/7ea712b8-3475-4b74-9913-e279b1eb5fa7?signature=AYABeHBif0DCp1fza4fkQRXEKsQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBhg4moM5vmYEz6Z%2F4Qo%2FJZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDI%2Bmd8X1LDNIhVmZvgIBEIA7bwqkB%2BHb7QeyXPP0GSi%2F2aAi54mTRNbniLN0VqKmdR7fNhWVj6qLE9dTBvOPsl4VXv3dZ7mutECCj6QAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFVjA%2F1MoMXYB9sTiCq7LknAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMKnx%2BQ%2B3CfOt3ekXqAgEQgDtx52OsN66C6lnAzOzLi%2BKQJVfqCoYO%2FTvLXOn9TuYv4wcpppofYrs6LrifIA5hVJHVUKi9fnQev0UCjgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdQBccczRCPHZFrW%2Bii5JvMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwrdYP7%2BjC4lL3YfUQCARCAO%2F1Cu4N2Cwf1Dq4FkjuE%2FH48LqlQ5KjskynjLlHpYnHLM3aWbeT4mh%2FDvWegbjftfHpS0UT3dlbaDg9pAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHzBftrdCoqRj5phcvaIvvD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI7mE8HDvAlzoZfgyRs98AinW4EYn3aMBKgjCzjw1ZWHh72t3vJeqZLVt%2BNAxFZr30tb5pJxDrv%2FncWHMr73W5C05M%3D&product=bitbucket">Install for Bitbucket</a>
+        </div>
+        <p class="cap">Jira adds Rovo + MCP tools; Bitbucket adds the merge check. Needs a team workspace.</p>
+      </div>
+      <div class="tstep">
+        <div class="tnum">3</div>
+        <h3>Open a pull request</h3>
+        <div class="btns"><a class="btn primary" href="https://bitbucket.org/first-seen/try-first-seen">Open the sample repo</a></div>
+        <p class="cap">Fork it into a team workspace, turn on the merge check, open a PR. <a href="#steps" id="showsteps">Show steps</a></p>
+      </div>
+    </div>
+    <p class="more"><a href="#try">Check a package</a> · <a href="https://www.npmjs.com/package/first-seen">CLI on npm</a> · <a href="https://github.com/lb2002/first-seen-ledger#how-to-verify">How to verify</a></p>
+    <details id="steps" class="steps">
+      <summary>Step by step in Bitbucket</summary>
+      <ol class="judge">
+        <li><b>Install</b> both apps (Bitbucket: a team workspace; Forge apps don't run in personal workspaces).</li>
+        <li><b>Copy the sample repository</b> <a href="https://bitbucket.org/first-seen/try-first-seen">first-seen/try-first-seen</a> into that workspace: <i>Fork</i>, or, if the fork dialog doesn't let you pick the workspace, <i>Create → Import repository</i> with the URL <code>https://bitbucket.org/first-seen/try-first-seen.git</code>. Then in your copy open <i>Repository settings → Workflow → Custom merge checks</i> and add <i>First Seen dependency check</i> with <i>Branch: All branches</i>. This works on free Bitbucket. (On Premium you can add it once under <i>Workspace settings → Custom merge checks</i> for every repository.)</li>
+        <li><b>Open a pull request</b> from branch <code>try-first-seen</code> into <code>main</code>. It adds real malware, <code>"f0-errors": "3.1.0"</code>; nothing in it installs the package. Within about a minute the First Seen check fails and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. On free Bitbucket the pull request still says it is ready to merge: only Premium (the free trial is enough) can make the check required, and with the branch restriction <i>Prevent a merge with unresolved merge checks</i> the merge button is locked.</li>
+        <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
+      </ol>
+    </details>
+    <p class="headline" id="headline" hidden></p>
+  </section>
 
   <section class="hero" id="hero" hidden></section>
 
@@ -262,8 +303,9 @@ function hero() {
     .filter(r => r.batch && proofs[r.batch] && (Object.keys(proofs[r.batch].tsa || {}).length || proofs[r.batch].bitcoin?.verified))
     .map(r => { const pb = proofs[r.batch]; const t = [...Object.entries(pb.tsa || {}).map(([n, v]) => [n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n, v]), pb.bitcoin?.verified && ['Bitcoin block ' + pb.bitcoin.height, pb.bitcoin.block_time]].filter(Boolean).sort((a, b) => Date.parse(a[1]) - Date.parse(b[1])); return { ...r, proofAt: t[0], lead: r.kind === 'revealed' ? provenLead(r) : null, l2: r.kind === 'revealed' ? provenLeads2(r) : null }; });
   if (!cand.length) return;
-  // Prefer a proven lead, then the newest.
-  cand.sort((a, b) => ((b.lead > 0 ? b.lead : 0) - (a.lead > 0 ? a.lead : 0)) || (!!b.uploaded_at - !!a.uploaded_at) || String(b.flagged_at).localeCompare(String(a.flagged_at)));
+  // Prefer a find signed within 5 min of upload (the page promises seconds), then the longest proven lead, then the newest.
+  const fast = r => !/test/i.test(r.name) && r.uploaded_at && r.proofAt && r.lead > 0 && (Date.parse(r.proofAt[1]) - Date.parse(r.uploaded_at)) < 300e3 ? 1 : 0;
+  cand.sort((a, b) => (fast(b) - fast(a)) || ((b.lead > 0 ? b.lead : 0) - (a.lead > 0 ? a.lead : 0)) || (!!b.uploaded_at - !!a.uploaded_at) || String(b.flagged_at).localeCompare(String(a.flagged_at)));
   const r = cand[0], up = r.uploaded_at ? Date.parse(r.uploaded_at) : null;
   const rel = t => up ? (s => s < 120 ? `${Math.round(s)} s after upload` : s < 7200 ? `${Math.round(s / 60)} min after upload` : `${(s / 3600).toFixed(1)} h after upload`)((Date.parse(t) - up) / 1000) : '';
   const tm = t => new Date(t).toISOString().slice(11, 19);
@@ -278,16 +320,17 @@ function hero() {
       : ['not in OSV yet', 'lead is measured once an advisory appears', ''],
   ].filter(Boolean);
   el.innerHTML = `<h2>Proof in 30 seconds: ${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)} <span class="muted" style="font-weight:400">(${esc(r.category || 'malware')}, ${fmt(r.flagged_at).slice(0, 10)}, UTC)</span></h2>
-    <ol>${steps.map(([b, t, c]) => `<li class="${c}"><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
-    <div><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Open the proof page →</b></a> · <a href="verify.html?run"><b>check every proof in your browser</b></a> <span class="muted">· or in a terminal:</span> <code>curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs &amp;&amp; node verify.mjs ${esc(r.ecosystem)}:${esc(r.name)}</code></div>`;
+    <ol>${steps.map(([b, t, c]) => `<li class="${c}"><b>${esc(b)}</b><span>${esc(t.split('; ')[0])}</span>${t.includes('; ') ? `<span class="sub">${esc(t.split('; ').slice(1).join('; '))}</span>` : ''}</li>`).join('')}</ol>
+    <div><a href="proof.html?c=${encodeURIComponent(r.commitment)}"><b>Open the proof page →</b></a> · <a href="verify.html?run"><b>check every proof in your browser</b></a> <span class="muted">· or in a terminal:</span></div>
+    <div class="cmd"><code id="vcmd">curl -sLO https://raw.githubusercontent.com/lb2002/first-seen-ledger/main/verify.mjs &amp;&amp; node verify.mjs ${esc(r.ecosystem)}:${esc(r.name)}</code><button type="button" data-copy="vcmd" aria-label="Copy command">Copy</button></div>`;
   el.hidden = false;
   // Same result as one line above the fold, next to the install buttons.
   if (r.kind === 'revealed' && r.lead > 0) {
     const sig = up ? Math.round((Date.parse(r.proofAt[1]) - up) / 1000) : null, l = r.l2;
     const src = r.firstSource === 'ossf-package-analysis' || !r.firstSource ? "OpenSSF's automated analysis" : 'the first detection';
     const h = document.getElementById('headline');
-    h.innerHTML = `<b>Proven:</b> <code>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</code> was signed by ${esc(names || r.proofAt[0])}${sig != null ? ` <b>${sig} s after upload</b>` : ''}, <b class="big">${mm(l.main)} before the ${l.mainIsPublic ? 'public OSV advisory' : 'OSV advisory'}</b>${l.mainIsPublic ? (l.ana > 0 ? ` and ${mm(l.ana)} before ${src} (OSV published)` : `, about as fast as ${src} (OSV published)`) : ''}. <a href="proof.html?c=${encodeURIComponent(r.commitment)}">See the proof</a> · <a href="verify.html?run">verify all</a>`;
-    h.hidden = false;
+    h.innerHTML = `<b>Proven:</b> <code>${esc(r.ecosystem)}:${esc(r.name)}@${esc(r.version)}</code> was signed by ${esc(names || r.proofAt[0])}${sig != null ? ` <b>${sig < 120 ? sig + ' s' : sig < 7200 ? Math.round(sig / 60) + ' min' : (sig / 3600).toFixed(1) + ' h'} after upload</b>` : ''}, <b class="big">${mm(l.main)} before the ${l.mainIsPublic ? 'public OSV advisory' : 'OSV advisory'}</b>${l.mainIsPublic ? (l.ana > 0 ? ` and ${mm(l.ana)} before ${src} (OSV published)` : `, about as fast as ${src} (OSV published)`) : ''}. <a href="proof.html?c=${encodeURIComponent(r.commitment)}">See the proof</a> · <a href="verify.html?run">verify all</a>`;
+    h.hidden = true; // the hero right below shows the same proof
   }
 }
 
@@ -529,7 +572,12 @@ document.getElementById('pkg').addEventListener('keydown', e => { if (e.key === 
 load().catch(e => { document.getElementById('confirmedLead').textContent = 'Could not load feed.json: ' + e.message; });
 </script>
 <script>
-document.getElementById('copynpx').addEventListener('click', e => { navigator.clipboard?.writeText(document.getElementById('npxcmd').textContent).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }).catch(() => {}); });
+document.getElementById('copynpx').dataset.copy = 'npxcmd';
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-copy]');
+  if (btn) navigator.clipboard?.writeText(document.getElementById(btn.dataset.copy).textContent).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); }).catch(() => {});
+  if (e.target.id === 'showsteps') { document.getElementById('steps').open = true; }
+});
 </script>
 </body>
 </html>
