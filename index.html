@@ -135,7 +135,7 @@
         <div class="tnum">1</div>
         <h3>Run one command</h3>
         <div class="cmd"><code id="npxcmd">npx first-seen npm:f0-errors@3.1.0</code><button type="button" id="copynpx" aria-label="Copy command">Copy</button></div>
-        <p class="cap">Real malware. Expect <b>BLOCK</b> with the cited code lines. Needs Node 18+, installs nothing.</p>
+        <p class="cap">A package that sends your machine's details out at install time. Expect <b>BLOCK</b> with the cited code lines. Needs Node 18+, installs nothing.</p>
       </div>
       <div class="tstep">
         <div class="tnum">2</div>
@@ -159,7 +159,7 @@
       <ol class="judge">
         <li><b>Install</b> both apps (Bitbucket: a team workspace; Forge apps don't run in personal workspaces).</li>
         <li><b>Copy the sample repository</b> <a href="https://bitbucket.org/first-seen/try-first-seen">first-seen/try-first-seen</a> into that workspace: <i>Fork</i>, or, if the fork dialog doesn't let you pick the workspace, <i>Create → Import repository</i> with the URL <code>https://bitbucket.org/first-seen/try-first-seen.git</code>. Then in your copy open <i>Repository settings → Workflow → Custom merge checks</i> and add <i>First Seen dependency check</i> with <i>Branch: All branches</i>. This works on free Bitbucket. (On Premium you can add it once under <i>Workspace settings → Custom merge checks</i> for every repository.)</li>
-        <li><b>Open a pull request</b> from branch <code>try-first-seen</code> into <code>main</code>. It adds real malware, <code>"f0-errors": "3.1.0"</code>; nothing in it installs the package. Within about a minute the First Seen check fails and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. On free Bitbucket the pull request still says it is ready to merge: only Premium (the free trial is enough) can make the check required, and with the branch restriction <i>Prevent a merge with unresolved merge checks</i> the merge button is locked.</li>
+        <li><b>Open a pull request</b> from branch <code>try-first-seen</code> into <code>main</code>. It adds <code>"f0-errors": "3.1.0"</code>, a package that sends your machine's details out at install time; nothing in it installs the package. Within about a minute the First Seen check fails and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. On free Bitbucket the pull request still says it is ready to merge: only Premium (the free trial is enough) can make the check required, and with the branch restriction <i>Prevent a merge with unresolved merge checks</i> the merge button is locked.</li>
         <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
       </ol>
     </details>
@@ -185,7 +185,7 @@
     <input id="fs-ver" placeholder="version (latest)" style="width:9rem">
     <button type="submit">Check</button>
   </form>
-  <p style="font-size:.9em">Examples: <a href="#" data-n="f0-errors" data-v="3.1.0">f0-errors 3.1.0</a> (real malware) · <a href="#" data-n="left-pad" data-v="1.3.0">left-pad 1.3.0</a> (clean)</p>
+  <p style="font-size:.9em">Examples: <a href="#" data-n="f0-errors" data-v="3.1.0">f0-errors 3.1.0</a> (sends host details at install) · <a href="#" data-n="left-pad" data-v="1.3.0">left-pad 1.3.0</a> (clean)</p>
   <div id="fs-out" aria-live="polite"></div>
 </section>
 <script>
