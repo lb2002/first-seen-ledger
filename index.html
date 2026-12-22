@@ -233,7 +233,7 @@ const leadFmt = x => x < 0 ? 'none' : x === 0 ? '~0' : x < 60 ? x + ' min' : (x 
   </div>
 
   <h2>Open finds (hashed until confirmed)</h2>
-  <p class="muted">These packages passed the ledger gate but have no public advisory yet. Each row is a salted hash; the name is revealed once OSV confirms it.</p>
+  <p class="muted">These packages passed the ledger gate but have no public advisory yet. Each row is a salted hash; the name is revealed once a public advisory or a Hugging Face takedown confirms it, or when we file a public OpenSSF report ourselves.</p>
   <div class="scroll"><table id="open"><thead><tr>
     <th>Flagged (UTC)</th><th>Category</th><th>Commitment</th><th>Timestamp proof</th>
   </tr></thead><tbody></tbody></table></div>
@@ -308,7 +308,7 @@ function hero() {
   cand.sort((a, b) => (fast(b) - fast(a)) || ((b.lead > 0 ? b.lead : 0) - (a.lead > 0 ? a.lead : 0)) || (!!b.uploaded_at - !!a.uploaded_at) || String(b.flagged_at).localeCompare(String(a.flagged_at)));
   const r = cand[0], up = r.uploaded_at ? Date.parse(r.uploaded_at) : null;
   const rel = t => up ? (s => s < 120 ? `${Math.round(s)} s after upload` : s < 7200 ? `${Math.round(s / 60)} min after upload` : `${(s / 3600).toFixed(1)} h after upload`)((Date.parse(t) - up) / 1000) : '';
-  const tm = t => new Date(t).toISOString().slice(11, 19);
+  const tm = t => new Date(t).toISOString().slice(5, 19).replace('T', ' '); // MM-DD HH:MM:SS UTC, so the order across midnight is clear
   const names = Object.keys(proofs[r.batch].tsa || {}).map(n => n === 'digicert' ? 'DigiCert' : n === 'sectigo' ? 'Sectigo' : n).join(' + ');
   const steps = [
     up && [`${tm(r.uploaded_at)}`, `uploaded to ${r.ecosystem} (registry time)`, ''],
