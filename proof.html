@@ -83,7 +83,7 @@ async function main() {
   if (!r) {
     const open = (feed.flags || []).find(f => f.commitment === key);
     $('title').textContent = open ? 'Open find (still hashed)' : 'Not found';
-    $('verdict').innerHTML = open ? `Flagged ${esc(fmt(open.at))} UTC and stamped in batch <code>${esc(open.batch || 'pending')}</code>. The package name is revealed only after OSV confirms the find.` : 'No revealed find with this id. <a href="./">See all finds</a>.';
+    $('verdict').innerHTML = open ? `Flagged ${esc(fmt(open.at))} UTC and stamped in batch <code>${esc(open.batch || 'pending')}</code>. The package name is revealed once a public advisory or a Hugging Face takedown confirms it, or when we file a public OpenSSF report ourselves.` : 'No revealed find with this id. <a href="./">See all finds</a>.';
     return;
   }
   document.title = `First Seen proof: ${r.ecosystem}:${r.name}@${r.version}`;

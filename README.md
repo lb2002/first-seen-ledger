@@ -1,7 +1,7 @@
 # First Seen ledger
 
 Public proof of *when* First Seen flagged a malicious package. Every flag is committed as a salted SHA-256 hash the
-moment it is raised; the package name is revealed only after OSV confirms the find.
+moment it is raised; the package name is revealed once a public advisory or a Hugging Face takedown confirms it, or when we file a public OpenSSF report ourselves.
 
 ## How to verify
 
