@@ -88,6 +88,12 @@
   #confirmed td:nth-child(4)::before { content: "Lead: "; color: var(--muted); }
   #confirmed td:nth-child(5)::before { content: "Advisory: "; color: var(--muted); }
 }
+  header { align-items:flex-start; }
+  .try1 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
+  .try1 .trylabel { font-weight:600; font-size:14px; }
+  .try1 .cli { margin-top:0; font-size:14px; border-color:var(--accent); }
+  .try1 .copy { padding:8px 12px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-weight:600; font-size:14px; cursor:pointer; }
+  @media (max-width: 600px) { .try1 { display:block; } .try1 .cli { margin:6px 0; } .try1 .copy { width:100%; } }
 </style>
 </head>
 <body>
@@ -98,9 +104,13 @@
       <h1>First Seen: malware flagged seconds after upload, with proof</h1>
       <p class="lead">First Seen checks every new release on npm, PyPI, crates.io, RubyGems, Open VSX and Hugging Face. Each flag is hashed and signed by DigiCert and Sectigo within about a minute, and later anchored in Bitcoin (blocks take hours), so nobody, including us, can backdate it. Names appear once OSV confirms or we file a public OpenSSF report.</p>
       <p class="headline" id="headline" hidden></p>
+      <div class="try1"><span class="trylabel">Try it in one command, no install:</span>
+        <div class="cli"><span id="npxcmd">npx first-seen npm:f0-errors@3.1.0</span> &nbsp;<span class="muted"># real malware: BLOCK with the cited code lines</span></div>
+        <button type="button" class="copy" id="copynpx">Copy</button></div>
       <div class="cta">
         <a class="primary" href="https://developer.atlassian.com/console/install/40876ed7-60aa-4523-b5e8-397bf15fd809?signature=AYABeFd4uvzpOtXTve5fFoKjddkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBlTijy%2F3EwsWVvsLwzrNB%2FgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLNYRnQAbD%2B%2Fx%2B2dMgIBEIA7rjzYxLRwcmCJE6eFL3qOlHuNSqeLeC9viHhV8SBnfeZzc3c7yAdY4Lcce6N5VIQaVOAZtYNTdVojkDcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH4hIOGsKIeHTp72TmTiJhzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMseqT96KXPI7vAPq7AgEQgDt2pVJFTtwbwW%2FnyRLnlKnWERaTiYJLhDvYoqDEn16Y6AGQwiEzRJbIKUngTuCIDlgr8vljDljGm3ao%2BQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc8G0CFmN%2FFvsXvdJeLigZkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAztFolamSoQEu3gWb4CARCAO3X3JSMnaMNMmfCsLy%2F4T0xlhsAYkkUa1KixJvKHXfontJsEWZSBJWMF26m0Q%2BZl9VqXpv2KXat4BOE6AgAAAAAMAAAQAAAAAAAAAAAAAAAAADwYonh5EUG6WZ3WUAvoKo3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJbEp6jWjgmp4GyxIgrASo1XRuEzSrGdW4ZJj1wOi1ChKnMR0w7I3lFiovO1sSEoxkVhZ%2BR4qul4%2FCTlS%2B1mDk2XRA%3D&product=jira">Install for Jira (+ Rovo, MCP)</a>
         <a class="primary" href="https://developer.atlassian.com/console/install/7ea712b8-3475-4b74-9913-e279b1eb5fa7?signature=AYABeHBif0DCp1fza4fkQRXEKsQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBhg4moM5vmYEz6Z%2F4Qo%2FJZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDI%2Bmd8X1LDNIhVmZvgIBEIA7bwqkB%2BHb7QeyXPP0GSi%2F2aAi54mTRNbniLN0VqKmdR7fNhWVj6qLE9dTBvOPsl4VXv3dZ7mutECCj6QAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFVjA%2F1MoMXYB9sTiCq7LknAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMKnx%2BQ%2B3CfOt3ekXqAgEQgDtx52OsN66C6lnAzOzLi%2BKQJVfqCoYO%2FTvLXOn9TuYv4wcpppofYrs6LrifIA5hVJHVUKi9fnQev0UCjgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdQBccczRCPHZFrW%2Bii5JvMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwrdYP7%2BjC4lL3YfUQCARCAO%2F1Cu4N2Cwf1Dq4FkjuE%2FH48LqlQ5KjskynjLlHpYnHLM3aWbeT4mh%2FDvWegbjftfHpS0UT3dlbaDg9pAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHzBftrdCoqRj5phcvaIvvD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI7mE8HDvAlzoZfgyRs98AinW4EYn3aMBKgjCzjw1ZWHh72t3vJeqZLVt%2BNAxFZr30tb5pJxDrv%2FncWHMr73W5C05M%3D&product=bitbucket">Install for Bitbucket (merge check)</a>
+        <a class="primary" href="https://bitbucket.org/first-seen/try-first-seen">Sample repo: fork it, open a PR</a>
         <a href="#try">Check a package</a>
         <a href="https://www.npmjs.com/package/first-seen">CLI on npm</a>
         <a href="verify.html?run">Verify all proofs (browser)</a>
@@ -108,10 +118,9 @@
       </div>
       <ol class="judge" aria-label="Try it in three steps">
         <li><b>Install</b> both apps with the buttons above. In Bitbucket (a team workspace), open <i>Workspace settings → Custom merge checks</i> and, next to First Seen for Bitbucket, choose <i>Add check → First Seen dependency check</i>. That covers every repository.</li>
-        <li><b>Open a pull request</b> that adds real malware, e.g. <code>"f0-errors": "3.1.0"</code> in <code>package.json</code>. First Seen fails the merge check and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. (Locking the merge button needs Bitbucket Premium's required checks; the free Premium trial is enough. Also add the branch restriction <i>Prevent a merge with unresolved merge checks</i>.)</li>
+        <li><b>Open a pull request</b> with real malware: fork our sample repository <a href="https://bitbucket.org/first-seen/try-first-seen">first-seen/try-first-seen</a> into your workspace and open a pull request from its branch <code>try-first-seen</code> into <code>main</code> (it adds <code>"f0-errors": "3.1.0"</code>; nothing in it installs the package). First Seen fails the merge check and comments with the cited malicious code lines; Jira shows the finding and can open a ticket. (Locking the merge button needs Bitbucket Premium's required checks; the free Premium trial is enough. Also add the branch restriction <i>Prevent a merge with unresolved merge checks</i>.)</li>
         <li><b>Check our timing claims yourself:</b> <a href="verify.html?run">verify.html</a> re-checks every signature, Bitcoin block and OSV time in your browser.</li>
       </ol>
-      <div class="cli">npx first-seen npm:f0-errors@3.1.0 &nbsp;<span class="muted"># real malware: BLOCK with the cited code lines</span></div>
     </div>
   </header>
 
@@ -517,6 +526,9 @@ async function fullCheck(eco, name, version) {
 }
 document.getElementById('pkg').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
 load().catch(e => { document.getElementById('confirmedLead').textContent = 'Could not load feed.json: ' + e.message; });
+</script>
+<script>
+document.getElementById('copynpx').addEventListener('click', e => { navigator.clipboard?.writeText(document.getElementById('npxcmd').textContent).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }).catch(() => {}); });
 </script>
 </body>
 </html>
