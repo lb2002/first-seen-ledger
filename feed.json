@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-23T01:28:22.085Z",
+ "updated": "2026-12-23T01:44:25.447Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 738361,
-  "judged": 28911,
-  "flagged": 186,
+  "scanned": 740265,
+  "judged": 28983,
+  "flagged": 188,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
@@ -14,10 +14,10 @@
   "confirmed": 140,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 144,
+   "flagged": 146,
    "confirmed": 108,
    "retracted": 1,
-   "open": 35,
+   "open": 37,
    "precisionDecided": 0.991
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-23": {
-    "checked": 10951,
+    "checked": 12855,
     "byEcosystem": {
-     "npm": 7872,
-     "pypi": 1083,
-     "huggingface": 831,
-     "crates": 1024,
-     "rubygems": 74,
-     "openvsx": 67
+     "npm": 9249,
+     "pypi": 1275,
+     "huggingface": 965,
+     "crates": 1210,
+     "rubygems": 78,
+     "openvsx": 78
     },
-    "judgedByAI": 294,
+    "judgedByAI": 366,
     "medianSecondsUploadToVerdict": 66,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 729361,
-   "metaScore2": 108173,
-   "strongStaticRule": 8975,
-   "registryFact": 602,
-   "judged": 28377,
-   "blockDecisionsBeforeGate": 1875,
+   "scanned": 731265,
+   "metaScore2": 108337,
+   "strongStaticRule": 9004,
+   "registryFact": 606,
+   "judged": 28449,
+   "blockDecisionsBeforeGate": 1877,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 246,
+   "ledger": 248,
    "confirmed": 140,
    "retracted": 205
   },
   "sealed": {
-   "open": 8470,
+   "open": 8499,
    "stamped": 8467,
-   "pending": 3,
+   "pending": 32,
    "confirmed": 71
   }
  },
@@ -604,6 +604,31 @@
    ],
    "commitment": "efccbf7b82f5f50212857dba5ae11f5864b85e55cd35766806f6b31d3377e586",
    "batch": "commitments/2026-12-23/012810.txt",
+   "reported": null
+  },
+  {
+   "id": "02a989f95b77b6e52b22df7891a1f05f0dd581cec04ceeb82843df0e46efd74c",
+   "at": "2026-12-23T01:41:19.562Z",
+   "category": "spam",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "92e03711a1f6343696e530f8fe43f780fd8db74b60ebe452e36b9b939517e81a",
+   "batch": "commitments/2026-12-23/014422.txt",
+   "reported": null
+  },
+  {
+   "id": "af578530c962e4f07a58fafd403f979d2d59f4386404aa0a2a207273db40bc4a",
+   "at": "2026-12-23T01:41:19.556Z",
+   "category": "exfiltration",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "commitment": "a2b49ad29b4e50122eac3188d207e7cfb207c288bea22fab85749aa003488186",
+   "batch": "commitments/2026-12-23/014422.txt",
    "reported": null
   }
  ],
