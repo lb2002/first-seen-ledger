@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-23T18:47:16.184Z",
+ "updated": "2026-12-23T19:52:41.852Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 880975,
-  "judged": 33293,
+  "scanned": 890269,
+  "judged": 33584,
   "flagged": 205,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 154,
+  "confirmed": 155,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 163,
-   "confirmed": 122,
+   "confirmed": 123,
    "retracted": 1,
-   "open": 40,
+   "open": 39,
    "precisionDecided": 0.992
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-23": {
-    "checked": 153565,
+    "checked": 162859,
     "byEcosystem": {
-     "npm": 115543,
-     "pypi": 13617,
-     "huggingface": 8252,
-     "crates": 14487,
-     "rubygems": 730,
-     "openvsx": 936
+     "npm": 122568,
+     "pypi": 14449,
+     "huggingface": 8603,
+     "crates": 15447,
+     "rubygems": 796,
+     "openvsx": 996
     },
-    "judgedByAI": 4676,
-    "medianSecondsUploadToVerdict": 128,
+    "judgedByAI": 4967,
+    "medianSecondsUploadToVerdict": 31,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 871975,
-   "metaScore2": 119754,
-   "strongStaticRule": 10556,
-   "registryFact": 687,
-   "judged": 32759,
-   "blockDecisionsBeforeGate": 1952,
+   "scanned": 881269,
+   "metaScore2": 120482,
+   "strongStaticRule": 10627,
+   "registryFact": 692,
+   "judged": 33050,
+   "blockDecisionsBeforeGate": 1957,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 265,
-   "confirmed": 154,
+   "confirmed": 155,
    "retracted": 205
   },
   "sealed": {
-   "open": 10239,
-   "stamped": 10202,
-   "pending": 37,
+   "open": 10318,
+   "stamped": 10295,
+   "pending": 23,
    "confirmed": 74
   }
  },
@@ -629,19 +629,6 @@
    ],
    "commitment": "a2b49ad29b4e50122eac3188d207e7cfb207c288bea22fab85749aa003488186",
    "batch": "commitments/2026-12-23/014422.txt",
-   "reported": null
-  },
-  {
-   "id": "beec4d55caeece0351241be0cdef00897f2cd45cb33aa0bdcea2770fb768c763",
-   "at": "2026-12-23T12:09:41.994Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "fc9e83f92b0e5572fe1dc065519b75d5fcc2953944a849f047499251187a9125",
-   "batch": "commitments/2026-12-23/121202.txt",
    "reported": null
   },
   {
@@ -3781,6 +3768,26 @@
    "batch": "commitments/2026-12-23/111724.txt",
    "salt": "cc31591d75ddf9bb176f533a2ca22e32",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-23T11:15:16.772Z\",\"package\":\"supunfernando-baileys\",\"verdict\":\"malicious\",\"version\":\"0.0.24\"}"
+  },
+  {
+   "ecosystem": "npm",
+   "name": "supunfernando-baileys",
+   "version": "0.0.26",
+   "uploaded_at": "2026-12-23T12:09:24.550Z",
+   "flagged_at": "2026-12-23T12:09:41.994Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22227"
+   ],
+   "earliest_public": "2026-12-22T11:18:15.000Z",
+   "lead_hours": -24.9,
+   "osv_public_at": "2026-12-22T11:18:15.000Z",
+   "lead_hours_public": -24.9,
+   "commitment": "fc9e83f92b0e5572fe1dc065519b75d5fcc2953944a849f047499251187a9125",
+   "batch": "commitments/2026-12-23/121202.txt",
+   "salt": "629ece8ab7074a949780914b01f5e89e",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-23T12:09:41.994Z\",\"package\":\"supunfernando-baileys\",\"verdict\":\"malicious\",\"version\":\"0.0.26\"}"
   }
  ],
  "sealed_revealed": [
