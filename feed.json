@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-23T20:57:25.279Z",
+ "updated": "2026-12-23T22:02:52.188Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 898711,
-  "judged": 33848,
+  "scanned": 906947,
+  "judged": 34119,
   "flagged": 205,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 155,
+  "confirmed": 157,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 163,
-   "confirmed": 123,
+   "confirmed": 125,
    "retracted": 1,
-   "open": 39,
+   "open": 37,
    "precisionDecided": 0.992
   },
   "medianLeadHoursPublic": 1.1,
-  "medianLeadHours": 0.7,
+  "medianLeadHours": 0.75,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-23": {
-    "checked": 171301,
+    "checked": 179537,
     "byEcosystem": {
-     "npm": 128223,
-     "pypi": 15260,
-     "huggingface": 9086,
-     "crates": 16841,
-     "rubygems": 849,
-     "openvsx": 1042
+     "npm": 133856,
+     "pypi": 15933,
+     "huggingface": 9982,
+     "crates": 17776,
+     "rubygems": 901,
+     "openvsx": 1089
     },
-    "judgedByAI": 5231,
-    "medianSecondsUploadToVerdict": 34,
+    "judgedByAI": 5502,
+    "medianSecondsUploadToVerdict": 33,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 889711,
-   "metaScore2": 121086,
-   "strongStaticRule": 10708,
-   "registryFact": 699,
-   "judged": 33314,
-   "blockDecisionsBeforeGate": 1961,
+   "scanned": 897947,
+   "metaScore2": 121827,
+   "strongStaticRule": 10785,
+   "registryFact": 705,
+   "judged": 33585,
+   "blockDecisionsBeforeGate": 1962,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 265,
-   "confirmed": 155,
+   "confirmed": 157,
    "retracted": 205
   },
   "sealed": {
-   "open": 10408,
-   "stamped": 10374,
-   "pending": 34,
+   "open": 10503,
+   "stamped": 10472,
+   "pending": 31,
    "confirmed": 74
   }
  },
@@ -629,32 +629,6 @@
    ],
    "commitment": "a2b49ad29b4e50122eac3188d207e7cfb207c288bea22fab85749aa003488186",
    "batch": "commitments/2026-12-23/014422.txt",
-   "reported": null
-  },
-  {
-   "id": "73286e85889201f8fb7a2aed904ab2d54a5f5468701aa7af6a5c096509167162",
-   "at": "2026-12-23T18:23:48.891Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "68f20ec35482078b269359251d3a7667a49d1e5cb1ded14461601836e9dbe9c5",
-   "batch": "commitments/2026-12-23/182516.txt",
-   "reported": null
-  },
-  {
-   "id": "d2b44589c3ba5096a15ee1ae000c25301fb6e553cf4fa8f449b53d3a5c789630",
-   "at": "2026-12-23T18:32:11.528Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "f5243a156d60d911a20415dfb3e23d17620c299856804049dd1cba0178e2040f",
-   "batch": "commitments/2026-12-23/183249.txt",
    "reported": null
   }
  ],
@@ -3788,6 +3762,46 @@
    "batch": "commitments/2026-12-23/121202.txt",
    "salt": "629ece8ab7074a949780914b01f5e89e",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-23T12:09:41.994Z\",\"package\":\"supunfernando-baileys\",\"verdict\":\"malicious\",\"version\":\"0.0.26\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "ClaudeEyes",
+   "version": "1.0.4",
+   "uploaded_at": "2026-12-23T18:23:41.821Z",
+   "flagged_at": "2026-12-23T18:23:48.891Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22305"
+   ],
+   "earliest_public": "2026-12-23T20:08:05.916Z",
+   "lead_hours": 1.7,
+   "osv_public_at": "2026-12-23T21:10:28.273Z",
+   "lead_hours_public": 2.8,
+   "commitment": "68f20ec35482078b269359251d3a7667a49d1e5cb1ded14461601836e9dbe9c5",
+   "batch": "commitments/2026-12-23/182516.txt",
+   "salt": "b53a86aaca97f9aa2f2de0a6aeb9dd30",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-23T18:23:48.891Z\",\"package\":\"ClaudeEyes\",\"verdict\":\"malicious\",\"version\":\"1.0.4\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "ClaudeEyes",
+   "version": "1.0.5",
+   "uploaded_at": "2026-12-23T18:31:50.467Z",
+   "flagged_at": "2026-12-23T18:32:11.528Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22305"
+   ],
+   "earliest_public": "2026-12-23T20:08:05.916Z",
+   "lead_hours": 1.6,
+   "osv_public_at": "2026-12-23T21:10:28.273Z",
+   "lead_hours_public": 2.6,
+   "commitment": "f5243a156d60d911a20415dfb3e23d17620c299856804049dd1cba0178e2040f",
+   "batch": "commitments/2026-12-23/183249.txt",
+   "salt": "89c547992e5f7c7143b1c986ea1811d8",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-23T18:32:11.528Z\",\"package\":\"ClaudeEyes\",\"verdict\":\"malicious\",\"version\":\"1.0.5\"}"
   }
  ],
  "sealed_revealed": [
