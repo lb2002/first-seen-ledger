@@ -1,10 +1,10 @@
 {
  "version": 1,
- "updated": "2026-12-23T07:06:39.739Z",
+ "updated": "2026-12-23T07:06:55.134Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 777623,
+  "scanned": 777669,
   "judged": 30359,
   "flagged": 192,
   "retracted": 205,
@@ -54,12 +54,12 @@
     "sample": 2000
    },
    "2026-12-23": {
-    "checked": 50213,
+    "checked": 50259,
     "byEcosystem": {
-     "npm": 36715,
-     "pypi": 4602,
+     "npm": 36754,
+     "pypi": 4604,
      "huggingface": 3452,
-     "crates": 4808,
+     "crates": 4813,
      "rubygems": 275,
      "openvsx": 361
     },
@@ -70,8 +70,8 @@
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 768623,
-   "metaScore2": 111598,
+   "scanned": 768669,
+   "metaScore2": 111601,
    "strongStaticRule": 9429,
    "registryFact": 626,
    "judged": 29825,
