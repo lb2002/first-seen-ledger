@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-24T11:19:39.844Z",
+ "updated": "2026-12-24T11:27:10.042Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 998353,
-  "judged": 37595,
+  "scanned": 999340,
+  "judged": 37623,
   "flagged": 224,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,27 +54,27 @@
     "sample": 2000
    },
    "2026-12-24": {
-    "checked": 77393,
+    "checked": 78380,
     "byEcosystem": {
-     "npm": 57224,
-     "pypi": 7281,
-     "huggingface": 3940,
-     "openvsx": 512,
-     "crates": 8036,
-     "rubygems": 400
+     "npm": 57972,
+     "pypi": 7404,
+     "huggingface": 3943,
+     "openvsx": 519,
+     "crates": 8140,
+     "rubygems": 402
     },
-    "judgedByAI": 2943,
+    "judgedByAI": 2971,
     "medianSecondsUploadToVerdict": 30,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 989353,
-   "metaScore2": 129677,
-   "strongStaticRule": 11805,
+   "scanned": 990340,
+   "metaScore2": 129744,
+   "strongStaticRule": 11813,
    "registryFact": 761,
-   "judged": 37061,
+   "judged": 37089,
    "blockDecisionsBeforeGate": 2024,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 284,
@@ -82,10 +82,10 @@
    "retracted": 205
   },
   "sealed": {
-   "open": 11749,
-   "stamped": 11726,
-   "pending": 23,
-   "confirmed": 74
+   "open": 11754,
+   "stamped": 11746,
+   "pending": 8,
+   "confirmed": 77
   }
  },
  "flags": [
@@ -5489,6 +5489,66 @@
    "batch": "commitments/2026-12-20/sealed-143512.txt",
    "salt": "ed46ffbe7e67de78ed91e5265309ad55",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-20T14:27:25.119Z\",\"package\":\"plogme\",\"verdict\":\"watch:benign\",\"version\":\"2.2.28\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "rubygems",
+   "name": "newrelic_nsq_plugin",
+   "version": "9.9.9",
+   "recorded_at": "2026-12-24T10:13:21.871Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22314"
+   ],
+   "earliest_public": "2026-12-24T10:23:48.000Z",
+   "osv_public_at": "2026-12-24T10:38:09.591Z",
+   "commitment": "2d0b8daa50803b966843a51727329c6754ea2a8591f036c54eb49406479fdce9",
+   "batch": "commitments/2026-12-24/sealed-102143.txt",
+   "salt": "7c75c4077891c2637c3fc96f0f524abc",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:13:21.871Z\",\"package\":\"newrelic_nsq_plugin\",\"verdict\":\"watch:malicious\",\"version\":\"9.9.9\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "rubygems",
+   "name": "awsma_rails",
+   "version": "9.9.9",
+   "recorded_at": "2026-12-24T10:13:21.871Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22312"
+   ],
+   "earliest_public": "2026-12-24T10:23:35.000Z",
+   "osv_public_at": "2026-12-24T10:38:09.354Z",
+   "commitment": "ebc08e7b9a43700f620323f21c199dd6112525cb0e38bd3e3bd519e6dcc99528",
+   "batch": "commitments/2026-12-24/sealed-102143.txt",
+   "salt": "fed6b4511aef4d4a4214fb198430c094",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:13:21.871Z\",\"package\":\"awsma_rails\",\"verdict\":\"watch:malicious\",\"version\":\"9.9.9\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "rubygems",
+   "name": "chemtrails",
+   "version": "9.9.9",
+   "recorded_at": "2026-12-24T10:07:10.458Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22313"
+   ],
+   "earliest_public": "2026-12-24T10:23:59.000Z",
+   "osv_public_at": "2026-12-24T10:38:09.659Z",
+   "commitment": "b7057295e48c7916749045d6d39c8d307ad0c6352438e291494e479a2c335fd2",
+   "batch": "commitments/2026-12-24/sealed-102143.txt",
+   "salt": "38f76f330a05202d9bbd7ae5e50bd69a",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:07:10.458Z\",\"package\":\"chemtrails\",\"verdict\":\"watch:malicious\",\"version\":\"9.9.9\"}"
   }
  ]
 }
