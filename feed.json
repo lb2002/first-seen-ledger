@@ -1,26 +1,26 @@
 {
  "version": 1,
- "updated": "2026-12-24T13:49:15.294Z",
+ "updated": "2026-12-24T14:51:29.382Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1019301,
-  "judged": 38194,
+  "scanned": 1028438,
+  "judged": 38417,
   "flagged": 228,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 171,
+  "confirmed": 176,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 186,
-   "confirmed": 139,
+   "confirmed": 144,
    "retracted": 1,
-   "open": 46,
+   "open": 41,
    "precisionDecided": 0.993
   },
-  "medianLeadHoursPublic": 1.05,
+  "medianLeadHoursPublic": 1,
   "medianLeadHours": 0.7,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-24": {
-    "checked": 98341,
+    "checked": 107478,
     "byEcosystem": {
-     "npm": 73083,
-     "pypi": 9170,
-     "huggingface": 4912,
-     "openvsx": 611,
-     "crates": 10071,
-     "rubygems": 494
+     "npm": 80094,
+     "pypi": 9956,
+     "huggingface": 5326,
+     "openvsx": 649,
+     "crates": 10927,
+     "rubygems": 526
     },
-    "judgedByAI": 3542,
-    "medianSecondsUploadToVerdict": 49,
+    "judgedByAI": 3765,
+    "medianSecondsUploadToVerdict": 63,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1010301,
-   "metaScore2": 131277,
-   "strongStaticRule": 12034,
-   "registryFact": 777,
-   "judged": 37660,
-   "blockDecisionsBeforeGate": 2047,
+   "scanned": 1019438,
+   "metaScore2": 132153,
+   "strongStaticRule": 12116,
+   "registryFact": 782,
+   "judged": 37883,
+   "blockDecisionsBeforeGate": 2052,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 288,
-   "confirmed": 171,
+   "confirmed": 176,
    "retracted": 205
   },
   "sealed": {
-   "open": 11994,
-   "stamped": 11986,
-   "pending": 8,
-   "confirmed": 77
+   "open": 12073,
+   "stamped": 12039,
+   "pending": 34,
+   "confirmed": 81
   }
  },
  "flags": [
@@ -653,71 +653,6 @@
    ],
    "commitment": "0754179bc5b4821139b2b8c194310f8222d090efc515a31c7478908eab30ca35",
    "batch": "commitments/2026-12-24/082827.txt",
-   "reported": null
-  },
-  {
-   "id": "4b7279cab14634ef5c53440d747e988a21afbf151da2887024cd96f7cee7f6be",
-   "at": "2026-12-24T10:26:06.736Z",
-   "category": "dep_confusion_probe",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "61c98709b7fafb373c9637530813550d7db1de33c6bf3c2e626d0fe6ecfd2d7e",
-   "batch": "commitments/2026-12-24/102755.txt",
-   "reported": null
-  },
-  {
-   "id": "5e2cff9a55b099711435831d96199977374f97b8f39a8f882324e9527d135c92",
-   "at": "2026-12-24T10:26:06.735Z",
-   "category": "dep_confusion_probe",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "f2f3452e041e5d91bd6889f1070bfbaeac16012162518f2d99671f9ba6d9df10",
-   "batch": "commitments/2026-12-24/102755.txt",
-   "reported": null
-  },
-  {
-   "id": "5beaf1dde075d7e4b2ec5d007f4276ea3231dd99c201a962cf97d46b60377e9c",
-   "at": "2026-12-24T10:26:06.735Z",
-   "category": "dep_confusion_probe",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4e9b0e6935f871d036d3518c9a496d2baad65140b8f88c7e81503d6cd8d5cf3d",
-   "batch": "commitments/2026-12-24/102928.txt",
-   "reported": null
-  },
-  {
-   "id": "b27088e8f1cab172ed462398a4a0c953ddfebcdb88f5a89b3763ed37bf934645",
-   "at": "2026-12-24T10:28:09.317Z",
-   "category": "dep_confusion_probe",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4d80dbcae37faf37c226eba0ac42dedae287906811953e61693e18b9aea8bd86",
-   "batch": "commitments/2026-12-24/103051.txt",
-   "reported": null
-  },
-  {
-   "id": "20cb0268faaa7046cf270d91409177b744c686ff1282d593ff780322eef4ec39",
-   "at": "2026-12-24T10:28:09.317Z",
-   "category": "dep_confusion_probe",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "ce37207a52082bb69192eadd904900d511a28d507eb28c6cc1d61c14ed264b81",
-   "batch": "commitments/2026-12-24/103221.txt",
    "reported": null
   },
   {
@@ -3977,6 +3912,106 @@
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:21:24.808Z\",\"package\":\"tg-flash-cloud-94\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
   },
   {
+   "ecosystem": "rubygems",
+   "name": "chemtrails",
+   "version": "9.9.11",
+   "uploaded_at": "2026-12-24T10:24:05.482Z",
+   "flagged_at": "2026-12-24T10:26:06.736Z",
+   "reported": null,
+   "category": "dep_confusion_probe",
+   "osv_ids": [
+    "MAL-2026-22313"
+   ],
+   "earliest_public": "2026-12-24T10:23:59.000Z",
+   "lead_hours": 0,
+   "osv_public_at": "2026-12-24T10:23:59.000Z",
+   "lead_hours_public": 0,
+   "commitment": "61c98709b7fafb373c9637530813550d7db1de33c6bf3c2e626d0fe6ecfd2d7e",
+   "batch": "commitments/2026-12-24/102755.txt",
+   "salt": "8bcb9ae3fd8318ed3f3d9963b3a169e9",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:26:06.736Z\",\"package\":\"chemtrails\",\"verdict\":\"malicious\",\"version\":\"9.9.11\"}"
+  },
+  {
+   "ecosystem": "rubygems",
+   "name": "newrelic_nsq_plugin",
+   "version": "9.9.11",
+   "uploaded_at": "2026-12-24T10:24:11.248Z",
+   "flagged_at": "2026-12-24T10:26:06.735Z",
+   "reported": null,
+   "category": "dep_confusion_probe",
+   "osv_ids": [
+    "MAL-2026-22314"
+   ],
+   "earliest_public": "2026-12-24T10:23:48.000Z",
+   "lead_hours": 0,
+   "osv_public_at": "2026-12-24T10:23:48.000Z",
+   "lead_hours_public": 0,
+   "commitment": "f2f3452e041e5d91bd6889f1070bfbaeac16012162518f2d99671f9ba6d9df10",
+   "batch": "commitments/2026-12-24/102755.txt",
+   "salt": "0e3b66c8296042771a62b1fe665a5363",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:26:06.735Z\",\"package\":\"newrelic_nsq_plugin\",\"verdict\":\"malicious\",\"version\":\"9.9.11\"}"
+  },
+  {
+   "ecosystem": "rubygems",
+   "name": "awsma_rails",
+   "version": "9.9.11",
+   "uploaded_at": "2026-12-24T10:24:09.961Z",
+   "flagged_at": "2026-12-24T10:26:06.735Z",
+   "reported": null,
+   "category": "dep_confusion_probe",
+   "osv_ids": [
+    "MAL-2026-22312"
+   ],
+   "earliest_public": "2026-12-24T10:23:35.000Z",
+   "lead_hours": 0,
+   "osv_public_at": "2026-12-24T10:23:35.000Z",
+   "lead_hours_public": 0,
+   "commitment": "4e9b0e6935f871d036d3518c9a496d2baad65140b8f88c7e81503d6cd8d5cf3d",
+   "batch": "commitments/2026-12-24/102928.txt",
+   "salt": "0f12d3d92922d17135534ac14450c98d",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:26:06.735Z\",\"package\":\"awsma_rails\",\"verdict\":\"malicious\",\"version\":\"9.9.11\"}"
+  },
+  {
+   "ecosystem": "rubygems",
+   "name": "awsma_rails",
+   "version": "9.9.12",
+   "uploaded_at": "2026-12-24T10:27:03.219Z",
+   "flagged_at": "2026-12-24T10:28:09.317Z",
+   "reported": null,
+   "category": "dep_confusion_probe",
+   "osv_ids": [
+    "MAL-2026-22312"
+   ],
+   "earliest_public": "2026-12-24T10:23:35.000Z",
+   "lead_hours": -0.1,
+   "osv_public_at": "2026-12-24T10:23:35.000Z",
+   "lead_hours_public": -0.1,
+   "commitment": "4d80dbcae37faf37c226eba0ac42dedae287906811953e61693e18b9aea8bd86",
+   "batch": "commitments/2026-12-24/103051.txt",
+   "salt": "e32f108d8d1555e7deb6e813feadb1d1",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:28:09.317Z\",\"package\":\"awsma_rails\",\"verdict\":\"malicious\",\"version\":\"9.9.12\"}"
+  },
+  {
+   "ecosystem": "rubygems",
+   "name": "newrelic_nsq_plugin",
+   "version": "9.9.12",
+   "uploaded_at": "2026-12-24T10:27:04.423Z",
+   "flagged_at": "2026-12-24T10:28:09.317Z",
+   "reported": null,
+   "category": "dep_confusion_probe",
+   "osv_ids": [
+    "MAL-2026-22314"
+   ],
+   "earliest_public": "2026-12-24T10:23:48.000Z",
+   "lead_hours": -0.1,
+   "osv_public_at": "2026-12-24T10:23:48.000Z",
+   "lead_hours_public": -0.1,
+   "commitment": "ce37207a52082bb69192eadd904900d511a28d507eb28c6cc1d61c14ed264b81",
+   "batch": "commitments/2026-12-24/103221.txt",
+   "salt": "94c0f0b86d1cc1545f654e4266a9a3ca",
+   "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:28:09.317Z\",\"package\":\"newrelic_nsq_plugin\",\"verdict\":\"malicious\",\"version\":\"9.9.12\"}"
+  },
+  {
    "ecosystem": "pypi",
    "name": "tg-flash-cloud-96",
    "version": "0.1.0",
@@ -5691,6 +5726,84 @@
    "batch": "commitments/2026-12-24/sealed-102143.txt",
    "salt": "38f76f330a05202d9bbd7ae5e50bd69a",
    "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-24T10:07:10.458Z\",\"package\":\"chemtrails\",\"verdict\":\"watch:malicious\",\"version\":\"9.9.9\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "oa-skill",
+   "version": "10.1.0",
+   "recorded_at": "2026-12-24T13:44:12.551Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22330"
+   ],
+   "earliest_public": "2026-12-24T14:23:47.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.325Z",
+   "commitment": "12e27cc4468744b3328c79fdec950073533d76bd538d49aeb964c6f990b2e1d8",
+   "batch": "commitments/2026-12-24/sealed-134537.txt",
+   "salt": "18c72a07449cd70f7366ab62bd1a12c7",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T13:44:12.551Z\",\"package\":\"oa-skill\",\"verdict\":\"watch:malicious\",\"version\":\"10.1.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "mtsso-identity-skills-official",
+   "version": "10.1.0",
+   "recorded_at": "2026-12-24T13:44:30.798Z",
+   "verdict": "suspicious",
+   "basis": [],
+   "osv_ids": [
+    "MAL-2026-22326"
+   ],
+   "earliest_public": "2026-12-24T14:23:30.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.130Z",
+   "commitment": "a1ae4638ee48a0143884ace954bf42b328f793edb0bca1eadab9db660b19ab63",
+   "batch": "commitments/2026-12-24/sealed-134537.txt",
+   "salt": "31244c9c84ffdf83904fab5ec967ff0f",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T13:44:30.798Z\",\"package\":\"mtsso-identity-skills-official\",\"verdict\":\"watch:suspicious\",\"version\":\"10.1.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "mtsso-skills-official",
+   "version": "10.1.0",
+   "recorded_at": "2026-12-24T13:44:38.173Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22328"
+   ],
+   "earliest_public": "2026-12-24T14:23:39.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.219Z",
+   "commitment": "f6a53a3406b4b7448e0ead77a5b6ff504a3063ac8807ca03a3a12d6cd480fc82",
+   "batch": "commitments/2026-12-24/sealed-140616.txt",
+   "salt": "da4f903f6a179811ed9073cca6776111",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T13:44:38.173Z\",\"package\":\"mtsso-skills-official\",\"verdict\":\"watch:malicious\",\"version\":\"10.1.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "mtsso-introspect-token",
+   "version": "10.1.0",
+   "recorded_at": "2026-12-24T13:45:19.924Z",
+   "verdict": "suspicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22327"
+   ],
+   "earliest_public": "2026-12-24T14:23:13.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.055Z",
+   "commitment": "621089ee254100cd87f4de3a4e35e2478cb236c3a8f916e1f71fe4bbea508815",
+   "batch": "commitments/2026-12-24/sealed-140616.txt",
+   "salt": "869adc2c2fae50b02574926530b0c1a6",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T13:45:19.924Z\",\"package\":\"mtsso-introspect-token\",\"verdict\":\"watch:suspicious\",\"version\":\"10.1.0\"}"
   }
  ]
 }
