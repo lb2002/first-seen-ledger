@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-24T11:59:01.126Z",
+ "updated": "2026-12-24T12:33:56.502Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1003812,
-  "judged": 37746,
+  "scanned": 1008360,
+  "judged": 37894,
   "flagged": 226,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 158,
+  "confirmed": 170,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 184,
-   "confirmed": 126,
+   "confirmed": 138,
    "retracted": 1,
-   "open": 57,
-   "precisionDecided": 0.992
+   "open": 45,
+   "precisionDecided": 0.993
   },
   "medianLeadHoursPublic": 1.1,
-  "medianLeadHours": 0.8,
+  "medianLeadHours": 0.7,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-24": {
-    "checked": 82852,
+    "checked": 87400,
     "byEcosystem": {
-     "npm": 61437,
-     "pypi": 7808,
-     "huggingface": 4086,
-     "openvsx": 533,
-     "crates": 8555,
-     "rubygems": 433
+     "npm": 65026,
+     "pypi": 8274,
+     "huggingface": 4154,
+     "openvsx": 553,
+     "crates": 8942,
+     "rubygems": 451
     },
-    "judgedByAI": 3094,
-    "medianSecondsUploadToVerdict": 38,
+    "judgedByAI": 3242,
+    "medianSecondsUploadToVerdict": 28,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 994812,
-   "metaScore2": 130096,
-   "strongStaticRule": 11867,
-   "registryFact": 766,
-   "judged": 37212,
-   "blockDecisionsBeforeGate": 2028,
+   "scanned": 999360,
+   "metaScore2": 130384,
+   "strongStaticRule": 11924,
+   "registryFact": 770,
+   "judged": 37360,
+   "blockDecisionsBeforeGate": 2039,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 286,
-   "confirmed": 158,
+   "confirmed": 170,
    "retracted": 205
   },
   "sealed": {
-   "open": 11810,
-   "stamped": 11779,
-   "pending": 31,
+   "open": 11876,
+   "stamped": 11854,
+   "pending": 22,
    "confirmed": 77
   }
  },
@@ -656,32 +656,6 @@
    "reported": null
   },
   {
-   "id": "1811554d5adb92bd960e5830e44cda680c028a15a3c3fac62552051407ff57ec",
-   "at": "2026-12-24T10:18:52.563Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "681a59edc6385936857cb34cb5aa1cb291c3c229c46a77dd6f5e80041709f008",
-   "batch": "commitments/2026-12-24/102256.txt",
-   "reported": null
-  },
-  {
-   "id": "d15e1fb6726074d8fe4e6a042d51d3dcbaceb22f917f7bfa5123eaf5e7c53128",
-   "at": "2026-12-24T10:21:24.808Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "302bd01c8545b3b5683bb601322d3db6a9e241e875044cdfa732f840e6cb5e63",
-   "batch": "commitments/2026-12-24/102426.txt",
-   "reported": null
-  },
-  {
    "id": "4b7279cab14634ef5c53440d747e988a21afbf151da2887024cd96f7cee7f6be",
    "at": "2026-12-24T10:26:06.736Z",
    "category": "dep_confusion_probe",
@@ -744,135 +718,6 @@
    ],
    "commitment": "ce37207a52082bb69192eadd904900d511a28d507eb28c6cc1d61c14ed264b81",
    "batch": "commitments/2026-12-24/103221.txt",
-   "reported": null
-  },
-  {
-   "id": "a1124b0fb78680dadf29b29ef1d820c049d724d3fb988574952f497ad855dbab",
-   "at": "2026-12-24T10:29:38.522Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "0b736b4e389372e84711c5026d34d922c1ccc766ee229c9dbafcf0801db7599b",
-   "batch": "commitments/2026-12-24/103333.txt",
-   "reported": null
-  },
-  {
-   "id": "f96f696e705e7ffb20aca40fbe813255163081ace72c21eb727d429f68cfa3c2",
-   "at": "2026-12-24T10:32:36.945Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "09a2040bfc068c2dad23ed28e1bc823c57e284b47c07c843d83a049129dcb83b",
-   "batch": "commitments/2026-12-24/103555.txt",
-   "reported": null
-  },
-  {
-   "id": "80cfcef5d2040722654e72c6a24c55ffec32abbf8c68110a0a05ff10bf1577c3",
-   "at": "2026-12-24T10:41:52.648Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "23b90e4e5662eef766904d1ef03eca61029fac11d55f10a8db2c1c88c3780968",
-   "batch": "commitments/2026-12-24/104418.txt",
-   "reported": null
-  },
-  {
-   "id": "7fff01469c2984704fc605e31a773463d00fd1fbcc8419705aa1f5afcdef6259",
-   "at": "2026-12-24T10:44:01.344Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "d8c3e9b7e7ef140a7f068954e4e8ac0146fe5cfd7745d62809fef264f828d29b",
-   "batch": "commitments/2026-12-24/104620.txt",
-   "reported": null
-  },
-  {
-   "id": "a3cd1702146503560bb59604f281f01e257abe027ac498ae82b364ec94e40db6",
-   "at": "2026-12-24T10:52:26.632Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "63ccbf86d9a01a5f8ad52cfc058cba1c36712983700676676fd2282eb96bdbc1",
-   "batch": "commitments/2026-12-24/105428.txt",
-   "reported": null
-  },
-  {
-   "id": "9c99ea29fb3bf8ba07e235432b6fb2bb32b1ce4fdb9d0c99ef4c5ede44d5eb74",
-   "at": "2026-12-24T10:54:59.966Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "533bb82a5b7787503ecfcdaa41e146a260bf3b5c6a1289ec3e3113a493d1554f",
-   "batch": "commitments/2026-12-24/105731.txt",
-   "reported": null
-  },
-  {
-   "id": "44e545f9b32addeb524bb07e801fd765bfb7a90bacb90c33ad941b1a32005d3c",
-   "at": "2026-12-24T11:08:53.477Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "cf186d8a12a12c4a2bd963ce4785beb76836413ad101cf8fab10723181f4c9e8",
-   "batch": "commitments/2026-12-24/111006.txt",
-   "reported": null
-  },
-  {
-   "id": "ec1ee7517f2bfa4d10fde15a67ccf75da69006f5fc8cf0de42641c2f717f5eca",
-   "at": "2026-12-24T11:14:39.780Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "3f638309c676a2fc84fd534061983ae40c8b925cbb35c24589be9b9415d5b8a1",
-   "batch": "commitments/2026-12-24/111630.txt",
-   "reported": null
-  },
-  {
-   "id": "a12118c1a34a0650e1184a5d2781be76bf124ba0fc9e6e3eb1425039a49688fc",
-   "at": "2026-12-24T11:18:10.962Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4479690a6a8e22cb99aaea8d39fbd8c46ceb7c1ef58b4339bd4e9fb2e60a6538",
-   "batch": "commitments/2026-12-24/111937.txt",
-   "reported": null
-  },
-  {
-   "id": "b16f5c469899d57110d719f89d66dd607d49957d2a605b12479fab3128ff4d4f",
-   "at": "2026-12-24T11:32:17.497Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4776373ad17206de0a59b17819a3d4e4173e4633be49c9d0395f0725adadf0cc",
-   "batch": "commitments/2026-12-24/113348.txt",
    "reported": null
   },
   {
@@ -4078,6 +3923,246 @@
    "batch": "commitments/2026-12-24/003147.txt",
    "salt": "e9bf48a78d74de7f7bfafb7a55597d10",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T00:30:45.178Z\",\"package\":\"@invulnerabile/baileys\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-cyber-sync-2",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T10:18:22.823Z",
+   "flagged_at": "2026-12-24T10:18:52.563Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22315"
+   ],
+   "earliest_public": "2026-12-24T11:20:58.983Z",
+   "lead_hours": 1,
+   "osv_public_at": "2026-12-24T11:36:59.881Z",
+   "lead_hours_public": 1.3,
+   "commitment": "681a59edc6385936857cb34cb5aa1cb291c3c229c46a77dd6f5e80041709f008",
+   "batch": "commitments/2026-12-24/102256.txt",
+   "salt": "9904374c596143a7f1e48a44a2a04ed5",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:18:52.563Z\",\"package\":\"tg-cyber-sync-2\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-94",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T10:21:04.879Z",
+   "flagged_at": "2026-12-24T10:21:24.808Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22319"
+   ],
+   "earliest_public": "2026-12-24T11:20:55.715Z",
+   "lead_hours": 1,
+   "osv_public_at": "2026-12-24T11:36:59.889Z",
+   "lead_hours_public": 1.3,
+   "commitment": "302bd01c8545b3b5683bb601322d3db6a9e241e875044cdfa732f840e6cb5e63",
+   "batch": "commitments/2026-12-24/102426.txt",
+   "salt": "6d43bac907d06fce69badcca5699bb39",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:21:24.808Z\",\"package\":\"tg-flash-cloud-94\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-96",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T10:29:31.418Z",
+   "flagged_at": "2026-12-24T10:29:38.522Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22320"
+   ],
+   "earliest_public": "2026-12-24T11:20:57.361Z",
+   "lead_hours": 0.9,
+   "osv_public_at": "2026-12-24T11:36:59.890Z",
+   "lead_hours_public": 1.1,
+   "commitment": "0b736b4e389372e84711c5026d34d922c1ccc766ee229c9dbafcf0801db7599b",
+   "batch": "commitments/2026-12-24/103333.txt",
+   "salt": "44219ad8a5a1e004a1fd87733d9f7424",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:29:38.522Z\",\"package\":\"tg-flash-cloud-96\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-97",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T10:32:31.661Z",
+   "flagged_at": "2026-12-24T10:32:36.945Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22321"
+   ],
+   "earliest_public": "2026-12-24T11:20:52.947Z",
+   "lead_hours": 0.8,
+   "osv_public_at": "2026-12-24T11:36:59.890Z",
+   "lead_hours_public": 1.1,
+   "commitment": "09a2040bfc068c2dad23ed28e1bc823c57e284b47c07c843d83a049129dcb83b",
+   "batch": "commitments/2026-12-24/103555.txt",
+   "salt": "50359efa6390f9cc61478a22cd396c3b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:32:36.945Z\",\"package\":\"tg-flash-cloud-97\",\"verdict\":\"suspicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-97",
+   "version": "0.1.1",
+   "uploaded_at": "2026-12-24T10:41:38.592Z",
+   "flagged_at": "2026-12-24T10:41:52.648Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22321"
+   ],
+   "earliest_public": "2026-12-24T11:20:52.947Z",
+   "lead_hours": 0.7,
+   "osv_public_at": "2026-12-24T11:36:59.890Z",
+   "lead_hours_public": 0.9,
+   "commitment": "23b90e4e5662eef766904d1ef03eca61029fac11d55f10a8db2c1c88c3780968",
+   "batch": "commitments/2026-12-24/104418.txt",
+   "salt": "38ab2a49f6bfee9634b9eaca0972f08f",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:41:52.648Z\",\"package\":\"tg-flash-cloud-97\",\"verdict\":\"suspicious\",\"version\":\"0.1.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-94",
+   "version": "0.1.1",
+   "uploaded_at": "2026-12-24T10:43:51.174Z",
+   "flagged_at": "2026-12-24T10:44:01.344Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22319"
+   ],
+   "earliest_public": "2026-12-24T11:20:55.715Z",
+   "lead_hours": 0.6,
+   "osv_public_at": "2026-12-24T11:36:59.889Z",
+   "lead_hours_public": 0.9,
+   "commitment": "d8c3e9b7e7ef140a7f068954e4e8ac0146fe5cfd7745d62809fef264f828d29b",
+   "batch": "commitments/2026-12-24/104620.txt",
+   "salt": "43a791d513b47a3a90620f2f65928098",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:44:01.344Z\",\"package\":\"tg-flash-cloud-94\",\"verdict\":\"suspicious\",\"version\":\"0.1.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-99",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T10:52:21.347Z",
+   "flagged_at": "2026-12-24T10:52:26.632Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22322"
+   ],
+   "earliest_public": "2026-12-24T11:16:36.953Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-24T11:36:59.891Z",
+   "lead_hours_public": 0.7,
+   "commitment": "63ccbf86d9a01a5f8ad52cfc058cba1c36712983700676676fd2282eb96bdbc1",
+   "batch": "commitments/2026-12-24/105428.txt",
+   "salt": "2915e919a5d49f2bfe0f2fabd9489f5e",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:52:26.632Z\",\"package\":\"tg-flash-cloud-99\",\"verdict\":\"suspicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-99",
+   "version": "0.1.1",
+   "uploaded_at": "2026-12-24T10:54:48.661Z",
+   "flagged_at": "2026-12-24T10:54:59.966Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22322"
+   ],
+   "earliest_public": "2026-12-24T11:16:36.953Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-24T11:36:59.891Z",
+   "lead_hours_public": 0.7,
+   "commitment": "533bb82a5b7787503ecfcdaa41e146a260bf3b5c6a1289ec3e3113a493d1554f",
+   "batch": "commitments/2026-12-24/105731.txt",
+   "salt": "6c896c51c36b85207191f2bc8cbc9862",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T10:54:59.966Z\",\"package\":\"tg-flash-cloud-99\",\"verdict\":\"suspicious\",\"version\":\"0.1.1\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-100",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T11:08:31.396Z",
+   "flagged_at": "2026-12-24T11:08:53.477Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22316"
+   ],
+   "earliest_public": "2026-12-24T11:20:51.119Z",
+   "lead_hours": 0.2,
+   "osv_public_at": "2026-12-24T11:36:59.887Z",
+   "lead_hours_public": 0.5,
+   "commitment": "cf186d8a12a12c4a2bd963ce4785beb76836413ad101cf8fab10723181f4c9e8",
+   "batch": "commitments/2026-12-24/111006.txt",
+   "salt": "608a5c6e5e980841e5b8157869c4a07a",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T11:08:53.477Z\",\"package\":\"tg-flash-cloud-100\",\"verdict\":\"suspicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-101",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T11:14:22.415Z",
+   "flagged_at": "2026-12-24T11:14:39.780Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22317"
+   ],
+   "earliest_public": "2026-12-24T11:20:48.030Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-24T11:36:59.888Z",
+   "lead_hours_public": 0.4,
+   "commitment": "3f638309c676a2fc84fd534061983ae40c8b925cbb35c24589be9b9415d5b8a1",
+   "batch": "commitments/2026-12-24/111630.txt",
+   "salt": "70cc117589586814f58a15cbf1d38d46",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T11:14:39.780Z\",\"package\":\"tg-flash-cloud-101\",\"verdict\":\"suspicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-102",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T11:17:56.534Z",
+   "flagged_at": "2026-12-24T11:18:10.962Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22318"
+   ],
+   "earliest_public": "2026-12-24T11:23:03.337Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-24T11:36:59.889Z",
+   "lead_hours_public": 0.3,
+   "commitment": "4479690a6a8e22cb99aaea8d39fbd8c46ceb7c1ef58b4339bd4e9fb2e60a6538",
+   "batch": "commitments/2026-12-24/111937.txt",
+   "salt": "c8367bf11c555d4fd5e2042bdb622f7b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T11:18:10.962Z\",\"package\":\"tg-flash-cloud-102\",\"verdict\":\"suspicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "tg-flash-cloud-104",
+   "version": "0.1.0",
+   "uploaded_at": "2026-12-24T11:32:00.129Z",
+   "flagged_at": "2026-12-24T11:32:17.497Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22323"
+   ],
+   "earliest_public": "2026-12-24T11:38:10.124Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-24T12:15:58.361Z",
+   "lead_hours_public": 0.7,
+   "commitment": "4776373ad17206de0a59b17819a3d4e4173e4633be49c9d0395f0725adadf0cc",
+   "batch": "commitments/2026-12-24/113348.txt",
+   "salt": "0dd9a9bf973dbd003520d56616d4377b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T11:32:17.497Z\",\"package\":\"tg-flash-cloud-104\",\"verdict\":\"suspicious\",\"version\":\"0.1.0\"}"
   }
  ],
  "sealed_revealed": [
