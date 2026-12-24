@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-24T19:05:20.862Z",
+ "updated": "2026-12-24T19:16:33.488Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1059413,
-  "judged": 39427,
+  "scanned": 1060953,
+  "judged": 39478,
   "flagged": 231,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,27 +54,27 @@
     "sample": 2000
    },
    "2026-12-24": {
-    "checked": 138453,
+    "checked": 139993,
     "byEcosystem": {
-     "npm": 102609,
-     "pypi": 13051,
-     "huggingface": 6906,
-     "openvsx": 815,
-     "crates": 14453,
-     "rubygems": 619
+     "npm": 103745,
+     "pypi": 13175,
+     "huggingface": 7035,
+     "openvsx": 830,
+     "crates": 14586,
+     "rubygems": 622
     },
-    "judgedByAI": 4775,
-    "medianSecondsUploadToVerdict": 36,
+    "judgedByAI": 4826,
+    "medianSecondsUploadToVerdict": 43,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1050413,
-   "metaScore2": 134512,
-   "strongStaticRule": 12452,
+   "scanned": 1051953,
+   "metaScore2": 134640,
+   "strongStaticRule": 12467,
    "registryFact": 812,
-   "judged": 38893,
+   "judged": 38944,
    "blockDecisionsBeforeGate": 2071,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 291,
@@ -82,10 +82,10 @@
    "retracted": 205
   },
   "sealed": {
-   "open": 12409,
-   "stamped": 12388,
-   "pending": 21,
-   "confirmed": 84
+   "open": 12422,
+   "stamped": 12385,
+   "pending": 37,
+   "confirmed": 87
   }
  },
  "flags": [
@@ -5916,6 +5916,64 @@
    "batch": "commitments/2026-12-24/sealed-122115.txt",
    "salt": "ade1483b111ec18fe5a5239cdccbea6d",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T12:05:31.123Z\",\"package\":\"ip-simple-helper\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "mtsso-token-exchange",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-24T12:14:10.478Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22329"
+   ],
+   "earliest_public": "2026-12-24T14:24:46.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.863Z",
+   "commitment": "17a93ca1a40fd36673b4f1f57b46782f895ea4c38a06e2f4641ae3d05bf473c3",
+   "batch": "commitments/2026-12-24/sealed-122115.txt",
+   "salt": "70001440d82505c44ff03fe80c6f0314",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T12:14:10.478Z\",\"package\":\"mtsso-token-exchange\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "mtsso-token-exchange",
+   "version": "99.0.0",
+   "recorded_at": "2026-12-24T12:21:39.905Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22329"
+   ],
+   "earliest_public": "2026-12-24T14:24:38.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.783Z",
+   "commitment": "c67ea6fe24da97a9365098262b91f4ebf5da623d4a899e7c898b450734358490",
+   "batch": "commitments/2026-12-24/sealed-124313.txt",
+   "salt": "58f01017ae9c6e383b1429cf43444ed3",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T12:21:39.905Z\",\"package\":\"mtsso-token-exchange\",\"verdict\":\"watch:malicious\",\"version\":\"99.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "mtsso-token-exchange",
+   "version": "3.4.0",
+   "recorded_at": "2026-12-24T12:22:17.916Z",
+   "verdict": "suspicious",
+   "basis": [],
+   "osv_ids": [
+    "MAL-2026-22329"
+   ],
+   "earliest_public": "2026-12-24T14:24:32.000Z",
+   "osv_public_at": "2026-12-24T14:37:38.702Z",
+   "commitment": "701d8d907d88d01d58df6475cdca82be3452cd5b08465900e8b603856cd60801",
+   "batch": "commitments/2026-12-24/sealed-124313.txt",
+   "salt": "4b24fc878f77f885db91b24de5d29d98",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-24T12:22:17.916Z\",\"package\":\"mtsso-token-exchange\",\"verdict\":\"watch:suspicious\",\"version\":\"3.4.0\"}"
   }
  ]
 }
