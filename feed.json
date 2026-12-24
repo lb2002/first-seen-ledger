@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-24T13:40:57.995Z",
+ "updated": "2026-12-24T13:49:14.915Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1018054,
-  "judged": 38160,
-  "flagged": 227,
+  "scanned": 1019301,
+  "judged": 38194,
+  "flagged": 228,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
@@ -14,10 +14,10 @@
   "confirmed": 171,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 185,
+   "flagged": 186,
    "confirmed": 139,
    "retracted": 1,
-   "open": 45,
+   "open": 46,
    "precisionDecided": 0.993
   },
   "medianLeadHoursPublic": 1.05,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-24": {
-    "checked": 97094,
+    "checked": 98341,
     "byEcosystem": {
-     "npm": 72178,
-     "pypi": 9055,
-     "huggingface": 4836,
-     "openvsx": 606,
-     "crates": 9932,
-     "rubygems": 487
+     "npm": 73083,
+     "pypi": 9170,
+     "huggingface": 4912,
+     "openvsx": 611,
+     "crates": 10071,
+     "rubygems": 494
     },
-    "judgedByAI": 3508,
-    "medianSecondsUploadToVerdict": 41,
+    "judgedByAI": 3542,
+    "medianSecondsUploadToVerdict": 49,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1009054,
-   "metaScore2": 131178,
-   "strongStaticRule": 12021,
-   "registryFact": 775,
-   "judged": 37626,
-   "blockDecisionsBeforeGate": 2043,
+   "scanned": 1010301,
+   "metaScore2": 131277,
+   "strongStaticRule": 12034,
+   "registryFact": 777,
+   "judged": 37660,
+   "blockDecisionsBeforeGate": 2047,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 287,
+   "ledger": 288,
    "confirmed": 171,
    "retracted": 205
   },
   "sealed": {
-   "open": 11977,
-   "stamped": 11951,
-   "pending": 26,
+   "open": 11994,
+   "stamped": 11986,
+   "pending": 8,
    "confirmed": 77
   }
  },
@@ -730,6 +730,18 @@
    ],
    "commitment": "6a7d0ef4b6503f93e9896851157f22430862c9784cc2f201a45efb80ac23f186",
    "batch": "commitments/2026-12-24/124305.txt",
+   "reported": null
+  },
+  {
+   "id": "5a4d4b87828e23df58444b94ee3c8dfc7bf9bb32bc118a207cea30409d8c671c",
+   "at": "2026-12-24T13:45:19.924Z",
+   "category": "backdoor",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "commitment": "682e995529fb35af2536c3116c30207cfa40e93ae310adaa5acf7a1fb3cac15c",
+   "batch": "commitments/2026-12-24/134902.txt",
    "reported": null
   }
  ],
