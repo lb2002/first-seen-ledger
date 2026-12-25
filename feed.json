@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-25T03:03:36.144Z",
+ "updated": "2026-12-25T04:10:30.314Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1108985,
-  "judged": 41401,
+  "scanned": 1115910,
+  "judged": 41645,
   "flagged": 233,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-25": {
-    "checked": 18101,
+    "checked": 25026,
     "byEcosystem": {
-     "npm": 12695,
-     "crates": 2181,
-     "pypi": 1719,
-     "huggingface": 1285,
-     "rubygems": 107,
-     "openvsx": 114
+     "npm": 17843,
+     "crates": 2915,
+     "pypi": 2267,
+     "huggingface": 1712,
+     "rubygems": 126,
+     "openvsx": 163
     },
-    "judgedByAI": 750,
-    "medianSecondsUploadToVerdict": 42.5,
+    "judgedByAI": 994,
+    "medianSecondsUploadToVerdict": 34,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1099985,
-   "metaScore2": 139094,
-   "strongStaticRule": 12973,
-   "registryFact": 838,
-   "judged": 40867,
-   "blockDecisionsBeforeGate": 2102,
+   "scanned": 1106910,
+   "metaScore2": 139668,
+   "strongStaticRule": 13064,
+   "registryFact": 845,
+   "judged": 41111,
+   "blockDecisionsBeforeGate": 2105,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 293,
    "confirmed": 178,
    "retracted": 205
   },
   "sealed": {
-   "open": 13191,
-   "stamped": 13154,
-   "pending": 37,
-   "confirmed": 88
+   "open": 13293,
+   "stamped": 13253,
+   "pending": 40,
+   "confirmed": 92
   }
  },
  "flags": [
@@ -6019,6 +6019,86 @@
    "batch": "commitments/2026-12-24/sealed-221025.txt",
    "salt": "6e77a9752c439c1b8368a1aa9cb512ae",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T22:05:05.397Z\",\"package\":\"adalflow\",\"verdict\":\"watch:benign\",\"version\":\"1.1.6\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "adalflow",
+   "version": "1.1.5",
+   "recorded_at": "2026-12-24T21:49:08.797Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22343"
+   ],
+   "earliest_public": "2026-12-24T23:57:58.917Z",
+   "osv_public_at": "2026-12-25T00:27:33.621Z",
+   "commitment": "bfe401dc7b4b67bb4c8cd276a7e2be9ef52d804574cadbae97fab2ca14b97350",
+   "batch": "commitments/2026-12-24/sealed-215018.txt",
+   "salt": "8cc660107cd132a9ed0a9a531bb96cf4",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-24T21:49:08.797Z\",\"package\":\"adalflow\",\"verdict\":\"watch:malicious\",\"version\":\"1.1.5\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "bitget-wallet-skill",
+   "version": "1.0.0",
+   "recorded_at": "2026-12-25T02:31:47.656Z",
+   "verdict": "benign",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22348"
+   ],
+   "earliest_public": "2026-12-25T02:56:34.162Z",
+   "osv_public_at": "2026-12-25T03:13:44.601Z",
+   "commitment": "c781d3efb8b6a1bcb7d783ee73d091705e7f6864bd0a4a17d25c03f83906b5f3",
+   "batch": "commitments/2026-12-25/sealed-023929.txt",
+   "salt": "d78f216ee4934f384ef4fc56c27c0941",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-25T02:31:47.656Z\",\"package\":\"bitget-wallet-skill\",\"verdict\":\"watch:benign\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "bitget-wallet-skill",
+   "version": "1.0.1",
+   "recorded_at": "2026-12-25T02:33:14.417Z",
+   "verdict": "benign",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22348"
+   ],
+   "earliest_public": "2026-12-25T02:56:34.162Z",
+   "osv_public_at": "2026-12-25T03:13:44.601Z",
+   "commitment": "5c5fa6914d8836e0e48887b9d3b1ebe9bfb9ddb3edc59ef3d8e261d83a1f8a7a",
+   "batch": "commitments/2026-12-25/sealed-023929.txt",
+   "salt": "19b6a35952b72f003f4e640a48159d85",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-25T02:33:14.417Z\",\"package\":\"bitget-wallet-skill\",\"verdict\":\"watch:benign\",\"version\":\"1.0.1\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "bitget-wallet-skill",
+   "version": "1.0.2",
+   "recorded_at": "2026-12-25T02:41:32.426Z",
+   "verdict": "benign",
+   "basis": [
+    "theft"
+   ],
+   "osv_ids": [
+    "MAL-2026-22348"
+   ],
+   "earliest_public": "2026-12-25T02:56:34.162Z",
+   "osv_public_at": "2026-12-25T03:13:44.601Z",
+   "commitment": "dc27f4e412eabd3ab960bbdaf82edc2a96c282be520ce6de617d1e89c89668b0",
+   "batch": "commitments/2026-12-25/sealed-030636.txt",
+   "salt": "40b8ec70289f76856ffce82f2c6eb5aa",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-25T02:41:32.426Z\",\"package\":\"bitget-wallet-skill\",\"verdict\":\"watch:benign\",\"version\":\"1.0.2\"}"
   }
  ]
 }
