@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-25T03:05:36.050Z",
+ "updated": "2026-12-25T04:10:35.306Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 9,
+  "upgraded": 0,
   "restamped": 0,
-  "resubmitted": 1,
-  "pending": 1,
+  "resubmitted": 0,
+  "pending": 4,
   "bitcoin": 666,
   "verified": 666,
   "failed": 0,
   "stale": 0,
-  "batches": 667
+  "batches": 670
  },
  "batches": [
   {
@@ -17706,6 +17706,53 @@
     "verified_at": "2026-12-25T03:05:36.050Z"
    },
    "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-25/sealed-030636.txt",
+   "sha256": "7311eab4352f1871ad833a895b36810ac3e04ccc1a936f5a12fe61a9b98b9bfb",
+   "created": "2026-12-25T03:06:36.415Z",
+   "tsa": {
+    "digicert": "2026-12-25T03:06:46Z",
+    "sectigo": "2026-12-25T03:06:46Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-25/sealed-032652.txt",
+   "sha256": "40bbc84b89fc42279c5cb9c05f79c584803efc68cf4467b41a7482d9ad265146",
+   "created": "2026-12-25T03:26:52.327Z",
+   "tsa": {
+    "digicert": "2026-12-25T03:26:55Z",
+    "sectigo": "2026-12-25T03:26:52Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-25/sealed-034705.txt",
+   "sha256": "0e81b99ae31de81187b2fea2ab9d96c7ab5604e4c9153fbb4c2e1a1eb30b0f1f",
+   "created": "2026-12-25T03:47:05.082Z",
+   "tsa": {
+    "digicert": "2026-12-25T03:47:05Z",
+    "sectigo": "2026-12-25T03:47:15Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
   }
  ]
 }
