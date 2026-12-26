@@ -1,41 +1,125 @@
 {
- "at": "2026-12-25T07:26:34.374Z",
+ "at": "2026-12-26T07:27:33.659Z",
  "window": {
-  "from": "2026-12-18T07:26:34.374Z",
-  "to": "2026-12-25T06:26:34.374Z",
-  "logsFrom": "2026-12-17T01:35:41.206Z"
+  "from": "2026-12-19T07:27:33.659Z",
+  "to": "2026-12-26T06:27:33.659Z",
+  "logsFrom": "2026-12-17T23:59:58.118Z"
  },
  "osv": {
-  "advisories": 317,
-  "versions": 358,
-  "rangeOnly": 94,
+  "advisories": 286,
+  "versions": 326,
+  "rangeOnly": 89,
   "errors": []
  },
  "outcome": {
-  "flagged_before": 136,
-  "flagged_after": 1,
-  "passed": 154,
+  "flagged_before": 102,
+  "flagged_after": 0,
+  "passed": 156,
   "retracted": 0,
   "removed_before_fetch": 0,
   "dropped": 6,
   "skipped": 0,
-  "not_seen": 61
+  "not_seen": 62
  },
- "recallSeen": 47.1,
- "coverage": 83,
+ "recallSeen": 39.5,
+ "coverage": 81,
  "leadMinutes": {
-  "vsPublicMedian": 61.97320833333333,
-  "vsOsvMedian": 42.078091666666666,
-  "n": 136
+  "vsPublicMedian": 52.33773333333333,
+  "vsOsvMedian": 30.920808333333333,
+  "n": 102
  },
  "ledger": {
-  "flagged": 201,
-  "confirmed": 155,
+  "flagged": 165,
+  "confirmed": 112,
   "retracted": 1,
-  "open": 45,
-  "precisionDecided": 99.4
+  "open": 52,
+  "precisionDecided": 99.1
  },
  "misses": [
+  {
+   "id": "MAL-2026-22357",
+   "key": "npm:oh-my-gigabytes-win32-x64@0.4.1",
+   "kind": "passed",
+   "osvAt": "2026-12-26T01:41:20.000Z",
+   "publicAt": "2026-12-26T02:20:54.423Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-24T05:09:29.508Z",
+   "decision": "pass",
+   "triage": 0,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22356",
+   "key": "npm:awan-baileys@1.0.0",
+   "kind": "passed",
+   "osvAt": "2026-12-25T14:37:16.000Z",
+   "publicAt": "2026-12-25T15:11:05.243Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T12:45:43.882Z",
+   "decision": "pass",
+   "triage": 4,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22356",
+   "key": "npm:awan-baileys@1.0.2",
+   "kind": "passed",
+   "osvAt": "2026-12-25T18:28:22.000Z",
+   "publicAt": "2026-12-25T18:36:50.537Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T14:55:07.362Z",
+   "decision": "pass",
+   "triage": 4,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22356",
+   "key": "npm:awan-baileys@1.0.3",
+   "kind": "passed",
+   "osvAt": "2026-12-25T20:52:13.000Z",
+   "publicAt": "2026-12-25T21:10:04.903Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T18:23:43.484Z",
+   "decision": "pass",
+   "triage": 5,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22353",
+   "key": "npm:@tfnb666/taffy-ver@1.0.39",
+   "kind": "passed",
+   "osvAt": "2026-12-25T06:46:37.000Z",
+   "publicAt": "2026-12-25T07:36:09.845Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-22T14:38:43.585Z",
+   "decision": "gaveup",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22353",
+   "key": "npm:@tfnb666/taffy-ver@1.0.55",
+   "kind": "passed",
+   "osvAt": "2026-12-25T10:07:49.000Z",
+   "publicAt": "2026-12-25T10:18:02.822Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-22T20:38:09.882Z",
+   "decision": "pass",
+   "triage": 3,
+   "rules": []
+  },
   {
    "id": "MAL-2026-22349",
    "key": "npm:@gcss/win32-x64@1.0.1",
@@ -451,23 +535,6 @@
    "rules": []
   },
   {
-   "id": "MAL-2026-22220",
-   "key": "npm:@orbix12/baileyss@2.1.0",
-   "kind": "passed",
-   "osvAt": "2026-12-22T05:02:43.000Z",
-   "publicAt": "2026-12-22T05:12:46.430Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-17T19:32:37.785Z",
-   "decision": "pass",
-   "triage": 4,
-   "rules": [
-    "child_process",
-    "network_call",
-    "detached_spawn",
-    "oversized_code"
-   ]
-  },
-  {
    "id": "MAL-2026-22211",
    "key": "npm:@bebiks-npmweb-org/test-npm-xss-meta@1.0.0",
    "kind": "passed",
@@ -660,73 +727,6 @@
    "decision": "warn",
    "triage": null,
    "rules": []
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.8",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-21T14:47:13.377Z",
-   "decision": "norecent",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22123",
-   "key": "npm:memphia@1.1.0-rc.6",
-   "kind": "passed",
-   "osvAt": "2026-12-20T12:44:59.000Z",
-   "publicAt": "2026-12-20T13:18:11.265Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-19T20:01:14.703Z",
-   "decision": "error",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22123",
-   "key": "npm:memphia@1.1.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:57:44.000Z",
-   "publicAt": "2026-12-21T15:18:08.692Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T00:12:38.034Z",
-   "decision": "pass",
-   "triage": 1,
-   "rules": [
-    "child_process"
-   ]
-  },
-  {
-   "id": "MAL-2026-22187",
-   "key": "npm:dsh-mobile-frpc-win32-arm64@0.72.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:28:16.000Z",
-   "publicAt": "2026-12-21T15:18:08.690Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T11:47:53.688Z",
-   "decision": "pass",
-   "triage": 1,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22186",
-   "key": "npm:@v12-engine/editor@0.5.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:38:07.000Z",
-   "publicAt": "2026-12-21T15:18:08.667Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T11:36:16.323Z",
-   "decision": "pass",
-   "triage": 2,
-   "rules": [
-    "network_call",
-    "child_process",
-    "detached_spawn",
-    "oversized_code"
-   ]
   }
  ],
  "notSeen": [
@@ -748,6 +748,7 @@
   "npm:felicia-baileys@1.0.0",
   "npm:felicia-baileys@1.0.1",
   "npm:felicia-baileys-beta@1.0.5",
+  "npm:@orbix12/baileyss@2.1.0",
   "npm:z123-gate@1.0.3",
   "npm:@startvibecoding/vibe-browser-win32-x64@0.1.6",
   "npm:b4n1-secrets@0.1.5",
@@ -764,11 +765,13 @@
   "npm:@zeusync/baileys@0.0.4",
   "npm:@awangxcode/qiro-baileys@1.1.1",
   "npm:@awangxcode/qiro-baileys@1.1.2",
-  "npm:tencent-pcmgr-mcp@1.0.9",
   "npm:@corca-org/ceal-win32-x64@1.1.3",
+  "npm:terafactory@0.1.0-alpha.5",
   "npm:terafactory@0.1.0-alpha.7",
-  "npm:udclient@7.0.6",
-  "npm:@aronnaxlin/hop-linux-x64@0.1.0-preview.3",
+  "npm:terafactory@0.1.0-alpha.6",
+  "pypi:centaur-sdk@0.0.1",
+  "pypi:centaur-sdk@0.1.0",
+  "pypi:centaur-sdk@0.1.1",
   "pypi:claudeeyes@1.0.4",
   "pypi:claudeeyes@1.0.5",
   "pypi:claudeeyes@1.1.0",
@@ -786,8 +789,6 @@
   "pypi:pf-install-canary@1.0.0",
   "pypi:pf-install-canary@1.0.1",
   "pypi:pf-install-canary-parent@1.0.0",
-  "pypi:auto-edit-video@0.1.0",
-  "pypi:azlin@0.1.0",
   "crates:pyapi@0.1.1",
   "crates:warm-cache@0.1.0",
   "crates:pure-bigint-internal@1.150.0"
