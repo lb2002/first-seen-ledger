@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-26T13:18:07.801Z",
+ "updated": "2026-12-26T14:22:42.713Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 1,
+  "upgraded": 0,
   "restamped": 0,
   "resubmitted": 0,
-  "pending": 4,
+  "pending": 7,
   "bitcoin": 771,
   "verified": 771,
   "failed": 0,
   "stale": 0,
-  "batches": 775
+  "batches": 778
  },
  "batches": [
   {
@@ -20545,6 +20545,51 @@
    "tsa": {
     "digicert": "2026-12-26T12:53:18Z",
     "sectigo": "2026-12-26T12:53:18Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-26/sealed-131908.txt",
+   "sha256": "a946c8e6df995b0d5b75031e0ec489df83305f6298c0ced8aa5cdcb859223212",
+   "created": "2026-12-26T13:19:08.306Z",
+   "tsa": {
+    "digicert": "2026-12-26T13:19:08Z",
+    "sectigo": "2026-12-26T13:19:13Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-26/sealed-133918.txt",
+   "sha256": "c742571d7d0acbf2b69aa54f813c9b359888c7068b90f93004c871f68b3afae8",
+   "created": "2026-12-26T13:39:18.881Z",
+   "tsa": {
+    "digicert": "2026-12-26T13:39:19Z",
+    "sectigo": "2026-12-26T13:39:19Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-26/sealed-135923.txt",
+   "sha256": "29c047b61e82b4b75bd583c63384ab8081df34cc28d622bfe4b6c483035a186b",
+   "created": "2026-12-26T13:59:23.334Z",
+   "tsa": {
+    "digicert": "2026-12-26T13:59:32Z",
+    "sectigo": "2026-12-26T13:59:23Z"
    },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
