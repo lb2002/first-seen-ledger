@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-26T15:30:32.863Z",
+ "updated": "2026-12-26T16:33:52.264Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1330917,
-  "judged": 50285,
+  "scanned": 1338167,
+  "judged": 50551,
   "flagged": 250,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 182,
+  "confirmed": 184,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 208,
-   "confirmed": 150,
+   "confirmed": 152,
    "retracted": 1,
-   "open": 57,
+   "open": 55,
    "precisionDecided": 0.993
   },
   "medianLeadHoursPublic": 1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-26": {
-    "checked": 90988,
+    "checked": 98238,
     "byEcosystem": {
-     "npm": 61381,
-     "pypi": 8123,
-     "crates": 12037,
-     "openvsx": 705,
-     "rubygems": 484,
-     "huggingface": 8258
+     "npm": 66546,
+     "pypi": 8717,
+     "crates": 13046,
+     "openvsx": 742,
+     "rubygems": 515,
+     "huggingface": 8672
     },
-    "judgedByAI": 3676,
-    "medianSecondsUploadToVerdict": 31,
+    "judgedByAI": 3942,
+    "medianSecondsUploadToVerdict": 28,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1321917,
-   "metaScore2": 158357,
-   "strongStaticRule": 15522,
-   "registryFact": 992,
-   "judged": 49751,
-   "blockDecisionsBeforeGate": 2253,
+   "scanned": 1329167,
+   "metaScore2": 158824,
+   "strongStaticRule": 15605,
+   "registryFact": 997,
+   "judged": 50017,
+   "blockDecisionsBeforeGate": 2255,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 310,
-   "confirmed": 182,
+   "confirmed": 184,
    "retracted": 205
   },
   "sealed": {
-   "open": 16388,
-   "stamped": 16388,
-   "pending": 0,
+   "open": 16480,
+   "stamped": 16445,
+   "pending": 35,
    "confirmed": 97
   }
  },
@@ -702,30 +702,6 @@
    ],
    "commitment": "f53f32479d36c3d1f0009f7a20006c799318e6c7dbae3588e98f46e9b541f6a8",
    "batch": "commitments/2026-12-25/022353.txt",
-   "reported": null
-  },
-  {
-   "id": "cf1d9023741fa1889bd5e05a7231f6cdd67b6391c6706fb6d4f9626b29ab2358",
-   "at": "2026-12-25T05:27:08.683Z",
-   "category": "remote_payload",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "44bee08a5661e34cdf78c7b003215a9ae1bd3ceba29ec66a3d555e2a3162f9b1",
-   "batch": "commitments/2026-12-25/052829.txt",
-   "reported": null
-  },
-  {
-   "id": "dda7302bf0cdd7f7edf67480609e3f5c6d68cdbecf96e4342e5ca1bbb93540d3",
-   "at": "2026-12-25T05:47:48.324Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "95bddb4e5f374626cf5855e5572d82da7012debd683fe2ab5527a80cc3ac5a39",
-   "batch": "commitments/2026-12-25/054903.txt",
    "reported": null
   },
   {
@@ -4489,6 +4465,42 @@
    "batch": "commitments/2026-12-25/013107.txt",
    "salt": "8bdc92c32a5de575e53b802e335b5985",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-25T01:26:38.350Z\",\"package\":\"@zervonexdev/baileys\",\"verdict\":\"malicious\",\"version\":\"6.0.4\"}"
+  },
+  {
+   "ecosystem": "huggingface",
+   "name": "EmberSprix/SecOps-Agent-35B-A3B-GGUF",
+   "version": "2bfc7bff2b82aeb74cd751988de10196013a1379",
+   "uploaded_at": "2026-12-25T05:26:31.000Z",
+   "flagged_at": "2026-12-25T05:27:08.683Z",
+   "reported": null,
+   "category": "remote_payload",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-26T16:31:18.433Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "44bee08a5661e34cdf78c7b003215a9ae1bd3ceba29ec66a3d555e2a3162f9b1",
+   "batch": "commitments/2026-12-25/052829.txt",
+   "salt": "58f9be24caf25101cfc615729b1e41dd",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-25T05:27:08.683Z\",\"package\":\"EmberSprix/SecOps-Agent-35B-A3B-GGUF\",\"verdict\":\"malicious\",\"version\":\"2bfc7bff2b82aeb74cd751988de10196013a1379\"}"
+  },
+  {
+   "ecosystem": "huggingface",
+   "name": "EmberSprix/SecOps-Agent-35B-A3B-GGUF",
+   "version": "527309c117fce83a1b9a073fd4379a2c5a953fb3",
+   "uploaded_at": "2026-12-25T05:30:55.000Z",
+   "flagged_at": "2026-12-25T05:47:48.324Z",
+   "reported": null,
+   "category": "backdoor",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-26T16:31:18.596Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "95bddb4e5f374626cf5855e5572d82da7012debd683fe2ab5527a80cc3ac5a39",
+   "batch": "commitments/2026-12-25/054903.txt",
+   "salt": "5f2a71a698a2ad4c3cdfce8fb77e0a33",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-25T05:47:48.324Z\",\"package\":\"EmberSprix/SecOps-Agent-35B-A3B-GGUF\",\"verdict\":\"malicious\",\"version\":\"527309c117fce83a1b9a073fd4379a2c5a953fb3\"}"
   },
   {
    "ecosystem": "pypi",
