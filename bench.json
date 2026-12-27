@@ -1,41 +1,221 @@
 {
- "at": "2026-12-26T07:27:33.659Z",
+ "at": "2026-12-27T07:28:32.130Z",
  "window": {
-  "from": "2026-12-19T07:27:33.659Z",
-  "to": "2026-12-26T06:27:33.659Z",
-  "logsFrom": "2026-12-17T23:59:58.118Z"
+  "from": "2026-12-20T07:28:32.130Z",
+  "to": "2026-12-27T06:28:32.130Z",
+  "logsFrom": "2026-12-19T00:00:00.692Z"
  },
  "osv": {
-  "advisories": 286,
-  "versions": 326,
+  "advisories": 251,
+  "versions": 283,
   "rangeOnly": 89,
   "errors": []
  },
  "outcome": {
-  "flagged_before": 102,
+  "flagged_before": 75,
   "flagged_after": 0,
-  "passed": 156,
+  "passed": 158,
   "retracted": 0,
   "removed_before_fetch": 0,
-  "dropped": 6,
+  "dropped": 0,
   "skipped": 0,
-  "not_seen": 62
+  "not_seen": 50
  },
- "recallSeen": 39.5,
- "coverage": 81,
+ "recallSeen": 32.2,
+ "coverage": 82.3,
  "leadMinutes": {
-  "vsPublicMedian": 52.33773333333333,
-  "vsOsvMedian": 30.920808333333333,
-  "n": 102
+  "vsPublicMedian": 49.44911666666667,
+  "vsOsvMedian": 31.275166666666667,
+  "n": 75
  },
  "ledger": {
-  "flagged": 165,
-  "confirmed": 112,
+  "flagged": 137,
+  "confirmed": 89,
   "retracted": 1,
-  "open": 52,
-  "precisionDecided": 99.1
+  "open": 47,
+  "precisionDecided": 98.9
  },
  "misses": [
+  {
+   "id": "MAL-2026-22365",
+   "key": "npm:vega-player-demos@4.7.13",
+   "kind": "passed",
+   "osvAt": "2026-12-27T06:18:39.000Z",
+   "publicAt": "2026-12-27T06:41:33.083Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-27T03:04:20.400Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "dynamic_eval"
+   ]
+  },
+  {
+   "id": "MAL-2026-22362",
+   "key": "npm:fanza-baileys@7.3.2",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:13:54.000Z",
+   "publicAt": "2026-12-26T23:36:41.051Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T17:00:29.042Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.15",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:22.000Z",
+   "publicAt": "2026-12-26T23:36:41.269Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T07:41:53.009Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.11",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:54.000Z",
+   "publicAt": "2026-12-26T23:36:41.656Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T06:11:46.772Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.12",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:41.000Z",
+   "publicAt": "2026-12-26T23:36:41.522Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T06:50:51.619Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.10",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:15:07.000Z",
+   "publicAt": "2026-12-26T23:36:41.803Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T06:11:47.130Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.13",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:35.000Z",
+   "publicAt": "2026-12-26T23:36:41.449Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T07:02:21.239Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.14",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:15:00.000Z",
+   "publicAt": "2026-12-26T23:36:41.733Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T07:32:49.855Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.9",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:47.000Z",
+   "publicAt": "2026-12-26T23:36:41.589Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T06:09:38.608Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22361",
+   "key": "npm:ati-scrolls-popups@9.10.10",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:11.000Z",
+   "publicAt": "2026-12-26T23:36:41.206Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T08:11:37.122Z",
+   "decision": "warn",
+   "triage": 5,
+   "rules": [
+    "obfuscator_names"
+   ]
+  },
+  {
+   "id": "MAL-2026-22359",
+   "key": "npm:epismo@1.42.0",
+   "kind": "passed",
+   "osvAt": "2026-12-26T18:42:25.000Z",
+   "publicAt": "2026-12-26T19:18:01.165Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-22T20:42:24.508Z",
+   "decision": "pass",
+   "triage": 0,
+   "rules": [
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2026-22353",
+   "key": "npm:@tfnb666/taffy-ver@1.0.39",
+   "kind": "passed",
+   "osvAt": "2026-12-25T06:46:37.000Z",
+   "publicAt": "2026-12-25T07:36:09.845Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-22T14:38:43.585Z",
+   "decision": "gaveup",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22353",
+   "key": "npm:@tfnb666/taffy-ver@1.0.55",
+   "kind": "passed",
+   "osvAt": "2026-12-25T10:07:49.000Z",
+   "publicAt": "2026-12-25T10:18:02.822Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-22T20:38:09.882Z",
+   "decision": "pass",
+   "triage": 3,
+   "rules": []
+  },
   {
    "id": "MAL-2026-22357",
    "key": "npm:oh-my-gigabytes-win32-x64@0.4.1",
@@ -95,30 +275,6 @@
     "child_process",
     "oversized_code"
    ]
-  },
-  {
-   "id": "MAL-2026-22353",
-   "key": "npm:@tfnb666/taffy-ver@1.0.39",
-   "kind": "passed",
-   "osvAt": "2026-12-25T06:46:37.000Z",
-   "publicAt": "2026-12-25T07:36:09.845Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-22T14:38:43.585Z",
-   "decision": "gaveup",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22353",
-   "key": "npm:@tfnb666/taffy-ver@1.0.55",
-   "kind": "passed",
-   "osvAt": "2026-12-25T10:07:49.000Z",
-   "publicAt": "2026-12-25T10:18:02.822Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-22T20:38:09.882Z",
-   "decision": "pass",
-   "triage": 3,
-   "rules": []
   },
   {
    "id": "MAL-2026-22349",
@@ -523,112 +679,6 @@
    ]
   },
   {
-   "id": "MAL-2026-22231",
-   "key": "npm:dsh-meeting-plugin@0.9.0",
-   "kind": "passed",
-   "osvAt": "2026-12-22T13:27:46.000Z",
-   "publicAt": "2026-12-22T14:18:56.984Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T23:35:38.014Z",
-   "decision": "warn",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22211",
-   "key": "npm:@bebiks-npmweb-org/test-npm-xss-meta@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T21:58:19.000Z",
-   "publicAt": "2026-12-21T22:10:49.893Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T12:18:08.809Z",
-   "decision": "pass",
-   "triage": 1,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22179",
-   "key": "npm:baileys-2026@1.2.1",
-   "kind": "passed",
-   "osvAt": "2026-12-21T13:37:57.000Z",
-   "publicAt": "2026-12-21T14:19:21.660Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T10:41:34.115Z",
-   "decision": "warn",
-   "triage": 11,
-   "rules": [
-    "child_process",
-    "network_call",
-    "hardcoded_channel",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22179",
-   "key": "npm:baileys-2026@1.2.2",
-   "kind": "passed",
-   "osvAt": "2026-12-21T13:37:57.000Z",
-   "publicAt": "2026-12-21T14:19:21.660Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T10:55:00.130Z",
-   "decision": "warn",
-   "triage": 11,
-   "rules": [
-    "child_process",
-    "network_call",
-    "hardcoded_channel",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22179",
-   "key": "npm:baileys-2026@1.3.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T13:37:57.000Z",
-   "publicAt": "2026-12-21T14:19:21.660Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T11:25:48.440Z",
-   "decision": "block",
-   "triage": 11,
-   "rules": [
-    "hardcoded_channel",
-    "child_process",
-    "network_call",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22179",
-   "key": "npm:baileys-2026@1.2.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T13:37:57.000Z",
-   "publicAt": "2026-12-21T14:19:21.660Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T09:54:53.276Z",
-   "decision": "warn",
-   "triage": 11,
-   "rules": [
-    "child_process",
-    "network_call",
-    "hardcoded_channel",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22180",
-   "key": "npm:license-update-checker@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:09:03.000Z",
-   "publicAt": "2026-12-21T14:19:21.683Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-18T00:29:14.218Z",
-   "decision": "pass",
-   "triage": 2,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
    "id": "MAL-2026-22191",
    "key": "npm:void-lang@1.0.5",
    "kind": "passed",
@@ -671,62 +721,6 @@
    "rules": [
     "child_process"
    ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.4",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-21T04:05:55.119Z",
-   "decision": "pass",
-   "triage": 10,
-   "rules": [
-    "child_process",
-    "host_fingerprint"
-   ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.1",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T08:06:05.080Z",
-   "decision": "pass",
-   "triage": 9,
-   "rules": [
-    "child_process"
-   ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.6",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-21T11:12:10.558Z",
-   "decision": "pass",
-   "triage": 8,
-   "rules": [
-    "child_process",
-    "host_fingerprint"
-   ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.2",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T08:30:34.356Z",
-   "decision": "warn",
-   "triage": null,
-   "rules": []
   }
  ],
  "notSeen": [
@@ -744,6 +738,7 @@
   "npm:dsh-native-uia@0.10.6",
   "npm:@lexzytechasia/baileys@1.4.7",
   "npm:@lexzytechasia/baileys@1.4.8",
+  "npm:dsh-meeting-plugin@0.9.0",
   "npm:@rydaimut/baileys@1.0.0",
   "npm:felicia-baileys@1.0.0",
   "npm:felicia-baileys@1.0.1",
@@ -751,24 +746,22 @@
   "npm:@orbix12/baileyss@2.1.0",
   "npm:z123-gate@1.0.3",
   "npm:@startvibecoding/vibe-browser-win32-x64@0.1.6",
+  "npm:@bebiks-npmreg-org/test-tarlink-4b00a3@1.1.35",
   "npm:b4n1-secrets@0.1.5",
   "npm:reindiandikarc-baileys@7.0.0-rc13.2",
+  "npm:@bebiks-npmreg-org/test-mxss-small@1.0.2",
+  "npm:@bebiks-npmreg-org/test-mxss-small@1.0.3",
+  "npm:@bebiks-npmweb-org/test-npm-xss-meta@1.0.0",
   "npm:@bebiks-npmweb-org/test-npm-xss-meta@1.0.2",
+  "npm:@bebiks-npmreg-org/test-mxss-1@1.0.1",
   "npm:dopplerlaziza@1.0.0",
-  "npm:@clanxdev2027/baileys@2.0.5",
-  "npm:@clanxdev2027/baileys@2.0.6",
+  "npm:baileys-2026@1.2.1",
+  "npm:baileys-2026@1.2.2",
+  "npm:baileys-2026@1.3.0",
+  "npm:baileys-2026@1.2.0",
+  "npm:license-update-checker@1.0.0",
   "npm:@hivey/cli@0.9.208",
   "npm:@dprint/darwin-x64@0.67.1",
-  "npm:kage-baileys@26.12.83",
-  "npm:kage-baileys@26.12.81",
-  "npm:kage-baileys@26.12.84",
-  "npm:@zeusync/baileys@0.0.4",
-  "npm:@awangxcode/qiro-baileys@1.1.1",
-  "npm:@awangxcode/qiro-baileys@1.1.2",
-  "npm:@corca-org/ceal-win32-x64@1.1.3",
-  "npm:terafactory@0.1.0-alpha.5",
-  "npm:terafactory@0.1.0-alpha.7",
-  "npm:terafactory@0.1.0-alpha.6",
   "pypi:centaur-sdk@0.0.1",
   "pypi:centaur-sdk@0.1.0",
   "pypi:centaur-sdk@0.1.1",
@@ -778,17 +771,6 @@
   "pypi:claudeeyes@1.2.0",
   "pypi:wsebetvsex@1.2.0",
   "pypi:pyxcp@0.31.1",
-  "pypi:nexo-utils@0.0.1",
-  "pypi:nexo-utils@0.0.2",
-  "pypi:nexo-utils@0.0.4",
-  "pypi:nexo-utils@0.0.5",
-  "pypi:nexo-utils@0.0.10",
-  "pypi:nexo-utils@0.0.30",
-  "pypi:nexo-utils@0.0.40",
-  "pypi:nexo-utils@0.0.50",
-  "pypi:pf-install-canary@1.0.0",
-  "pypi:pf-install-canary@1.0.1",
-  "pypi:pf-install-canary-parent@1.0.0",
   "crates:pyapi@0.1.1",
   "crates:warm-cache@0.1.0",
   "crates:pure-bigint-internal@1.150.0"
