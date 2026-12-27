@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-27T05:57:26.241Z",
+ "updated": "2026-12-27T05:59:05.673Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1420504,
-  "judged": 53731,
-  "flagged": 252,
+  "scanned": 1420668,
+  "judged": 53737,
+  "flagged": 254,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
@@ -14,10 +14,10 @@
   "confirmed": 185,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 210,
+   "flagged": 212,
    "confirmed": 153,
    "retracted": 1,
-   "open": 56,
+   "open": 58,
    "precisionDecided": 0.994
   },
   "medianLeadHoursPublic": 1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-27": {
-    "checked": 35095,
+    "checked": 35259,
     "byEcosystem": {
-     "npm": 23078,
-     "pypi": 2850,
-     "crates": 5157,
-     "openvsx": 219,
-     "huggingface": 3594,
+     "npm": 23179,
+     "pypi": 2857,
+     "crates": 5191,
+     "openvsx": 221,
+     "huggingface": 3614,
      "rubygems": 197
     },
-    "judgedByAI": 1304,
+    "judgedByAI": 1310,
     "medianSecondsUploadToVerdict": 38,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1411504,
-   "metaScore2": 165955,
-   "strongStaticRule": 16498,
-   "registryFact": 1041,
-   "judged": 53197,
-   "blockDecisionsBeforeGate": 2300,
+   "scanned": 1411668,
+   "metaScore2": 165962,
+   "strongStaticRule": 16503,
+   "registryFact": 1042,
+   "judged": 53203,
+   "blockDecisionsBeforeGate": 2303,
    "alreadyRemovedByRegistry": 41927,
-   "ledger": 312,
+   "ledger": 314,
    "confirmed": 185,
    "retracted": 205
   },
   "sealed": {
-   "open": 17537,
+   "open": 17539,
    "stamped": 17497,
-   "pending": 40,
+   "pending": 42,
    "confirmed": 98
   }
  },
@@ -864,6 +864,32 @@
    ],
    "commitment": "39dbbc069faef5c6d774060bde2310f0d2a87a72f5848b037702be414028979f",
    "batch": "commitments/2026-12-27/022323.txt",
+   "reported": null
+  },
+  {
+   "id": "44059e86543a421a30512761f1215a9adae5f2c76fd54eb4bb32fc0d9b96d94c",
+   "at": "2026-12-27T05:56:59.093Z",
+   "category": "exfiltration",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "4b532a604b88afd343d39e5ae629e208236f9519f8c3aff8ef97d0f20a490e1f",
+   "batch": "commitments/2026-12-27/055851.txt",
+   "reported": null
+  },
+  {
+   "id": "0af4b79bf0e009cc19c1d6461db62e8b07760f5d2d7f4b68864086123fddddc1",
+   "at": "2026-12-27T05:57:52.455Z",
+   "category": "exfiltration",
+   "basis": [
+    "theft",
+    "judge",
+    "claude"
+   ],
+   "commitment": "462a509f64e6be2aeb794220834176954e092dcfb9074b0c60a442990ce76994",
+   "batch": null,
    "reported": null
   }
  ],
