@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-27T06:01:18.819Z",
+ "updated": "2026-12-27T07:03:57.710Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1420831,
-  "judged": 53743,
+  "scanned": 1427476,
+  "judged": 54014,
   "flagged": 256,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 185,
+  "confirmed": 191,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 214,
-   "confirmed": 153,
+   "confirmed": 159,
    "retracted": 1,
-   "open": 60,
+   "open": 54,
    "precisionDecided": 0.994
   },
   "medianLeadHoursPublic": 1,
-  "medianLeadHours": 0.65,
+  "medianLeadHours": 0.6,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-27": {
-    "checked": 35422,
+    "checked": 42067,
     "byEcosystem": {
-     "npm": 23273,
-     "pypi": 2875,
-     "crates": 5214,
-     "openvsx": 225,
-     "huggingface": 3638,
-     "rubygems": 197
+     "npm": 28082,
+     "pypi": 3361,
+     "crates": 6047,
+     "openvsx": 249,
+     "huggingface": 4098,
+     "rubygems": 230
     },
-    "judgedByAI": 1316,
-    "medianSecondsUploadToVerdict": 38,
+    "judgedByAI": 1587,
+    "medianSecondsUploadToVerdict": 39.5,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1411831,
-   "metaScore2": 165971,
-   "strongStaticRule": 16509,
+   "scanned": 1418476,
+   "metaScore2": 166489,
+   "strongStaticRule": 16592,
    "registryFact": 1042,
-   "judged": 53209,
-   "blockDecisionsBeforeGate": 2304,
+   "judged": 53480,
+   "blockDecisionsBeforeGate": 2310,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 316,
-   "confirmed": 185,
+   "confirmed": 191,
    "retracted": 205
   },
   "sealed": {
-   "open": 17543,
-   "stamped": 17539,
-   "pending": 4,
+   "open": 17639,
+   "stamped": 17599,
+   "pending": 40,
    "confirmed": 98
   }
  },
@@ -838,84 +838,6 @@
    ],
    "commitment": "0025d381fd3dc03c94d927dcbfd8eeb1c39a05615fd68b60c7b839c7a1484006",
    "batch": "commitments/2026-12-26/001852.txt",
-   "reported": null
-  },
-  {
-   "id": "4777b69e1ec725087c128d892c47efa7e15422096377e832c01ca441d566d076",
-   "at": "2026-12-27T00:05:10.340Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "753ad25778322437e742f8c917fd2cf6026d386ceb395099408bd59811f3f5ae",
-   "batch": "commitments/2026-12-27/000715.txt",
-   "reported": null
-  },
-  {
-   "id": "c5001b5f7c36d8ecfd4160a8db78ec78ce0d452fd182819a81f610e32cfb7e75",
-   "at": "2026-12-27T02:22:01.056Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "39dbbc069faef5c6d774060bde2310f0d2a87a72f5848b037702be414028979f",
-   "batch": "commitments/2026-12-27/022323.txt",
-   "reported": null
-  },
-  {
-   "id": "44059e86543a421a30512761f1215a9adae5f2c76fd54eb4bb32fc0d9b96d94c",
-   "at": "2026-12-27T05:56:59.093Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4b532a604b88afd343d39e5ae629e208236f9519f8c3aff8ef97d0f20a490e1f",
-   "batch": "commitments/2026-12-27/055851.txt",
-   "reported": null
-  },
-  {
-   "id": "0af4b79bf0e009cc19c1d6461db62e8b07760f5d2d7f4b68864086123fddddc1",
-   "at": "2026-12-27T05:57:52.455Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "462a509f64e6be2aeb794220834176954e092dcfb9074b0c60a442990ce76994",
-   "batch": "commitments/2026-12-27/060040.txt",
-   "reported": null
-  },
-  {
-   "id": "7fdd1142b9376063bd4311c4db23c8e6abaee6e92599fc9bda1069084fefdcce",
-   "at": "2026-12-27T05:57:52.455Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4dd8d0a2a24b6469ff11fa635af19a3bfda5caee65dd7f13e2bad029d8480366",
-   "batch": "commitments/2026-12-27/060040.txt",
-   "reported": null
-  },
-  {
-   "id": "e0f842aeae4f5143a5e04c87a41f9c0fd49b72b3673665a6e27dbb7c727f7bb2",
-   "at": "2026-12-27T05:57:52.455Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "c2eed6f8767af060fca15b7a1556297bd0da65c99f98a12c79b3c4aa106efb8d",
-   "batch": "commitments/2026-12-27/060040.txt",
    "reported": null
   }
  ],
@@ -4646,6 +4568,126 @@
    "batch": "commitments/2026-12-26/153024.txt",
    "salt": "4482ff8bc3a6177525366399e68235da",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-26T15:28:17.659Z\",\"package\":\"supunfernando-bail\",\"verdict\":\"malicious\",\"version\":\"0.0.27\"}"
+  },
+  {
+   "ecosystem": "npm",
+   "name": "fanza-baileys",
+   "version": "7.3.3",
+   "uploaded_at": "2026-12-27T00:04:43.379Z",
+   "flagged_at": "2026-12-27T00:05:10.340Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22362"
+   ],
+   "earliest_public": "2026-12-27T06:18:24.000Z",
+   "lead_hours": 6.2,
+   "osv_public_at": "2026-12-27T06:41:32.885Z",
+   "lead_hours_public": 6.6,
+   "commitment": "753ad25778322437e742f8c917fd2cf6026d386ceb395099408bd59811f3f5ae",
+   "batch": "commitments/2026-12-27/000715.txt",
+   "salt": "3b95215ab1ce0cee45bdff680c2b5540",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-27T00:05:10.340Z\",\"package\":\"fanza-baileys\",\"verdict\":\"malicious\",\"version\":\"7.3.3\"}"
+  },
+  {
+   "ecosystem": "npm",
+   "name": "supunfernando-bail",
+   "version": "0.0.28",
+   "uploaded_at": "2026-12-27T02:21:09.926Z",
+   "flagged_at": "2026-12-27T02:22:01.056Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22364"
+   ],
+   "earliest_public": "2026-12-26T23:14:28.000Z",
+   "lead_hours": -3.1,
+   "osv_public_at": "2026-12-26T23:14:28.000Z",
+   "lead_hours_public": -3.1,
+   "commitment": "39dbbc069faef5c6d774060bde2310f0d2a87a72f5848b037702be414028979f",
+   "batch": "commitments/2026-12-27/022323.txt",
+   "salt": "c343c508878a0a0239fb62c2132560e4",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-27T02:22:01.056Z\",\"package\":\"supunfernando-bail\",\"verdict\":\"malicious\",\"version\":\"0.0.28\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "centaur-sdk-py",
+   "version": "0.0.2",
+   "uploaded_at": "2026-12-27T05:56:54.989Z",
+   "flagged_at": "2026-12-27T05:56:59.093Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22366"
+   ],
+   "earliest_public": "2026-12-27T06:18:03.000Z",
+   "lead_hours": 0.4,
+   "osv_public_at": "2026-12-27T06:41:32.644Z",
+   "lead_hours_public": 0.7,
+   "commitment": "4b532a604b88afd343d39e5ae629e208236f9519f8c3aff8ef97d0f20a490e1f",
+   "batch": "commitments/2026-12-27/055851.txt",
+   "salt": "322827ea6130d89131620d51e1daed43",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-27T05:56:59.093Z\",\"package\":\"centaur-sdk-py\",\"verdict\":\"malicious\",\"version\":\"0.0.2\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "centaur-sdk-py",
+   "version": "1.0.2",
+   "uploaded_at": "2026-12-27T05:57:31.608Z",
+   "flagged_at": "2026-12-27T05:57:52.455Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22366"
+   ],
+   "earliest_public": "2026-12-27T06:18:30.000Z",
+   "lead_hours": 0.3,
+   "osv_public_at": "2026-12-27T06:41:32.991Z",
+   "lead_hours_public": 0.7,
+   "commitment": "462a509f64e6be2aeb794220834176954e092dcfb9074b0c60a442990ce76994",
+   "batch": "commitments/2026-12-27/060040.txt",
+   "salt": "122f1e8f6ac1d6259756b9f6598df9ea",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-27T05:57:52.455Z\",\"package\":\"centaur-sdk-py\",\"verdict\":\"malicious\",\"version\":\"1.0.2\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "centaur-sdk-py",
+   "version": "0.1.2",
+   "uploaded_at": "2026-12-27T05:57:29.690Z",
+   "flagged_at": "2026-12-27T05:57:52.455Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22366"
+   ],
+   "earliest_public": "2026-12-27T06:17:55.000Z",
+   "lead_hours": 0.3,
+   "osv_public_at": "2026-12-27T06:41:32.567Z",
+   "lead_hours_public": 0.7,
+   "commitment": "4dd8d0a2a24b6469ff11fa635af19a3bfda5caee65dd7f13e2bad029d8480366",
+   "batch": "commitments/2026-12-27/060040.txt",
+   "salt": "0e51ce57c467297e478bb31ef51d6c35",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-27T05:57:52.455Z\",\"package\":\"centaur-sdk-py\",\"verdict\":\"malicious\",\"version\":\"0.1.2\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "centaur-sdk-py",
+   "version": "0.2.1",
+   "uploaded_at": "2026-12-27T05:57:30.693Z",
+   "flagged_at": "2026-12-27T05:57:52.455Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22366"
+   ],
+   "earliest_public": "2026-12-27T06:18:10.000Z",
+   "lead_hours": 0.3,
+   "osv_public_at": "2026-12-27T06:41:32.713Z",
+   "lead_hours_public": 0.7,
+   "commitment": "c2eed6f8767af060fca15b7a1556297bd0da65c99f98a12c79b3c4aa106efb8d",
+   "batch": "commitments/2026-12-27/060040.txt",
+   "salt": "51162bdbec7d2b245bd0b38aba45d376",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-27T05:57:52.455Z\",\"package\":\"centaur-sdk-py\",\"verdict\":\"malicious\",\"version\":\"0.2.1\"}"
   }
  ],
  "sealed_revealed": [
