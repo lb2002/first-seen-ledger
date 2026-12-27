@@ -1,27 +1,27 @@
 {
  "version": 1,
- "updated": "2026-12-27T00:07:27.999Z",
+ "updated": "2026-12-27T00:15:37.460Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1385970,
-  "judged": 52457,
+  "scanned": 1386794,
+  "judged": 52476,
   "flagged": 251,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 184,
+  "confirmed": 185,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 209,
-   "confirmed": 152,
+   "confirmed": 153,
    "retracted": 1,
-   "open": 56,
-   "precisionDecided": 0.993
+   "open": 55,
+   "precisionDecided": 0.994
   },
   "medianLeadHoursPublic": 1,
-  "medianLeadHours": 0.6,
+  "medianLeadHours": 0.65,
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-27": {
-    "checked": 561,
+    "checked": 1385,
     "byEcosystem": {
-     "npm": 355,
-     "pypi": 62,
-     "crates": 86,
-     "openvsx": 6,
-     "huggingface": 49,
-     "rubygems": 3
+     "npm": 883,
+     "pypi": 134,
+     "crates": 231,
+     "openvsx": 9,
+     "huggingface": 120,
+     "rubygems": 8
     },
-    "judgedByAI": 30,
-    "medianSecondsUploadToVerdict": 53,
-    "sample": 517
+    "judgedByAI": 49,
+    "medianSecondsUploadToVerdict": 57,
+    "sample": 1319
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1376970,
-   "metaScore2": 163037,
-   "strongStaticRule": 16095,
-   "registryFact": 1026,
-   "judged": 51923,
+   "scanned": 1377794,
+   "metaScore2": 163100,
+   "strongStaticRule": 16100,
+   "registryFact": 1027,
+   "judged": 51942,
    "blockDecisionsBeforeGate": 2284,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 311,
-   "confirmed": 184,
+   "confirmed": 185,
    "retracted": 205
   },
   "sealed": {
-   "open": 17102,
-   "stamped": 17082,
-   "pending": 20,
-   "confirmed": 97
+   "open": 17107,
+   "stamped": 17101,
+   "pending": 6,
+   "confirmed": 98
   }
  },
  "flags": [
@@ -838,19 +838,6 @@
    ],
    "commitment": "0025d381fd3dc03c94d927dcbfd8eeb1c39a05615fd68b60c7b839c7a1484006",
    "batch": "commitments/2026-12-26/001852.txt",
-   "reported": null
-  },
-  {
-   "id": "a4ff531358131e811277544507b0536fa4e677218e0d1307dcca089770da1ba9",
-   "at": "2026-12-26T15:28:17.659Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "398ac4b267136f780ab2998d7bcd90d95ff3983b6c7f74089371fa9fc818dd80",
-   "batch": "commitments/2026-12-26/153024.txt",
    "reported": null
   },
   {
@@ -4574,6 +4561,26 @@
    "batch": "commitments/2026-12-25/082432.txt",
    "salt": "416b903cc41c50d75f01bdb18ff655e9",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-25T08:23:12.969Z\",\"package\":\"centaur-sdk\",\"verdict\":\"malicious\",\"version\":\"1.0.0\"}"
+  },
+  {
+   "ecosystem": "npm",
+   "name": "supunfernando-bail",
+   "version": "0.0.27",
+   "uploaded_at": "2026-12-26T15:27:56.693Z",
+   "flagged_at": "2026-12-26T15:28:17.659Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22364"
+   ],
+   "earliest_public": "2026-12-26T23:14:28.000Z",
+   "lead_hours": 7.8,
+   "osv_public_at": "2026-12-26T23:36:41.356Z",
+   "lead_hours_public": 8.1,
+   "commitment": "398ac4b267136f780ab2998d7bcd90d95ff3983b6c7f74089371fa9fc818dd80",
+   "batch": "commitments/2026-12-26/153024.txt",
+   "salt": "4482ff8bc3a6177525366399e68235da",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-26T15:28:17.659Z\",\"package\":\"supunfernando-bail\",\"verdict\":\"malicious\",\"version\":\"0.0.27\"}"
   }
  ],
  "sealed_revealed": [
@@ -6458,6 +6465,26 @@
    "batch": "commitments/2026-12-22/sealed-123027.txt",
    "salt": "f03090d0e63405adc8c5f691751824c3",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-22T12:07:03.567Z\",\"package\":\"test-forge-utils-helper\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.2\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "pkgdiagpygl6ybc",
+   "version": "0.0.1",
+   "recorded_at": "2026-12-26T22:20:46.158Z",
+   "verdict": "suspicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22360"
+   ],
+   "earliest_public": "2026-12-26T22:43:11.141Z",
+   "osv_public_at": "2026-12-26T23:09:48.778Z",
+   "commitment": "982ce54f0449086f3cf908be7f16423282f96caafd6324c2b7ebdf058881ebf1",
+   "batch": "commitments/2026-12-26/sealed-222218.txt",
+   "salt": "61d30f1cd67c7c1b3108a1df26aa8c99",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-26T22:20:46.158Z\",\"package\":\"pkgdiagpygl6ybc\",\"verdict\":\"watch:suspicious\",\"version\":\"0.0.1\"}"
   }
  ]
 }
