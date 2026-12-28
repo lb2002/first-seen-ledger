@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-28T18:36:00.109Z",
+ "updated": "2026-12-28T20:49:08.762Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1671217,
-  "judged": 63008,
-  "flagged": 272,
+  "scanned": 1689543,
+  "judged": 63569,
+  "flagged": 274,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 203,
+  "confirmed": 204,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
-   "flagged": 230,
-   "confirmed": 171,
+   "flagged": 232,
+   "confirmed": 172,
    "retracted": 1,
-   "open": 58,
+   "open": 59,
    "precisionDecided": 0.994
   },
   "medianLeadHoursPublic": 1,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-28": {
-    "checked": 132796,
+    "checked": 151122,
     "byEcosystem": {
-     "npm": 97930,
-     "crates": 14104,
-     "openvsx": 854,
-     "pypi": 11836,
-     "huggingface": 7041,
-     "rubygems": 1031
+     "npm": 110111,
+     "crates": 15920,
+     "openvsx": 958,
+     "pypi": 13556,
+     "huggingface": 9449,
+     "rubygems": 1128
     },
-    "judgedByAI": 4738,
-    "medianSecondsUploadToVerdict": 38,
+    "judgedByAI": 5299,
+    "medianSecondsUploadToVerdict": 58,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1662217,
-   "metaScore2": 185815,
-   "strongStaticRule": 19362,
-   "registryFact": 1257,
-   "judged": 62474,
-   "blockDecisionsBeforeGate": 2468,
+   "scanned": 1680543,
+   "metaScore2": 188199,
+   "strongStaticRule": 19542,
+   "registryFact": 1277,
+   "judged": 63035,
+   "blockDecisionsBeforeGate": 2478,
    "alreadyRemovedByRegistry": 41928,
-   "ledger": 332,
-   "confirmed": 203,
+   "ledger": 334,
+   "confirmed": 204,
    "retracted": 205
   },
   "sealed": {
-   "open": 20926,
-   "stamped": 20888,
-   "pending": 38,
-   "confirmed": 103
+   "open": 21131,
+   "stamped": 21123,
+   "pending": 8,
+   "confirmed": 104
   }
  },
  "flags": [
@@ -881,15 +881,27 @@
    "reported": null
   },
   {
-   "id": "13b3f3c829afca4f3586ccdb320b819cf9d0076c959a0355871714a326f76993",
-   "at": "2026-12-28T18:31:02.246Z",
-   "category": "remote_payload",
+   "id": "70f789af781964ef088b8b4414bb5ab6690fc5355da7e73a32882154f26ac937",
+   "at": "2026-12-28T19:26:59.139Z",
+   "category": "other",
    "basis": [
     "theft",
     "judge"
    ],
-   "commitment": "9754c187c58a28c71444e8d7f8c45d361b163144447265d923ad38765e7ceecd",
-   "batch": "commitments/2026-12-28/183552.txt",
+   "commitment": "193c372621f068261c3603e4191f1659099ec532ee5be539ed54cfc5a68a194e",
+   "batch": "commitments/2026-12-28/192817.txt",
+   "reported": null
+  },
+  {
+   "id": "fe29df26ed4441cf9e9787b993c31659da925041e92ad97a0584b54796591d81",
+   "at": "2026-12-28T20:41:55.499Z",
+   "category": "other",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "commitment": "a70c8a59a769321a9f957fc53055457a7eb63fc9f15e243a005cfa50afed8800",
+   "batch": "commitments/2026-12-28/204319.txt",
    "reported": null
   }
  ],
@@ -4976,6 +4988,26 @@
    "batch": "commitments/2026-12-28/105705.txt",
    "salt": "41c61c8a1a5f22435c485cd959e4e0f6",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-28T10:56:11.120Z\",\"package\":\"@xsat34/baileys\",\"verdict\":\"malicious\",\"version\":\"7.0.2\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "ebay-order-management-python-sdk",
+   "version": "0.0.2",
+   "uploaded_at": "2026-12-28T18:30:55.388Z",
+   "flagged_at": "2026-12-28T18:31:02.246Z",
+   "reported": null,
+   "category": "remote_payload",
+   "osv_ids": [
+    "MAL-2026-22410"
+   ],
+   "earliest_public": "2026-12-28T19:27:09.116Z",
+   "lead_hours": 0.9,
+   "osv_public_at": "2026-12-28T19:37:27.493Z",
+   "lead_hours_public": 1.1,
+   "commitment": "9754c187c58a28c71444e8d7f8c45d361b163144447265d923ad38765e7ceecd",
+   "batch": "commitments/2026-12-28/183552.txt",
+   "salt": "881f11f9d19554c6bf9b45930957f887",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-28T18:31:02.246Z\",\"package\":\"ebay-order-management-python-sdk\",\"verdict\":\"suspicious\",\"version\":\"0.0.2\"}"
   }
  ],
  "sealed_revealed": [
@@ -6972,6 +7004,26 @@
    "batch": "commitments/2026-12-28/sealed-061812.txt",
    "salt": "337db788e2b31759f23bb9ff0ae0bba4",
    "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-28T06:06:21.755Z\",\"package\":\"DsadW2DASbro/kw-mal\",\"verdict\":\"watch:malicious\",\"version\":\"76d5a7c447dd77cfd8923e4b80b8e4840cadf704\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "@shvmkj/shipsy-child-canary",
+   "version": "1.0.3",
+   "recorded_at": "2026-12-27T19:48:14.357Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22378"
+   ],
+   "earliest_public": "2026-12-28T16:35:57.000Z",
+   "osv_public_at": "2026-12-28T17:17:29.418Z",
+   "commitment": "cb1594c552566b62fe657663e98a8d5dd64ac8e7d46c8af1f6a1d98bbeec30a3",
+   "batch": "commitments/2026-12-27/sealed-201419.txt",
+   "salt": "2d6250d8b76630d66d031ccc2ff007ca",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-27T19:48:14.357Z\",\"package\":\"@shvmkj/shipsy-child-canary\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.3\"}"
   }
  ]
 }
