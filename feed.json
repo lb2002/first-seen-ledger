@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-27T23:30:46.214Z",
+ "updated": "2026-12-28T00:40:23.116Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1535523,
-  "judged": 58179,
+  "scanned": 1542861,
+  "judged": 58430,
   "flagged": 261,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -25,20 +25,6 @@
   "reportsFiledByUs": 10,
   "unstampedConfirmed": 4,
   "days": {
-   "2026-12-25": {
-    "checked": 149045,
-    "byEcosystem": {
-     "npm": 105608,
-     "crates": 18207,
-     "pypi": 13146,
-     "huggingface": 10550,
-     "rubygems": 676,
-     "openvsx": 858
-    },
-    "judgedByAI": 5958,
-    "medianSecondsUploadToVerdict": 34,
-    "sample": 2000
-   },
    "2026-12-26": {
     "checked": 145480,
     "byEcosystem": {
@@ -54,38 +40,52 @@
     "sample": 2000
    },
    "2026-12-27": {
-    "checked": 150114,
+    "checked": 153012,
     "byEcosystem": {
-     "npm": 104105,
-     "pypi": 12528,
-     "crates": 20084,
-     "openvsx": 838,
-     "huggingface": 11867,
-     "rubygems": 692
+     "npm": 106108,
+     "pypi": 12767,
+     "crates": 20507,
+     "openvsx": 856,
+     "huggingface": 12079,
+     "rubygems": 695
     },
-    "judgedByAI": 5752,
-    "medianSecondsUploadToVerdict": 39,
+    "judgedByAI": 5843,
+    "medianSecondsUploadToVerdict": 46,
+    "sample": 2000
+   },
+   "2026-12-28": {
+    "checked": 4440,
+    "byEcosystem": {
+     "npm": 3108,
+     "crates": 553,
+     "openvsx": 39,
+     "pypi": 444,
+     "huggingface": 288,
+     "rubygems": 8
+    },
+    "judgedByAI": 160,
+    "medianSecondsUploadToVerdict": 65.5,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1526523,
-   "metaScore2": 174936,
-   "strongStaticRule": 17748,
-   "registryFact": 1114,
-   "judged": 57645,
-   "blockDecisionsBeforeGate": 2378,
+   "scanned": 1533861,
+   "metaScore2": 175518,
+   "strongStaticRule": 17824,
+   "registryFact": 1121,
+   "judged": 57896,
+   "blockDecisionsBeforeGate": 2383,
    "alreadyRemovedByRegistry": 41927,
    "ledger": 321,
    "confirmed": 195,
    "retracted": 205
   },
   "sealed": {
-   "open": 19029,
-   "stamped": 18998,
-   "pending": 31,
-   "confirmed": 100
+   "open": 19114,
+   "stamped": 19078,
+   "pending": 36,
+   "confirmed": 101
   }
  },
  "flags": [
@@ -6723,6 +6723,24 @@
    "batch": "commitments/2026-12-27/sealed-192735.txt",
    "salt": "7b6b4e9fc5fdb0d3c17c480d0802f65e",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-27T19:14:48.947Z\",\"package\":\"@shvmkj/shipsy-child-canary\",\"verdict\":\"watch:malicious\",\"version\":\"1.0.2\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "@usaa-grp-payments-web-experience/bk-aem-tools",
+   "version": "9.9.10",
+   "recorded_at": "2026-12-27T18:12:51.922Z",
+   "verdict": "benign",
+   "basis": [],
+   "osv_ids": [
+    "MAL-2026-22379"
+   ],
+   "earliest_public": "2026-12-27T20:06:55.000Z",
+   "osv_public_at": "2026-12-27T20:10:52.285Z",
+   "commitment": "1b03ad307a0023f65fa2a63153be6d9f0e2afb5a97abfdd27aa153ee1d7e929d",
+   "batch": "commitments/2026-12-27/sealed-182217.txt",
+   "salt": "5610db83f82afd95068dfff7b31c3e11",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-27T18:12:51.922Z\",\"package\":\"@usaa-grp-payments-web-experience/bk-aem-tools\",\"verdict\":\"watch:benign\",\"version\":\"9.9.10\"}"
   }
  ]
 }
