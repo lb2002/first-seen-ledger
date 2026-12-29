@@ -1,53 +1,286 @@
 {
- "at": "2026-12-28T07:29:27.895Z",
+ "at": "2026-12-29T07:29:41.012Z",
  "window": {
-  "from": "2026-12-21T07:29:27.895Z",
-  "to": "2026-12-28T06:29:27.895Z",
-  "logsFrom": "2026-12-20T00:00:01.188Z"
+  "from": "2026-12-22T07:29:41.012Z",
+  "to": "2026-12-29T06:29:41.012Z",
+  "logsFrom": "2026-12-21T00:00:05.042Z"
  },
  "osv": {
   "advisories": 212,
-  "versions": 256,
-  "rangeOnly": 89,
-  "errors": [
-   "MAL-2026-22380: fetch failed"
-  ]
+  "versions": 255,
+  "rangeOnly": 104,
+  "errors": []
  },
  "outcome": {
-  "flagged_before": 66,
+  "flagged_before": 55,
   "flagged_after": 0,
-  "passed": 118,
+  "passed": 112,
   "retracted": 0,
   "removed_before_fetch": 0,
   "dropped": 0,
   "skipped": 0,
-  "not_seen": 72
+  "not_seen": 88
  },
- "recallSeen": 35.9,
- "coverage": 71.9,
+ "recallSeen": 32.9,
+ "coverage": 65.5,
  "leadMinutes": {
-  "vsPublicMedian": 50.574416666666664,
-  "vsOsvMedian": 36.21693333333333,
-  "n": 66
+  "vsPublicMedian": 49.345933333333335,
+  "vsOsvMedian": 27.7696,
+  "n": 55
  },
  "ledger": {
-  "flagged": 133,
-  "confirmed": 81,
+  "flagged": 116,
+  "confirmed": 69,
   "retracted": 0,
-  "open": 52,
+  "open": 47,
   "precisionDecided": 100
  },
  "misses": [
   {
-   "id": "MAL-2026-22381",
-   "key": "npm:magpie-privacy-jp@0.1.0",
+   "id": "MAL-2026-22430",
+   "key": "npm:pixel-shell-assets-c5ee22@1.0.0",
    "kind": "passed",
-   "osvAt": "2026-12-28T00:09:41.000Z",
-   "publicAt": "2026-12-28T00:38:22.964Z",
+   "osvAt": "2026-12-29T03:33:26.000Z",
+   "publicAt": "2026-12-29T03:49:23.227Z",
    "flaggedAt": null,
-   "seenAt": "2026-12-28T00:09:18.648Z",
-   "decision": "norecent",
+   "seenAt": "2026-12-28T04:46:40.410Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "secret_paths",
+    "dynamic_eval"
+   ]
+  },
+  {
+   "id": "MAL-2026-22297",
+   "key": "npm:@vinzzstarid/baileys@7.0.4",
+   "kind": "passed",
+   "osvAt": "2026-12-23T05:35:42.000Z",
+   "publicAt": "2026-12-23T05:37:18.107Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-23T04:27:02.821Z",
+   "decision": "pass",
+   "triage": 3,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22311",
+   "key": "npm:mzazibaileys@2.3.0",
+   "kind": "passed",
+   "osvAt": "2026-12-24T02:12:25.000Z",
+   "publicAt": "2026-12-24T02:15:29.830Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-23T14:01:33.884Z",
+   "decision": "warn",
    "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22311",
+   "key": "npm:mzazibaileys@2.3.2",
+   "kind": "passed",
+   "osvAt": "2026-12-24T02:13:06.000Z",
+   "publicAt": "2026-12-24T02:15:30.295Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-23T16:20:54.369Z",
+   "decision": "pass",
+   "triage": 3,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22311",
+   "key": "npm:mzazibaileys@2.3.1",
+   "kind": "passed",
+   "osvAt": "2026-12-24T02:12:32.000Z",
+   "publicAt": "2026-12-24T02:15:29.901Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-23T15:50:20.042Z",
+   "decision": "pass",
+   "triage": 3,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22356",
+   "key": "npm:awan-baileys@1.0.0",
+   "kind": "passed",
+   "osvAt": "2026-12-25T14:37:16.000Z",
+   "publicAt": "2026-12-25T15:11:05.243Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T12:45:43.882Z",
+   "decision": "pass",
+   "triage": 4,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22356",
+   "key": "npm:awan-baileys@1.0.2",
+   "kind": "passed",
+   "osvAt": "2026-12-25T18:28:22.000Z",
+   "publicAt": "2026-12-25T18:36:50.537Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T14:55:07.362Z",
+   "decision": "pass",
+   "triage": 4,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22356",
+   "key": "npm:awan-baileys@1.0.3",
+   "kind": "passed",
+   "osvAt": "2026-12-25T20:52:13.000Z",
+   "publicAt": "2026-12-25T21:10:04.903Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T18:23:43.484Z",
+   "decision": "pass",
+   "triage": 5,
+   "rules": [
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22411",
+   "key": "npm:@id-verne/bb-browser@2026.1225.122415",
+   "kind": "passed",
+   "osvAt": "2026-12-28T19:47:20.000Z",
+   "publicAt": "2026-12-28T20:34:15.830Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T12:50:39.643Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22411",
+   "key": "npm:@id-verne/bb-browser@2026.1226.145050",
+   "kind": "passed",
+   "osvAt": "2026-12-28T22:03:45.000Z",
+   "publicAt": "2026-12-28T22:17:42.404Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T15:09:15.049Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "child_process",
+    "secret_paths",
+    "host_fingerprint",
+    "network_call",
+    "detached_spawn",
+    "dynamic_eval",
+    "high_entropy_blob"
+   ]
+  },
+  {
+   "id": "MAL-2026-22335",
+   "key": "npm:@vantaloom/plugin-conversations@3.3.0-win32-x64",
+   "kind": "passed",
+   "osvAt": "2026-12-24T16:30:06.000Z",
+   "publicAt": "2026-12-24T17:17:45.736Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-23T09:12:45.168Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22412",
+   "key": "npm:@mnemon-dev/mneko@1.0.0-win32-x64",
+   "kind": "passed",
+   "osvAt": "2026-12-28T19:53:00.000Z",
+   "publicAt": "2026-12-28T20:34:15.859Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-22T19:36:24.413Z",
+   "decision": "gaveup",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22325",
+   "key": "npm:ip-simple-helper@1.0.0",
+   "kind": "passed",
+   "osvAt": "2026-12-24T14:24:02.000Z",
+   "publicAt": "2026-12-24T14:37:38.393Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-24T12:06:00.704Z",
+   "decision": "block",
+   "triage": 7,
+   "rules": [
+    "network_call"
+   ]
+  },
+  {
+   "id": "MAL-2026-22329",
+   "key": "npm:mtsso-token-exchange@1.0.0",
+   "kind": "passed",
+   "osvAt": "2026-12-24T14:24:46.000Z",
+   "publicAt": "2026-12-24T14:37:38.863Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-24T12:14:21.599Z",
+   "decision": "block",
+   "triage": 7,
+   "rules": [
+    "network_call"
+   ]
+  },
+  {
+   "id": "MAL-2026-22329",
+   "key": "npm:mtsso-token-exchange@99.0.0",
+   "kind": "passed",
+   "osvAt": "2026-12-24T14:24:38.000Z",
+   "publicAt": "2026-12-24T14:37:38.783Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-24T12:22:29.390Z",
+   "decision": "block",
+   "triage": 11,
+   "rules": [
+    "network_call"
+   ]
+  },
+  {
+   "id": "MAL-2026-22329",
+   "key": "npm:mtsso-token-exchange@3.4.0",
+   "kind": "passed",
+   "osvAt": "2026-12-24T14:24:32.000Z",
+   "publicAt": "2026-12-24T14:37:38.702Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-24T12:23:43.245Z",
+   "decision": "warn",
+   "triage": 7,
+   "rules": [
+    "network_call"
+   ]
+  },
+  {
+   "id": "MAL-2026-22357",
+   "key": "npm:oh-my-gigabytes-win32-x64@0.4.1",
+   "kind": "passed",
+   "osvAt": "2026-12-26T01:41:20.000Z",
+   "publicAt": "2026-12-26T02:20:54.423Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-24T05:09:29.508Z",
+   "decision": "pass",
+   "triage": 0,
    "rules": []
   },
   {
@@ -63,6 +296,80 @@
    "rules": [
     "network_call"
    ]
+  },
+  {
+   "id": "MAL-2026-22386",
+   "key": "npm:apmixbot@1.0.1",
+   "kind": "passed",
+   "osvAt": "2026-12-28T17:05:58.000Z",
+   "publicAt": "2026-12-28T17:10:23.825Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-28T01:25:47.281Z",
+   "decision": "block",
+   "triage": 17,
+   "rules": [
+    "host_fingerprint",
+    "network_call",
+    "recon_beacon"
+   ]
+  },
+  {
+   "id": "MAL-2026-22387",
+   "key": "npm:cintaa-baileys@2.0.1",
+   "kind": "passed",
+   "osvAt": "2026-12-28T17:05:24.000Z",
+   "publicAt": "2026-12-28T17:10:23.478Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-28T06:52:32.171Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22387",
+   "key": "npm:cintaa-baileys@1.0.8",
+   "kind": "passed",
+   "osvAt": "2026-12-28T17:05:36.000Z",
+   "publicAt": "2026-12-28T17:10:23.606Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-28T05:29:08.081Z",
+   "decision": "block",
+   "triage": 18,
+   "rules": [
+    "network_call",
+    "hardcoded_channel",
+    "child_process",
+    "detached_spawn",
+    "channel_autofollow"
+   ]
+  },
+  {
+   "id": "MAL-2026-22383",
+   "key": "npm:@apmixbot/dsh-api-gateway@0.2.1-rc.2",
+   "kind": "passed",
+   "osvAt": "2026-12-28T17:05:52.000Z",
+   "publicAt": "2026-12-28T17:10:23.755Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-28T01:40:26.386Z",
+   "decision": "block",
+   "triage": 17,
+   "rules": [
+    "host_fingerprint",
+    "network_call",
+    "recon_beacon"
+   ]
+  },
+  {
+   "id": "MAL-2026-22381",
+   "key": "npm:magpie-privacy-jp@0.1.0",
+   "kind": "passed",
+   "osvAt": "2026-12-28T00:09:41.000Z",
+   "publicAt": "2026-12-28T00:38:22.964Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-28T00:09:18.648Z",
+   "decision": "norecent",
+   "triage": null,
+   "rules": []
   },
   {
    "id": "MAL-2026-22379",
@@ -271,66 +578,6 @@
    "rules": []
   },
   {
-   "id": "MAL-2026-22357",
-   "key": "npm:oh-my-gigabytes-win32-x64@0.4.1",
-   "kind": "passed",
-   "osvAt": "2026-12-26T01:41:20.000Z",
-   "publicAt": "2026-12-26T02:20:54.423Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T05:09:29.508Z",
-   "decision": "pass",
-   "triage": 0,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22356",
-   "key": "npm:awan-baileys@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-25T14:37:16.000Z",
-   "publicAt": "2026-12-25T15:11:05.243Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-25T12:45:43.882Z",
-   "decision": "pass",
-   "triage": 4,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22356",
-   "key": "npm:awan-baileys@1.0.2",
-   "kind": "passed",
-   "osvAt": "2026-12-25T18:28:22.000Z",
-   "publicAt": "2026-12-25T18:36:50.537Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-25T14:55:07.362Z",
-   "decision": "pass",
-   "triage": 4,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22356",
-   "key": "npm:awan-baileys@1.0.3",
-   "kind": "passed",
-   "osvAt": "2026-12-25T20:52:13.000Z",
-   "publicAt": "2026-12-25T21:10:04.903Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-25T18:23:43.484Z",
-   "decision": "pass",
-   "triage": 5,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
    "id": "MAL-2026-22349",
    "key": "npm:@gcss/win32-x64@1.0.1",
    "kind": "passed",
@@ -445,18 +692,6 @@
   },
   {
    "id": "MAL-2026-22296",
-   "key": "npm:termtint@1.0.1",
-   "kind": "passed",
-   "osvAt": "2026-12-23T02:10:04.000Z",
-   "publicAt": "2026-12-23T02:21:59.208Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T21:03:53.067Z",
-   "decision": "pass",
-   "triage": 1,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22296",
    "key": "npm:termtint@1.0.2",
    "kind": "passed",
    "osvAt": "2026-12-23T02:10:04.000Z",
@@ -465,18 +700,6 @@
    "seenAt": "2026-12-21T06:31:41.123Z",
    "decision": "pass",
    "triage": 0,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22335",
-   "key": "npm:@vantaloom/plugin-conversations@3.3.0-win32-x64",
-   "kind": "passed",
-   "osvAt": "2026-12-24T16:30:06.000Z",
-   "publicAt": "2026-12-24T17:17:45.736Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T09:12:45.168Z",
-   "decision": "warn",
-   "triage": null,
    "rules": []
   },
   {
@@ -508,231 +731,50 @@
     "network_call",
     "host_fingerprint"
    ]
-  },
-  {
-   "id": "MAL-2026-22327",
-   "key": "npm:mtsso-introspect-token@10.1.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:23:13.000Z",
-   "publicAt": "2026-12-24T14:37:38.055Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T13:47:53.973Z",
-   "decision": "warn",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22325",
-   "key": "npm:ip-simple-helper@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:02.000Z",
-   "publicAt": "2026-12-24T14:37:38.393Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:06:00.704Z",
-   "decision": "block",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22330",
-   "key": "npm:oa-skill@10.1.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:23:47.000Z",
-   "publicAt": "2026-12-24T14:37:38.325Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T13:45:05.311Z",
-   "decision": "block",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22326",
-   "key": "npm:mtsso-identity-skills-official@10.1.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:23:30.000Z",
-   "publicAt": "2026-12-24T14:37:38.130Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T13:45:23.638Z",
-   "decision": "warn",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22328",
-   "key": "npm:mtsso-skills-official@10.1.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:23:39.000Z",
-   "publicAt": "2026-12-24T14:37:38.219Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T13:45:42.038Z",
-   "decision": "block",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22329",
-   "key": "npm:mtsso-token-exchange@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:46.000Z",
-   "publicAt": "2026-12-24T14:37:38.863Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:14:21.599Z",
-   "decision": "block",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22329",
-   "key": "npm:mtsso-token-exchange@99.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:38.000Z",
-   "publicAt": "2026-12-24T14:37:38.783Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:22:29.390Z",
-   "decision": "block",
-   "triage": 11,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22329",
-   "key": "npm:mtsso-token-exchange@3.4.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:32.000Z",
-   "publicAt": "2026-12-24T14:37:38.702Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:23:43.245Z",
-   "decision": "warn",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22311",
-   "key": "npm:mzazibaileys@2.3.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T02:12:25.000Z",
-   "publicAt": "2026-12-24T02:15:29.830Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T14:01:33.884Z",
-   "decision": "warn",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22311",
-   "key": "npm:mzazibaileys@2.3.2",
-   "kind": "passed",
-   "osvAt": "2026-12-24T02:13:06.000Z",
-   "publicAt": "2026-12-24T02:15:30.295Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T16:20:54.369Z",
-   "decision": "pass",
-   "triage": 3,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22311",
-   "key": "npm:mzazibaileys@2.3.1",
-   "kind": "passed",
-   "osvAt": "2026-12-24T02:12:32.000Z",
-   "publicAt": "2026-12-24T02:15:29.901Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T15:50:20.042Z",
-   "decision": "pass",
-   "triage": 3,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22297",
-   "key": "npm:@vinzzstarid/baileys@7.0.4",
-   "kind": "passed",
-   "osvAt": "2026-12-23T05:35:42.000Z",
-   "publicAt": "2026-12-23T05:37:18.107Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T04:27:02.821Z",
-   "decision": "pass",
-   "triage": 3,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.5",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-21T04:34:13.966Z",
-   "decision": "pass",
-   "triage": 10,
-   "rules": [
-    "child_process",
-    "host_fingerprint"
-   ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.3",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T23:24:48.985Z",
-   "decision": "pass",
-   "triage": 10,
-   "rules": [
-    "child_process",
-    "host_fingerprint"
-   ]
-  },
-  {
-   "id": "MAL-2026-22191",
-   "key": "npm:void-lang@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-21T14:47:11.000Z",
-   "publicAt": "2026-12-21T15:18:08.672Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-20T07:02:01.157Z",
-   "decision": "pass",
-   "triage": 9,
-   "rules": [
-    "child_process"
-   ]
   }
  ],
  "notSeen": [
-  "npm:aemeat-baileys@1.5.9",
+  "npm:@whatsva/baileys-interactive-message@4.2.12",
+  "npm:@whatsva/baileys-interactive-message@4.2.13",
+  "npm:@whatsva/baileys-interactive-message@4.2.14",
+  "npm:@whatsva/baileys-interactive-message@4.2.15",
+  "npm:@whatsva/baileys-interactive-message@4.2.16",
+  "npm:@lendkxa/baileys@0.1.0",
+  "npm:zwplayervue3@1.1.13",
+  "npm:zwplayervue3@1.1.12",
+  "npm:zwplayervue3@1.1.11",
+  "npm:zwplayervue3@1.1.10",
+  "npm:zwplayervue3@1.1.9",
+  "npm:zwplayervue3@1.1.8",
+  "npm:zwplayervue3@1.1.7",
+  "npm:zwplayervue3@1.1.6",
+  "npm:zwplayervue3@1.1.5",
+  "npm:zwplayervue3@1.1.4",
+  "npm:zwplayervue3@1.1.3",
+  "npm:zwplayervue3@1.1.2",
+  "npm:zwplayervue3@1.1.1",
+  "npm:zwplayervue3@1.1.0",
+  "npm:zwplayervue3@1.0.36",
+  "npm:zwplayervue3@1.0.35",
+  "npm:zwplayervue3@1.0.34",
+  "npm:zwplayervue3@1.0.33",
+  "npm:zwplayervue3@1.0.32",
+  "npm:zwplayervue3@1.0.31",
+  "npm:zwplayervue3@1.0.30",
+  "npm:zwplayervue3@1.0.29",
+  "npm:zwplayervue3@1.0.28",
+  "npm:zwplayervue3@1.0.27",
+  "npm:zwplayervue3@1.0.26",
+  "npm:zwplayervue3@1.0.25",
+  "npm:zwplayervue3@1.0.24",
+  "npm:zwplayervue3@1.0.23",
+  "npm:zwplayervue3@1.0.22",
+  "npm:zwplayervue3@1.0.21",
+  "npm:zwplayervue3@1.0.20",
+  "npm:zwplayervue3@1.0.19",
+  "npm:termtint@1.0.1",
   "npm:termtint@1.0.0",
   "npm:dsh-plugin-realtime-agent@0.0.3",
-  "npm:@cynb666/taffy-ver@1.0.9",
-  "npm:@cynb666/taffy-ver@1.0.10",
-  "npm:@cynb666/taffy-ver@1.0.8",
   "npm:@dcdavidev/thehouse-win32-x64@2.9.1",
   "npm:@johnruff215-dev/solana-wallet-tracker@1.0.0",
   "npm:@johnruff215-dev/solana-wallet-tracker@1.0.1",
@@ -746,59 +788,40 @@
   "npm:@lexzytechasia/baileys@1.4.7",
   "npm:@lexzytechasia/baileys@1.4.8",
   "npm:dsh-meeting-plugin@0.9.0",
-  "npm:@rydaimut/baileys@1.0.0",
-  "npm:felicia-baileys@1.0.0",
-  "npm:felicia-baileys@1.0.1",
-  "npm:felicia-baileys-beta@1.0.5",
-  "npm:@orbix12/baileyss@2.1.0",
-  "npm:z123-gate@1.0.3",
-  "npm:@startvibecoding/vibe-browser-win32-x64@0.1.6",
-  "npm:@bebiks-npmreg-org/test-tarlink-4b00a3@1.1.35",
-  "npm:b4n1-secrets@0.1.5",
-  "npm:reindiandikarc-baileys@7.0.0-rc13.2",
-  "npm:@bebiks-npmreg-org/test-mxss-small@1.0.2",
-  "npm:@bebiks-npmreg-org/test-mxss-small@1.0.3",
-  "npm:@bebiks-npmweb-org/test-npm-xss-meta@1.0.0",
-  "npm:@bebiks-npmweb-org/test-npm-xss-meta@1.0.2",
-  "npm:@bebiks-npmreg-org/test-mxss-1@1.0.1",
-  "npm:dopplerlaziza@1.0.0",
-  "npm:baileys-2026@1.2.1",
-  "npm:baileys-2026@1.2.2",
-  "npm:baileys-2026@1.3.0",
-  "npm:baileys-2026@1.2.0",
-  "npm:license-update-checker@1.0.0",
-  "npm:@hivey/cli@0.9.208",
   "pypi:heleket-fixtures@1.0.0",
   "pypi:heleket-fixtures@1.0.1",
   "pypi:heleket-fixtures@1.1.0",
+  "pypi:heleket-fixtures@1.1.1",
   "pypi:usdt-invoice-no-kyc@1.0.1",
   "pypi:usdt-invoice-no-kyc@1.1.0",
   "pypi:usdt-invoice-no-kyc@1.2.0",
   "pypi:usdt-invoice-no-kyc@1.2.1",
   "pypi:usdt-invoice-no-kyc@1.3.0",
+  "pypi:usdt-invoice-no-kyc@1.3.1",
   "pypi:legacy-heleket-gateway@1.0.0",
   "pypi:legacy-heleket-gateway@1.0.1",
   "pypi:legacy-heleket-gateway@1.1.0",
+  "pypi:legacy-heleket-gateway@1.1.1",
   "pypi:heleket-invoice-creation@1.0.0",
   "pypi:heleket-invoice-creation@1.0.1",
   "pypi:heleket-invoice-creation@1.0.2",
   "pypi:heleket-invoice-creation@1.0.3",
   "pypi:heleket-invoice-creation@1.1.0",
+  "pypi:heleket-invoice-creation@1.1.1",
   "pypi:heleket-payment-statuses@1.0.0",
   "pypi:heleket-payment-statuses@1.0.1",
   "pypi:heleket-payment-statuses@1.1.0",
+  "pypi:heleket-payment-statuses@1.1.1",
   "pypi:centaur-sdk@0.0.1",
   "pypi:centaur-sdk@0.1.0",
   "pypi:centaur-sdk@0.1.1",
+  "pypi:alkosw4r@1.0.0",
   "pypi:claudeeyes@1.0.4",
   "pypi:claudeeyes@1.0.5",
   "pypi:claudeeyes@1.1.0",
   "pypi:claudeeyes@1.2.0",
   "pypi:wsebetvsex@1.2.0",
-  "pypi:pyxcp@0.31.1",
-  "crates:pyapi@0.1.1",
-  "crates:warm-cache@0.1.0",
-  "crates:pure-bigint-internal@1.150.0"
+  "pypi:pyxcp@0.31.1"
  ],
  "note": "OSV malware advisories are outside labels the engine was not tuned on that day. not_seen includes versions published before the logs start or removed within seconds; the npm feed only lists packages, not unpublished versions."
 }
