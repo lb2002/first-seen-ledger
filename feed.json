@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-30T13:13:11.646Z",
+ "updated": "2026-12-30T14:22:08.883Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1978202,
-  "judged": 73751,
+  "scanned": 1988455,
+  "judged": 74023,
   "flagged": 298,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 222,
+  "confirmed": 223,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 256,
-   "confirmed": 190,
+   "confirmed": 191,
    "retracted": 1,
-   "open": 65,
+   "open": 64,
    "precisionDecided": 0.995
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-30": {
-    "checked": 90661,
+    "checked": 100914,
     "byEcosystem": {
-     "npm": 67202,
-     "pypi": 7976,
-     "crates": 10285,
-     "huggingface": 4026,
-     "rubygems": 510,
-     "openvsx": 662
+     "npm": 75004,
+     "pypi": 8907,
+     "crates": 11480,
+     "huggingface": 4237,
+     "rubygems": 567,
+     "openvsx": 719
     },
-    "judgedByAI": 3327,
-    "medianSecondsUploadToVerdict": 79,
+    "judgedByAI": 3599,
+    "medianSecondsUploadToVerdict": 56,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1969202,
-   "metaScore2": 210970,
-   "strongStaticRule": 22686,
-   "registryFact": 1565,
-   "judged": 73217,
-   "blockDecisionsBeforeGate": 2653,
+   "scanned": 1979455,
+   "metaScore2": 211773,
+   "strongStaticRule": 22797,
+   "registryFact": 1570,
+   "judged": 73489,
+   "blockDecisionsBeforeGate": 2658,
    "alreadyRemovedByRegistry": 41928,
    "ledger": 358,
-   "confirmed": 222,
+   "confirmed": 223,
    "retracted": 205
   },
   "sealed": {
-   "open": 24891,
-   "stamped": 24841,
-   "pending": 50,
+   "open": 25007,
+   "stamped": 24967,
+   "pending": 40,
    "confirmed": 115
   }
  },
@@ -838,18 +838,6 @@
    ],
    "commitment": "a70c8a59a769321a9f957fc53055457a7eb63fc9f15e243a005cfa50afed8800",
    "batch": "commitments/2026-12-28/204319.txt",
-   "reported": null
-  },
-  {
-   "id": "271d9cc8c9aede794f94494b31edf5b1e136342c3b15122d9b58edd04d42e744",
-   "at": "2026-12-28T22:13:03.478Z",
-   "category": "other",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "7e639f7d2b532338a67498152763c945854b1b5dd4f5e7f9a3e9f7ce32f8f099",
-   "batch": "commitments/2026-12-28/221322.txt",
    "reported": null
   },
   {
@@ -5174,6 +5162,24 @@
    "batch": "commitments/2026-12-28/183552.txt",
    "salt": "881f11f9d19554c6bf9b45930957f887",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-28T18:31:02.246Z\",\"package\":\"ebay-order-management-python-sdk\",\"verdict\":\"suspicious\",\"version\":\"0.0.2\"}"
+  },
+  {
+   "ecosystem": "huggingface",
+   "name": "empwld/Qwen3-0.6B-Preview",
+   "version": "049f567d49a137c74b65cf75b67d5e3e0eac509b",
+   "uploaded_at": "2026-12-28T22:12:12.000Z",
+   "flagged_at": "2026-12-28T22:13:03.478Z",
+   "reported": null,
+   "category": "other",
+   "confirmed_by": "Hugging Face takedown",
+   "hub_disabled_seen_at": "2026-12-30T14:19:02.725Z",
+   "osv_ids": [],
+   "earliest_public": null,
+   "lead_hours": null,
+   "commitment": "7e639f7d2b532338a67498152763c945854b1b5dd4f5e7f9a3e9f7ce32f8f099",
+   "batch": "commitments/2026-12-28/221322.txt",
+   "salt": "fbb628abc0074f28ebabf9fe1a1a270c",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-28T22:13:03.478Z\",\"package\":\"empwld/Qwen3-0.6B-Preview\",\"verdict\":\"malicious\",\"version\":\"049f567d49a137c74b65cf75b67d5e3e0eac509b\"}"
   },
   {
    "ecosystem": "npm",
