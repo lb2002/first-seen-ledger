@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-30T05:23:33.603Z",
+ "updated": "2026-12-30T06:29:08.533Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 1922503,
-  "judged": 71793,
+  "scanned": 1928987,
+  "judged": 72095,
   "flagged": 295,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-30": {
-    "checked": 34962,
+    "checked": 41446,
     "byEcosystem": {
-     "npm": 25364,
-     "pypi": 3236,
-     "crates": 3979,
-     "huggingface": 2002,
-     "rubygems": 182,
-     "openvsx": 199
+     "npm": 30092,
+     "pypi": 3755,
+     "crates": 4805,
+     "huggingface": 2306,
+     "rubygems": 211,
+     "openvsx": 277
     },
-    "judgedByAI": 1369,
-    "medianSecondsUploadToVerdict": 29,
+    "judgedByAI": 1671,
+    "medianSecondsUploadToVerdict": 31,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 1913503,
-   "metaScore2": 206975,
-   "strongStaticRule": 21984,
-   "registryFact": 1512,
-   "judged": 71259,
-   "blockDecisionsBeforeGate": 2621,
+   "scanned": 1919987,
+   "metaScore2": 207424,
+   "strongStaticRule": 22074,
+   "registryFact": 1515,
+   "judged": 71561,
+   "blockDecisionsBeforeGate": 2626,
    "alreadyRemovedByRegistry": 41928,
    "ledger": 355,
    "confirmed": 216,
    "retracted": 205
   },
   "sealed": {
-   "open": 24039,
-   "stamped": 24004,
-   "pending": 35,
-   "confirmed": 110
+   "open": 24170,
+   "stamped": 24126,
+   "pending": 44,
+   "confirmed": 114
   }
  },
  "flags": [
@@ -7491,6 +7491,86 @@
    "batch": "commitments/2026-12-29/sealed-223553.txt",
    "salt": "1611a8e484372f0872d7ac64f57ccd63",
    "line": "{\"ecosystem\":\"rubygems\",\"flagged_at\":\"2026-12-29T22:14:19.849Z\",\"package\":\"prowly-rubocop-rspec\",\"verdict\":\"watch:malicious\",\"version\":\"9.4.1\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "recursiveai",
+   "version": "99.0.0",
+   "recorded_at": "2026-12-30T04:33:09.882Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22494"
+   ],
+   "earliest_public": "2026-12-30T04:55:22.000Z",
+   "osv_public_at": "2026-12-30T05:12:24.673Z",
+   "commitment": "3c6f99cd991241121e1a54bf1f35e24de9e2bc032c446f8548f7598993d81914",
+   "batch": "commitments/2026-12-30/sealed-043730.txt",
+   "salt": "b1eff3779149dc02cfd18fa054d835fe",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T04:33:09.882Z\",\"package\":\"recursiveai\",\"verdict\":\"watch:malicious\",\"version\":\"99.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "tenpureto",
+   "version": "99.0.0",
+   "recorded_at": "2026-12-30T04:33:32.501Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22496"
+   ],
+   "earliest_public": "2026-12-30T04:55:39.000Z",
+   "osv_public_at": "2026-12-30T05:12:24.813Z",
+   "commitment": "4ab1e7edb9de7b3de48790a5169dc942c9605cc9e4a2f2c7d2a9b15a6c4f8d8a",
+   "batch": "commitments/2026-12-30/sealed-043730.txt",
+   "salt": "bede3c5cfbbd7d49fe2d8b6a8c221e7b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T04:33:32.501Z\",\"package\":\"tenpureto\",\"verdict\":\"watch:malicious\",\"version\":\"99.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "recursiveai-cli",
+   "version": "99.0.0",
+   "recorded_at": "2026-12-30T04:33:55.500Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22495"
+   ],
+   "earliest_public": "2026-12-30T04:55:29.000Z",
+   "osv_public_at": "2026-12-30T05:12:24.747Z",
+   "commitment": "a82aca7003c644653bae7ea9b21c2e06c6702b3ec6f0872fc78c5f9a0283fc2b",
+   "batch": "commitments/2026-12-30/sealed-043730.txt",
+   "salt": "66c35798f4910f04a186ca6a33fe2759",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T04:33:55.500Z\",\"package\":\"recursiveai-cli\",\"verdict\":\"watch:malicious\",\"version\":\"99.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "pypi",
+   "name": "recursive-common",
+   "version": "99.0.0",
+   "recorded_at": "2026-12-30T04:33:55.500Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22493"
+   ],
+   "earliest_public": "2026-12-30T04:55:12.000Z",
+   "osv_public_at": "2026-12-30T05:12:24.564Z",
+   "commitment": "c495e794d2b772ab36bf98a91bd46bee81df56d94be073fb96fe2933716b086b",
+   "batch": "commitments/2026-12-30/sealed-043730.txt",
+   "salt": "a7756a92abdb6b6c25c1420799687fbe",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T04:33:55.500Z\",\"package\":\"recursive-common\",\"verdict\":\"watch:malicious\",\"version\":\"99.0.0\"}"
   }
  ]
 }
