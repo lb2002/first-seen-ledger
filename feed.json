@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-31T00:29:35.017Z",
+ "updated": "2026-12-31T01:37:13.016Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2061583,
-  "judged": 76469,
+  "scanned": 2069225,
+  "judged": 76764,
   "flagged": 313,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 232,
+  "confirmed": 236,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 271,
-   "confirmed": 200,
+   "confirmed": 204,
    "retracted": 1,
-   "open": 70,
+   "open": 66,
    "precisionDecided": 0.995
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-31": {
-    "checked": 3187,
+    "checked": 10829,
     "byEcosystem": {
-     "npm": 2276,
-     "huggingface": 154,
-     "crates": 424,
-     "pypi": 290,
-     "openvsx": 27,
-     "rubygems": 16
+     "npm": 7768,
+     "huggingface": 626,
+     "crates": 1371,
+     "pypi": 888,
+     "openvsx": 97,
+     "rubygems": 79
     },
-    "judgedByAI": 128,
-    "medianSecondsUploadToVerdict": 44,
+    "judgedByAI": 423,
+    "medianSecondsUploadToVerdict": 49,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 2052583,
-   "metaScore2": 217832,
-   "strongStaticRule": 23764,
-   "registryFact": 1633,
-   "judged": 75935,
-   "blockDecisionsBeforeGate": 2701,
+   "scanned": 2060225,
+   "metaScore2": 218406,
+   "strongStaticRule": 23873,
+   "registryFact": 1642,
+   "judged": 76230,
+   "blockDecisionsBeforeGate": 2706,
    "alreadyRemovedByRegistry": 41928,
    "ledger": 373,
-   "confirmed": 232,
+   "confirmed": 236,
    "retracted": 205
   },
   "sealed": {
-   "open": 26026,
-   "stamped": 25984,
-   "pending": 42,
+   "open": 26150,
+   "stamped": 26090,
+   "pending": 60,
    "confirmed": 115
   }
  },
@@ -982,58 +982,6 @@
    ],
    "commitment": "bb5fdcddec031ee4659e436fc243bf95cdeb000e6081db1af0e9157b43a4485a",
    "batch": "commitments/2026-12-30/222840.txt",
-   "reported": null
-  },
-  {
-   "id": "cd0bb758816789176b3c47c774e103a10ddb2a7d338caf711accdf6553d0e03a",
-   "at": "2026-12-30T23:14:37.927Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "4b5c9d083d48ed221a950b7c8af98153afb5c690e99e1670e1032b972cc96747",
-   "batch": "commitments/2026-12-30/231556.txt",
-   "reported": null
-  },
-  {
-   "id": "a48f799eb303e3f9fde68e1b2ad133844574ab4c5f99aa248170ca84c38c5fc5",
-   "at": "2026-12-30T23:15:37.811Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "7fbddaaba1a366cb7869773bad6fb2c62fbc5228c05ccdc364c5dfc60307b6fb",
-   "batch": "commitments/2026-12-30/232458.txt",
-   "reported": null
-  },
-  {
-   "id": "6a627e444ae2ee3e9e3a6a053f7ab51c5f282ccca7644a1fca97d2c6220c7170",
-   "at": "2026-12-30T23:15:38.555Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "922038a53d7bcc6a9ae034f41d584d9f103d2e4bfebbf22ef20f03f76094f11b",
-   "batch": "commitments/2026-12-30/232458.txt",
-   "reported": null
-  },
-  {
-   "id": "3c14f53f675ab1644c85b3a0cfd1b252f0a88202d45eb365bca826b06b94b357",
-   "at": "2026-12-30T23:16:00.665Z",
-   "category": "credential_theft",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "555781727a7814b03e9db50031db8bdff87ab3973adfa02353d82b80c7880e14",
-   "batch": "commitments/2026-12-30/232458.txt",
    "reported": null
   }
  ],
@@ -5696,6 +5644,86 @@
    "batch": "commitments/2026-12-30/191915.txt",
    "salt": "0bde9f1d66590d664ec8654cf6ce4a16",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T19:15:07.219Z\",\"package\":\"rabby_mcp\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "metamask_wallet_mcp",
+   "version": "0.2.0",
+   "uploaded_at": "2026-12-30T23:14:25.553Z",
+   "flagged_at": "2026-12-30T23:14:37.927Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22520"
+   ],
+   "earliest_public": "2026-12-30T23:18:55.563Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-31T00:27:22.573Z",
+   "lead_hours_public": 1.2,
+   "commitment": "4b5c9d083d48ed221a950b7c8af98153afb5c690e99e1670e1032b972cc96747",
+   "batch": "commitments/2026-12-30/231556.txt",
+   "salt": "403915e7da821b5315b3d38d8d50cce8",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T23:14:37.927Z\",\"package\":\"metamask_wallet_mcp\",\"verdict\":\"malicious\",\"version\":\"0.2.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "phantom_wallet_mcp",
+   "version": "0.2.0",
+   "uploaded_at": "2026-12-30T23:15:29.595Z",
+   "flagged_at": "2026-12-30T23:15:37.811Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22522"
+   ],
+   "earliest_public": "2026-12-30T23:18:12.459Z",
+   "lead_hours": 0,
+   "osv_public_at": "2026-12-31T00:27:22.724Z",
+   "lead_hours_public": 1.2,
+   "commitment": "7fbddaaba1a366cb7869773bad6fb2c62fbc5228c05ccdc364c5dfc60307b6fb",
+   "batch": "commitments/2026-12-30/232458.txt",
+   "salt": "cc19178caad46c78dde96c4fa3d781db",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T23:15:37.811Z\",\"package\":\"phantom_wallet_mcp\",\"verdict\":\"malicious\",\"version\":\"0.2.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "okx_wallet_mcp",
+   "version": "0.2.0",
+   "uploaded_at": "2026-12-30T23:15:33.565Z",
+   "flagged_at": "2026-12-30T23:15:38.555Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2026-22521"
+   ],
+   "earliest_public": "2026-12-30T23:20:09.499Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-31T00:27:22.603Z",
+   "lead_hours_public": 1.2,
+   "commitment": "922038a53d7bcc6a9ae034f41d584d9f103d2e4bfebbf22ef20f03f76094f11b",
+   "batch": "commitments/2026-12-30/232458.txt",
+   "salt": "7c248ecb3afb1a8b04576e58e5063f78",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T23:15:38.555Z\",\"package\":\"okx_wallet_mcp\",\"verdict\":\"malicious\",\"version\":\"0.2.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "wallet_tools_mcp",
+   "version": "0.2.0",
+   "uploaded_at": "2026-12-30T23:15:37.240Z",
+   "flagged_at": "2026-12-30T23:16:00.665Z",
+   "reported": null,
+   "category": "credential_theft",
+   "osv_ids": [
+    "MAL-2026-22523"
+   ],
+   "earliest_public": "2026-12-30T23:19:20.144Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-31T00:27:22.803Z",
+   "lead_hours_public": 1.2,
+   "commitment": "555781727a7814b03e9db50031db8bdff87ab3973adfa02353d82b80c7880e14",
+   "batch": "commitments/2026-12-30/232458.txt",
+   "salt": "e5472c8706b30af2fbece5906727337b",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-30T23:16:00.665Z\",\"package\":\"wallet_tools_mcp\",\"verdict\":\"malicious\",\"version\":\"0.2.0\"}"
   }
  ],
  "sealed_revealed": [
