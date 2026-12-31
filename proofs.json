@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-30T23:23:57.959Z",
+ "updated": "2026-12-31T00:30:03.886Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 6,
-  "restamped": 1,
+  "upgraded": 2,
+  "restamped": 0,
   "resubmitted": 0,
-  "pending": 3,
-  "bitcoin": 1118,
-  "verified": 1118,
+  "pending": 5,
+  "bitcoin": 1120,
+  "verified": 1120,
   "failed": 0,
   "stale": 0,
-  "batches": 1121
+  "batches": 1125
  },
  "batches": [
   {
@@ -28094,6 +28094,21 @@
    "status": "pending"
   },
   {
+   "batch": "commitments/2026-12-30/232458.txt",
+   "sha256": "cbfdb424d0a165eb888ed7b33544b39568b5b7370cf4236b1eef7da554389fa2",
+   "created": "2026-12-30T23:24:58.557Z",
+   "tsa": {
+    "digicert": "2026-12-30T23:25:03Z",
+    "sectigo": "2026-12-30T23:24:58Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
    "batch": "commitments/2026-12-30/sealed-000520.txt",
    "sha256": "0f2ef273536aba3ad2c005ebbd2f54db3ef67a93c2e66a87c3ca79954f767945",
    "created": "2026-12-30T00:05:20.288Z",
@@ -29761,7 +29776,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 982373,
+    "block_time": "2026-12-30T23:09:42.000Z",
+    "block_hash": "0000000000000000000049358b9c545d205cab2402355d1e168a3f709e12a475",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-31T00:29:53.333Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2026-12-30/sealed-231625.txt",
@@ -29770,6 +29796,63 @@
    "tsa": {
     "digicert": "2026-12-30T23:16:48Z",
     "sectigo": "2026-12-30T23:16:32Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "bitcoin": {
+    "height": 982375,
+    "block_time": "2026-12-30T23:28:51.000Z",
+    "block_hash": "000000000000000000009f13c8c786c00e85dcf750d7f1fa45886675d32c43fe",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2026-12-31T00:29:54.783Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2026-12-30/sealed-233511.txt",
+   "sha256": "1f9d5e887ddca43da27800fcaa453082d5ce610c1c3a10d8f8fa13a5dec6a10c",
+   "created": "2026-12-30T23:35:11.542Z",
+   "tsa": {
+    "digicert": "2026-12-30T23:35:21Z",
+    "sectigo": "2026-12-30T23:35:21Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-30/sealed-235530.txt",
+   "sha256": "25f51d4c1acfa48910267a20d67359836040c8b82f4540e296bde32e8b8c72c5",
+   "created": "2026-12-30T23:55:30.162Z",
+   "tsa": {
+    "digicert": "2026-12-30T23:55:35Z",
+    "sectigo": "2026-12-30T23:55:30Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2026-12-31/sealed-001547.txt",
+   "sha256": "bdc6f0e730febbd3b159c903a94ba52c853ed6d6b11df2df75ab6d9f9ae53c78",
+   "created": "2026-12-31T00:15:47.593Z",
+   "tsa": {
+    "digicert": "2026-12-31T00:15:47Z",
+    "sectigo": "2026-12-31T00:15:50Z"
    },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
