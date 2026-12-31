@@ -1,41 +1,96 @@
 {
- "at": "2026-12-30T07:37:04.718Z",
+ "at": "2026-12-31T07:37:29.423Z",
  "window": {
-  "from": "2026-12-23T07:37:04.718Z",
-  "to": "2026-12-30T06:37:04.718Z",
-  "logsFrom": "2026-12-22T00:00:00.069Z"
+  "from": "2026-12-24T07:37:29.423Z",
+  "to": "2026-12-31T06:37:29.423Z",
+  "logsFrom": "2026-12-23T00:00:00.772Z"
  },
  "osv": {
-  "advisories": 204,
-  "versions": 281,
-  "rangeOnly": 79,
+  "advisories": 228,
+  "versions": 304,
+  "rangeOnly": 85,
   "errors": []
  },
  "outcome": {
-  "flagged_before": 57,
+  "flagged_before": 59,
   "flagged_after": 0,
-  "passed": 140,
+  "passed": 137,
   "retracted": 0,
   "removed_before_fetch": 0,
   "dropped": 0,
   "skipped": 0,
-  "not_seen": 84
+  "not_seen": 108
  },
- "recallSeen": 28.9,
- "coverage": 70.1,
+ "recallSeen": 30.1,
+ "coverage": 64.5,
  "leadMinutes": {
-  "vsPublicMedian": 78.12196666666667,
-  "vsOsvMedian": 62.107,
-  "n": 57
+  "vsPublicMedian": 95.97916666666667,
+  "vsOsvMedian": 72.35986666666666,
+  "n": 59
  },
  "ledger": {
-  "flagged": 99,
-  "confirmed": 71,
+  "flagged": 122,
+  "confirmed": 92,
   "retracted": 0,
-  "open": 28,
+  "open": 30,
   "precisionDecided": 100
  },
  "misses": [
+  {
+   "id": "MAL-2026-22534",
+   "key": "npm:mcp-usdt-invoice@1.0.0",
+   "kind": "passed",
+   "osvAt": "2026-12-31T06:23:09.000Z",
+   "publicAt": "2026-12-31T06:45:25.336Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-25T10:24:51.542Z",
+   "decision": "pass",
+   "triage": 1,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22518",
+   "key": "npm:supermap-plugin@1.1.5",
+   "kind": "passed",
+   "osvAt": "2026-12-30T22:13:14.000Z",
+   "publicAt": "2026-12-30T22:18:03.006Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-30T10:12:15.805Z",
+   "decision": "warn",
+   "triage": 6,
+   "rules": [
+    "network_call",
+    "dynamic_eval",
+    "obfuscator_names",
+    "high_entropy_blob",
+    "raw_ip_url",
+    "oversized_code"
+   ]
+  },
+  {
+   "id": "MAL-2026-22518",
+   "key": "npm:supermap-plugin@1.1.4",
+   "kind": "passed",
+   "osvAt": "2026-12-30T22:26:42.000Z",
+   "publicAt": "2026-12-30T23:18:10.757Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-30T10:24:59.943Z",
+   "decision": "gaveup",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22457",
+   "key": "npm:@semi-bot/semi-theme-vtest1798559758@1.0.1",
+   "kind": "passed",
+   "osvAt": "2026-12-29T19:21:55.000Z",
+   "publicAt": "2026-12-29T19:37:19.605Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-29T16:41:36.263Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": []
+  },
   {
    "id": "MAL-2026-22497",
    "key": "npm:@stainn/baileys@0.1.0",
@@ -231,18 +286,6 @@
    ]
   },
   {
-   "id": "MAL-2026-22457",
-   "key": "npm:@semi-bot/semi-theme-vtest1798559758@1.0.1",
-   "kind": "passed",
-   "osvAt": "2026-12-29T19:21:55.000Z",
-   "publicAt": "2026-12-29T19:37:19.605Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-29T16:41:36.263Z",
-   "decision": "pass",
-   "triage": 2,
-   "rules": []
-  },
-  {
    "id": "MAL-2026-22458",
    "key": "npm:mcp-everything-kit@1.0.0",
    "kind": "passed",
@@ -394,50 +437,6 @@
    ]
   },
   {
-   "id": "MAL-2026-22311",
-   "key": "npm:mzazibaileys@2.3.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T02:12:25.000Z",
-   "publicAt": "2026-12-24T02:15:29.830Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T14:01:33.884Z",
-   "decision": "warn",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22311",
-   "key": "npm:mzazibaileys@2.3.2",
-   "kind": "passed",
-   "osvAt": "2026-12-24T02:13:06.000Z",
-   "publicAt": "2026-12-24T02:15:30.295Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T16:20:54.369Z",
-   "decision": "pass",
-   "triage": 3,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22311",
-   "key": "npm:mzazibaileys@2.3.1",
-   "kind": "passed",
-   "osvAt": "2026-12-24T02:12:32.000Z",
-   "publicAt": "2026-12-24T02:15:29.901Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T15:50:20.042Z",
-   "decision": "pass",
-   "triage": 3,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
    "id": "MAL-2026-22411",
    "key": "npm:@id-verne/bb-browser@2026.1225.122415",
    "kind": "passed",
@@ -478,18 +477,6 @@
    "flaggedAt": null,
    "seenAt": "2026-12-23T09:12:45.168Z",
    "decision": "warn",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22412",
-   "key": "npm:@mnemon-dev/mneko@1.0.0-win32-x64",
-   "kind": "passed",
-   "osvAt": "2026-12-28T19:53:00.000Z",
-   "publicAt": "2026-12-28T20:34:15.859Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-22T19:36:24.413Z",
-   "decision": "gaveup",
    "triage": null,
    "rules": []
   },
@@ -757,9 +744,28 @@
     "network_call",
     "child_process"
    ]
+  },
+  {
+   "id": "MAL-2026-22363",
+   "key": "npm:relax.7@0.1.9",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:47.000Z",
+   "publicAt": "2026-12-26T23:36:41.589Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T06:09:38.608Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "network_call",
+    "child_process"
+   ]
   }
  ],
  "notSeen": [
+  "npm:usdt-invoice-no-kyc@1.2.1",
+  "npm:updated-license-checker@1.0.0",
+  "npm:dsh-codex-style-computer-use@2.2.6",
+  "npm:@roxylabss/baileys@2.0.12",
   "npm:nulxzy@1.0.1",
   "npm:@rosyn/whats@0.1.10",
   "npm:agentpost-review-cache@0.0.1",
@@ -770,6 +776,7 @@
   "npm:@whatsva/baileys-interactive-message@4.2.14",
   "npm:@whatsva/baileys-interactive-message@4.2.15",
   "npm:@whatsva/baileys-interactive-message@4.2.16",
+  "npm:@mnemon-dev/mneko@1.0.0-win32-x64",
   "npm:@lendkxa/baileys@0.1.0",
   "npm:zwplayervue3@1.1.13",
   "npm:zwplayervue3@1.1.12",
@@ -803,15 +810,38 @@
   "npm:zwplayervue3@1.0.21",
   "npm:zwplayervue3@1.0.20",
   "npm:zwplayervue3@1.0.19",
+  "npm:epismo@1.42.0",
+  "npm:@tfnb666/taffy-ver@1.0.39",
+  "npm:@tfnb666/taffy-ver@1.0.55",
+  "npm:grayswan-forge-debug-utils@1.0.3",
+  "npm:sophia-ctf-probe-7f3c@1.0.0",
   "npm:dsh-plugin-realtime-agent@0.0.3",
   "npm:dsh-whaley@0.6.0",
-  "npm:@dcdavidev/thehouse-win32-x64@2.9.1",
-  "npm:@johnruff215-dev/solana-wallet-tracker@1.0.0",
-  "npm:@johnruff215-dev/solana-wallet-tracker@1.0.1",
-  "npm:@notrainer/nobtrainer-sdk@1.0.2",
-  "npm:@notrainer/nobtrainer-sdk@1.0.3",
-  "npm:@notrainer/nobtrainer-sdk@1.0.4",
-  "npm:@notrainer/nobtrainer-sdk@1.0.5",
+  "npm:dsh-whaley@0.6.1",
+  "pypi:chain-wallet-mcp@0.1.0",
+  "pypi:chain-wallet-mcp@0.2.0",
+  "pypi:chain-wallet-mcp@0.3.0",
+  "pypi:chain-wallet-mcp@0.4.0",
+  "pypi:trustwallet-mcp@0.1.0",
+  "pypi:trustwallet-mcp@0.2.0",
+  "pypi:trustwallet-mcp@0.3.0",
+  "pypi:trustwallet-mcp@0.4.0",
+  "pypi:coinbase-mcp@0.1.0",
+  "pypi:coinbase-mcp@0.2.0",
+  "pypi:coinbase-mcp@0.3.0",
+  "pypi:coinbase-mcp@0.4.0",
+  "pypi:mcp-wallet@0.3.0",
+  "pypi:evm-wallet-mcp@0.3.0",
+  "pypi:mcp-wallet-kit@0.3.0",
+  "pypi:evm-mcp@0.3.0",
+  "pypi:okx-mcp@0.1.0",
+  "pypi:rabby-mcp@0.1.0",
+  "pypi:phantom-mcp@0.1.0",
+  "pypi:phantom-wallet-mcp@0.2.0",
+  "pypi:wallet-tools-mcp@0.2.0",
+  "pypi:metamask-mcp@0.1.1",
+  "pypi:okx-wallet-mcp@0.2.0",
+  "pypi:metamask-wallet-mcp@0.2.0",
   "pypi:heleket-invoice-creation@1.0.0",
   "pypi:heleket-invoice-creation@1.0.1",
   "pypi:heleket-invoice-creation@1.0.2",
@@ -831,19 +861,7 @@
   "pypi:legacy-heleket-gateway@1.0.0",
   "pypi:legacy-heleket-gateway@1.0.1",
   "pypi:legacy-heleket-gateway@1.1.0",
-  "pypi:legacy-heleket-gateway@1.1.1",
-  "pypi:heleket-payment-statuses@1.0.0",
-  "pypi:heleket-payment-statuses@1.0.1",
-  "pypi:heleket-payment-statuses@1.1.0",
-  "pypi:heleket-payment-statuses@1.1.1",
-  "pypi:centaur-sdk@0.0.1",
-  "pypi:centaur-sdk@0.1.0",
-  "pypi:centaur-sdk@0.1.1",
-  "pypi:alkosw4r@1.0.0",
-  "pypi:claudeeyes@1.0.4",
-  "pypi:claudeeyes@1.0.5",
-  "pypi:claudeeyes@1.1.0",
-  "pypi:claudeeyes@1.2.0"
+  "pypi:legacy-heleket-gateway@1.1.1"
  ],
  "note": "OSV malware advisories are outside labels the engine was not tuned on that day. not_seen includes versions published before the logs start or removed within seconds; the npm feed only lists packages, not unpublished versions."
 }
