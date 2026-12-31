@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-31T05:23:38.161Z",
+ "updated": "2026-12-31T06:09:23.241Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2093393,
-  "judged": 77723,
+  "scanned": 2097674,
+  "judged": 77920,
   "flagged": 328,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 248,
+  "confirmed": 250,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 286,
-   "confirmed": 216,
+   "confirmed": 218,
    "retracted": 1,
-   "open": 69,
+   "open": 67,
    "precisionDecided": 0.995
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2026-12-31": {
-    "checked": 34997,
+    "checked": 39278,
     "byEcosystem": {
-     "npm": 24649,
-     "huggingface": 2609,
-     "crates": 4226,
-     "pypi": 3060,
-     "openvsx": 258,
-     "rubygems": 195
+     "npm": 27872,
+     "huggingface": 2843,
+     "crates": 4615,
+     "pypi": 3453,
+     "openvsx": 279,
+     "rubygems": 216
     },
-    "judgedByAI": 1382,
-    "medianSecondsUploadToVerdict": 29,
+    "judgedByAI": 1579,
+    "medianSecondsUploadToVerdict": 23,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 2084393,
-   "metaScore2": 220437,
-   "strongStaticRule": 24199,
-   "registryFact": 1658,
-   "judged": 77189,
-   "blockDecisionsBeforeGate": 2730,
+   "scanned": 2088674,
+   "metaScore2": 220708,
+   "strongStaticRule": 24253,
+   "registryFact": 1663,
+   "judged": 77386,
+   "blockDecisionsBeforeGate": 2735,
    "alreadyRemovedByRegistry": 41928,
    "ledger": 388,
-   "confirmed": 248,
+   "confirmed": 250,
    "retracted": 205
   },
   "sealed": {
-   "open": 26496,
-   "stamped": 26470,
-   "pending": 26,
+   "open": 26568,
+   "stamped": 26532,
+   "pending": 36,
    "confirmed": 117
   }
  },
@@ -982,31 +982,6 @@
    ],
    "commitment": "bb5fdcddec031ee4659e436fc243bf95cdeb000e6081db1af0e9157b43a4485a",
    "batch": "commitments/2026-12-30/222840.txt",
-   "reported": null
-  },
-  {
-   "id": "1d24ad621252d5cbc4e1864a702917515a3652996ffb0415997d174e0704e6bd",
-   "at": "2026-12-31T02:17:04.548Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "3beb2f348ecf2120164b81c3d05313e3d38104fd158545a58e0af156008f0dd8",
-   "batch": "commitments/2026-12-31/021855.txt",
-   "reported": null
-  },
-  {
-   "id": "945aff145d4ea4d0fc3a3c6a92454ee943de411e7db3e7a54a9407fe57801692",
-   "at": "2026-12-31T02:45:27.603Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "c827af102919a9d4381c2133934754b2158a85b313366fb721339bffe69ff589",
-   "batch": "commitments/2026-12-31/024752.txt",
    "reported": null
   },
   {
@@ -5783,6 +5758,26 @@
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-31T02:11:13.720Z\",\"package\":\"chain_wallet_mcp\",\"verdict\":\"malicious\",\"version\":\"0.1.0\"}"
   },
   {
+   "ecosystem": "npm",
+   "name": "@teamx32/baileys",
+   "version": "1.3.2",
+   "uploaded_at": "2026-12-31T02:16:51.972Z",
+   "flagged_at": "2026-12-31T02:17:04.548Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22531"
+   ],
+   "earliest_public": "2026-12-31T05:28:55.000Z",
+   "lead_hours": 3.2,
+   "osv_public_at": "2026-12-31T05:37:27.486Z",
+   "lead_hours_public": 3.3,
+   "commitment": "3beb2f348ecf2120164b81c3d05313e3d38104fd158545a58e0af156008f0dd8",
+   "batch": "commitments/2026-12-31/021855.txt",
+   "salt": "a20ae4ac8327d2a9d28c1d0651432cc1",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-31T02:17:04.548Z\",\"package\":\"@teamx32/baileys\",\"verdict\":\"malicious\",\"version\":\"1.3.2\"}"
+  },
+  {
    "ecosystem": "pypi",
    "name": "trustwallet_mcp",
    "version": "0.1.0",
@@ -5881,6 +5876,26 @@
    "batch": "commitments/2026-12-31/024752.txt",
    "salt": "4b7e589e7eeb8a31377bfcc8f300e391",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-31T02:45:25.496Z\",\"package\":\"coinbase_mcp\",\"verdict\":\"malicious\",\"version\":\"0.2.0\"}"
+  },
+  {
+   "ecosystem": "npm",
+   "name": "@yanzzxd/baileys",
+   "version": "1.0.1",
+   "uploaded_at": "2026-12-31T02:45:03.629Z",
+   "flagged_at": "2026-12-31T02:45:27.603Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22532"
+   ],
+   "earliest_public": "2026-12-31T05:28:33.000Z",
+   "lead_hours": 2.7,
+   "osv_public_at": "2026-12-31T05:37:27.332Z",
+   "lead_hours_public": 2.9,
+   "commitment": "c827af102919a9d4381c2133934754b2158a85b313366fb721339bffe69ff589",
+   "batch": "commitments/2026-12-31/024752.txt",
+   "salt": "3b15bf482599721fab2c874f0493b3e9",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-31T02:45:27.603Z\",\"package\":\"@yanzzxd/baileys\",\"verdict\":\"malicious\",\"version\":\"1.0.1\"}"
   },
   {
    "ecosystem": "pypi",
