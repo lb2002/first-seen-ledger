@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-31T06:09:23.241Z",
+ "updated": "2026-12-31T07:15:15.263Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2097674,
-  "judged": 77920,
+  "scanned": 2104423,
+  "judged": 78207,
   "flagged": 328,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 250,
+  "confirmed": 251,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 286,
-   "confirmed": 218,
+   "confirmed": 219,
    "retracted": 1,
-   "open": 67,
+   "open": 66,
    "precisionDecided": 0.995
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,38 +54,38 @@
     "sample": 2000
    },
    "2026-12-31": {
-    "checked": 39278,
+    "checked": 46027,
     "byEcosystem": {
-     "npm": 27872,
-     "huggingface": 2843,
-     "crates": 4615,
-     "pypi": 3453,
-     "openvsx": 279,
-     "rubygems": 216
+     "npm": 32383,
+     "huggingface": 3631,
+     "crates": 5389,
+     "pypi": 4047,
+     "openvsx": 332,
+     "rubygems": 245
     },
-    "judgedByAI": 1579,
-    "medianSecondsUploadToVerdict": 23,
+    "judgedByAI": 1866,
+    "medianSecondsUploadToVerdict": 29.5,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 2088674,
-   "metaScore2": 220708,
-   "strongStaticRule": 24253,
-   "registryFact": 1663,
-   "judged": 77386,
-   "blockDecisionsBeforeGate": 2735,
+   "scanned": 2095423,
+   "metaScore2": 221356,
+   "strongStaticRule": 24346,
+   "registryFact": 1667,
+   "judged": 77673,
+   "blockDecisionsBeforeGate": 2742,
    "alreadyRemovedByRegistry": 41928,
    "ledger": 388,
-   "confirmed": 250,
+   "confirmed": 251,
    "retracted": 205
   },
   "sealed": {
-   "open": 26568,
-   "stamped": 26532,
-   "pending": 36,
-   "confirmed": 117
+   "open": 26670,
+   "stamped": 26630,
+   "pending": 40,
+   "confirmed": 119
   }
  },
  "flags": [
@@ -982,18 +982,6 @@
    ],
    "commitment": "bb5fdcddec031ee4659e436fc243bf95cdeb000e6081db1af0e9157b43a4485a",
    "batch": "commitments/2026-12-30/222840.txt",
-   "reported": null
-  },
-  {
-   "id": "de709bdea244da36932e52aab4a41dd227ae078370e6ff657de6406b93c4c5b5",
-   "at": "2026-12-31T05:21:34.261Z",
-   "category": "backdoor",
-   "basis": [
-    "theft",
-    "judge"
-   ],
-   "commitment": "9469b5225106193bf678b2234ed0cc542c29c567265973c881842cad9fceaea4",
-   "batch": "commitments/2026-12-31/052335.txt",
    "reported": null
   }
  ],
@@ -6016,6 +6004,26 @@
    "batch": "commitments/2026-12-31/025433.txt",
    "salt": "b7011b7e2549599a958fb4d11fbdddc7",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-31T02:51:52.438Z\",\"package\":\"coinbase_mcp\",\"verdict\":\"malicious\",\"version\":\"0.4.0\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "hbhelper",
+   "version": "0.3.6",
+   "uploaded_at": "2026-12-31T05:21:26.810Z",
+   "flagged_at": "2026-12-31T05:21:34.261Z",
+   "reported": null,
+   "category": "backdoor",
+   "osv_ids": [
+    "MAL-2026-22389"
+   ],
+   "earliest_public": "2026-12-31T05:26:26.537Z",
+   "lead_hours": 0.1,
+   "osv_public_at": "2026-12-31T06:18:47.760Z",
+   "lead_hours_public": 1,
+   "commitment": "9469b5225106193bf678b2234ed0cc542c29c567265973c881842cad9fceaea4",
+   "batch": "commitments/2026-12-31/052335.txt",
+   "salt": "adbbf3856001691f430057bc9cfb3109",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-31T05:21:34.261Z\",\"package\":\"hbhelper\",\"verdict\":\"malicious\",\"version\":\"0.3.6\"}"
   }
  ],
  "sealed_revealed": [
@@ -8289,6 +8297,42 @@
    "batch": "commitments/2026-12-31/sealed-011114.txt",
    "salt": "ceab0739384ecbbc333aaccf5f0287b1",
    "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2026-12-31T00:56:16.385Z\",\"package\":\"mcp_wallet\",\"verdict\":\"watch:suspicious\",\"version\":\"0.3.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "huggingface",
+   "name": "hfcap492552/at494187m",
+   "version": "f81c93b05aaaf2f1daddaa3eb8873547edba97ea",
+   "recorded_at": "2026-12-31T05:53:45.794Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [],
+   "earliest_public": null,
+   "confirmed_by": "Hugging Face takedown",
+   "commitment": "7b02d9af52d8e15943526273c15bf1dc77ef53f42ddba71b96fc92a86ebd0e25",
+   "batch": "commitments/2026-12-31/sealed-061030.txt",
+   "salt": "370479780487266219d4875844769ad2",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-31T05:53:45.794Z\",\"package\":\"hfcap492552/at494187m\",\"verdict\":\"watch:malicious\",\"version\":\"f81c93b05aaaf2f1daddaa3eb8873547edba97ea\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "huggingface",
+   "name": "hfcap492552/at494187m",
+   "version": "d0532d26840f58f2ce7970a0775d9a39aa6e993b",
+   "recorded_at": "2026-12-31T06:11:22.875Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [],
+   "earliest_public": null,
+   "confirmed_by": "Hugging Face takedown",
+   "commitment": "811980ee50ec5d82c2b2fa58dc17254a46c0443224026135a460526c80096df9",
+   "batch": "commitments/2026-12-31/sealed-063044.txt",
+   "salt": "256925987b9f606873e84612171d8133",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-31T06:11:22.875Z\",\"package\":\"hfcap492552/at494187m\",\"verdict\":\"watch:malicious\",\"version\":\"d0532d26840f58f2ce7970a0775d9a39aa6e993b\"}"
   }
  ]
 }
