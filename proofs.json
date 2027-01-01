@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T01:09:52.151Z",
+ "updated": "2027-01-01T02:19:32.080Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 2,
+  "upgraded": 3,
   "restamped": 0,
   "resubmitted": 0,
   "pending": 2,
-  "bitcoin": 1206,
-  "verified": 1206,
+  "bitcoin": 1209,
+  "verified": 1209,
   "failed": 0,
   "stale": 0,
-  "batches": 1208
+  "batches": 1211
  },
  "batches": [
   {
@@ -32102,7 +32102,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 982545,
+    "block_time": "2027-01-01T01:05:09.000Z",
+    "block_hash": "00000000000000000000c7b2c95a6c0cca833f3bba3c282dacc6ca896c37e483",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-01T02:18:28.215Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2027-01-01/sealed-004312.txt",
@@ -32111,6 +32122,76 @@
    "tsa": {
     "digicert": "2027-01-01T00:43:18Z",
     "sectigo": "2027-01-01T00:43:17Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "bitcoin": {
+    "height": 982546,
+    "block_time": "2027-01-01T01:21:57.000Z",
+    "block_hash": "00000000000000000001011edfab35e66a593b4d539c8cdf7e7b786a3b0ba592",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-01T02:18:47.806Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2027-01-01/sealed-011052.txt",
+   "sha256": "f31717c54204c5f9eb94b6d368ae853006301beb4ac475bdb16a3a92a831769d",
+   "created": "2027-01-01T01:10:52.686Z",
+   "tsa": {
+    "digicert": "2027-01-01T01:10:52Z",
+    "sectigo": "2027-01-01T01:10:52Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "bitcoin": {
+    "height": 982549,
+    "block_time": "2027-01-01T01:40:13.000Z",
+    "block_hash": "00000000000000000000d9319756212647603d966e904e281d79b096b86ce4a0",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-01T02:19:06.537Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2027-01-01/sealed-013057.txt",
+   "sha256": "3ac20b4376d0da4f0845250f3b0182cd06663d1ce462155833a3a7874ee0241b",
+   "created": "2027-01-01T01:30:57.629Z",
+   "tsa": {
+    "digicert": "2027-01-01T01:30:57Z",
+    "sectigo": "2027-01-01T01:30:57Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2027-01-01/sealed-015107.txt",
+   "sha256": "324bc1cc8a6bca255a765942e0e9bd2f5cfa1afa7c418d2cd5c102907945d313",
+   "created": "2027-01-01T01:51:07.200Z",
+   "tsa": {
+    "digicert": "2027-01-01T01:51:07Z",
+    "sectigo": "2027-01-01T01:51:07Z"
    },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
