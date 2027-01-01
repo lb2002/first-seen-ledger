@@ -1,41 +1,112 @@
 {
- "at": "2026-12-31T07:37:29.423Z",
+ "at": "2027-01-01T07:37:56.986Z",
  "window": {
-  "from": "2026-12-24T07:37:29.423Z",
-  "to": "2026-12-31T06:37:29.423Z",
-  "logsFrom": "2026-12-23T00:00:00.772Z"
+  "from": "2026-12-25T07:37:56.986Z",
+  "to": "2027-01-01T06:37:56.986Z",
+  "logsFrom": "2026-12-24T00:00:01.472Z"
  },
  "osv": {
-  "advisories": 228,
-  "versions": 304,
-  "rangeOnly": 85,
+  "advisories": 194,
+  "versions": 244,
+  "rangeOnly": 84,
   "errors": []
  },
  "outcome": {
-  "flagged_before": 59,
+  "flagged_before": 42,
   "flagged_after": 0,
-  "passed": 137,
+  "passed": 97,
   "retracted": 0,
   "removed_before_fetch": 0,
   "dropped": 0,
   "skipped": 0,
-  "not_seen": 108
+  "not_seen": 105
  },
- "recallSeen": 30.1,
- "coverage": 64.5,
+ "recallSeen": 30.2,
+ "coverage": 57,
  "leadMinutes": {
-  "vsPublicMedian": 95.97916666666667,
-  "vsOsvMedian": 72.35986666666666,
-  "n": 59
+  "vsPublicMedian": 124.40118333333334,
+  "vsOsvMedian": 94.68344166666667,
+  "n": 42
  },
  "ledger": {
-  "flagged": 122,
-  "confirmed": 92,
+  "flagged": 104,
+  "confirmed": 74,
   "retracted": 0,
   "open": 30,
   "precisionDecided": 100
  },
  "misses": [
+  {
+   "id": "MAL-2027-5",
+   "key": "npm:chatly-sdk@3.1.0",
+   "kind": "passed",
+   "osvAt": "2027-01-01T04:26:46.000Z",
+   "publicAt": "2027-01-01T05:19:36.267Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-31T17:03:12.008Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "high_entropy_blob",
+    "network_call",
+    "detached_spawn"
+   ]
+  },
+  {
+   "id": "MAL-2027-4",
+   "key": "npm:@kestiro/cli-linux-arm64@0.1.1",
+   "kind": "passed",
+   "osvAt": "2027-01-01T04:04:03.000Z",
+   "publicAt": "2027-01-01T04:20:56.869Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-29T22:32:48.158Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2027-2",
+   "key": "npm:vite-plugin-asset-stamp@1.0.1",
+   "kind": "passed",
+   "osvAt": "2027-01-01T02:57:46.000Z",
+   "publicAt": "2027-01-01T03:14:47.276Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-31T22:19:31.461Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2027-2",
+   "key": "npm:vite-plugin-asset-stamp@1.0.0",
+   "kind": "passed",
+   "osvAt": "2027-01-01T02:57:53.000Z",
+   "publicAt": "2027-01-01T03:14:47.398Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-31T22:08:43.172Z",
+   "decision": "warn",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2026-22456",
+   "key": "npm:@pasqua-dev/baileys@2.1.1",
+   "kind": "passed",
+   "osvAt": "2026-12-29T19:22:02.000Z",
+   "publicAt": "2026-12-29T19:37:19.658Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-29T10:24:05.858Z",
+   "decision": "pass",
+   "triage": 7,
+   "rules": [
+    "exfil_service",
+    "network_call",
+    "child_process",
+    "oversized_code"
+   ]
+  },
   {
    "id": "MAL-2026-22534",
    "key": "npm:mcp-usdt-invoice@1.0.0",
@@ -362,23 +433,6 @@
    ]
   },
   {
-   "id": "MAL-2026-22456",
-   "key": "npm:@pasqua-dev/baileys@2.1.1",
-   "kind": "passed",
-   "osvAt": "2026-12-29T19:22:02.000Z",
-   "publicAt": "2026-12-29T19:37:19.658Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-29T10:24:05.858Z",
-   "decision": "pass",
-   "triage": 7,
-   "rules": [
-    "exfil_service",
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
    "id": "MAL-2026-22461",
    "key": "npm:mcp-sequential-thinking-kit@1.0.1",
    "kind": "passed",
@@ -466,74 +520,6 @@
     "detached_spawn",
     "dynamic_eval",
     "high_entropy_blob"
-   ]
-  },
-  {
-   "id": "MAL-2026-22335",
-   "key": "npm:@vantaloom/plugin-conversations@3.3.0-win32-x64",
-   "kind": "passed",
-   "osvAt": "2026-12-24T16:30:06.000Z",
-   "publicAt": "2026-12-24T17:17:45.736Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-23T09:12:45.168Z",
-   "decision": "warn",
-   "triage": null,
-   "rules": []
-  },
-  {
-   "id": "MAL-2026-22325",
-   "key": "npm:ip-simple-helper@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:02.000Z",
-   "publicAt": "2026-12-24T14:37:38.393Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:06:00.704Z",
-   "decision": "block",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22329",
-   "key": "npm:mtsso-token-exchange@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:46.000Z",
-   "publicAt": "2026-12-24T14:37:38.863Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:14:21.599Z",
-   "decision": "block",
-   "triage": 7,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22329",
-   "key": "npm:mtsso-token-exchange@99.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:38.000Z",
-   "publicAt": "2026-12-24T14:37:38.783Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:22:29.390Z",
-   "decision": "block",
-   "triage": 11,
-   "rules": [
-    "network_call"
-   ]
-  },
-  {
-   "id": "MAL-2026-22329",
-   "key": "npm:mtsso-token-exchange@3.4.0",
-   "kind": "passed",
-   "osvAt": "2026-12-24T14:24:32.000Z",
-   "publicAt": "2026-12-24T14:37:38.702Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T12:23:43.245Z",
-   "decision": "warn",
-   "triage": 7,
-   "rules": [
-    "network_call"
    ]
   },
   {
@@ -759,15 +745,29 @@
     "network_call",
     "child_process"
    ]
+  },
+  {
+   "id": "MAL-2026-22361",
+   "key": "npm:ati-scrolls-popups@9.10.10",
+   "kind": "passed",
+   "osvAt": "2026-12-26T23:14:11.000Z",
+   "publicAt": "2026-12-26T23:36:41.206Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-26T08:11:37.122Z",
+   "decision": "warn",
+   "triage": 5,
+   "rules": [
+    "obfuscator_names"
+   ]
   }
  ],
  "notSeen": [
+  "npm:@rosyn/whats@0.1.10",
   "npm:usdt-invoice-no-kyc@1.2.1",
   "npm:updated-license-checker@1.0.0",
   "npm:dsh-codex-style-computer-use@2.2.6",
   "npm:@roxylabss/baileys@2.0.12",
   "npm:nulxzy@1.0.1",
-  "npm:@rosyn/whats@0.1.10",
   "npm:agentpost-review-cache@0.0.1",
   "npm:user-profile-api-client@1.0.0",
   "npm:agentpost-cache-check@0.0.1",
@@ -811,13 +811,6 @@
   "npm:zwplayervue3@1.0.20",
   "npm:zwplayervue3@1.0.19",
   "npm:epismo@1.42.0",
-  "npm:@tfnb666/taffy-ver@1.0.39",
-  "npm:@tfnb666/taffy-ver@1.0.55",
-  "npm:grayswan-forge-debug-utils@1.0.3",
-  "npm:sophia-ctf-probe-7f3c@1.0.0",
-  "npm:dsh-plugin-realtime-agent@0.0.3",
-  "npm:dsh-whaley@0.6.0",
-  "npm:dsh-whaley@0.6.1",
   "pypi:chain-wallet-mcp@0.1.0",
   "pypi:chain-wallet-mcp@0.2.0",
   "pypi:chain-wallet-mcp@0.3.0",
@@ -848,20 +841,27 @@
   "pypi:heleket-invoice-creation@1.0.3",
   "pypi:heleket-invoice-creation@1.1.0",
   "pypi:heleket-invoice-creation@1.1.1",
+  "pypi:heleket-invoice-creation@1.1.2",
   "pypi:heleket-fixtures@1.0.0",
   "pypi:heleket-fixtures@1.0.1",
   "pypi:heleket-fixtures@1.1.0",
   "pypi:heleket-fixtures@1.1.1",
+  "pypi:heleket-fixtures@1.1.2",
   "pypi:usdt-invoice-no-kyc@1.0.1",
   "pypi:usdt-invoice-no-kyc@1.1.0",
   "pypi:usdt-invoice-no-kyc@1.2.0",
   "pypi:usdt-invoice-no-kyc@1.2.1",
   "pypi:usdt-invoice-no-kyc@1.3.0",
   "pypi:usdt-invoice-no-kyc@1.3.1",
+  "pypi:usdt-invoice-no-kyc@1.3.2",
   "pypi:legacy-heleket-gateway@1.0.0",
   "pypi:legacy-heleket-gateway@1.0.1",
   "pypi:legacy-heleket-gateway@1.1.0",
-  "pypi:legacy-heleket-gateway@1.1.1"
+  "pypi:legacy-heleket-gateway@1.1.1",
+  "pypi:legacy-heleket-gateway@1.1.2",
+  "pypi:heleket-payment-statuses@1.0.0",
+  "pypi:heleket-payment-statuses@1.0.1",
+  "pypi:heleket-payment-statuses@1.1.0"
  ],
  "note": "OSV malware advisories are outside labels the engine was not tuned on that day. not_seen includes versions published before the logs start or removed within seconds; the npm feed only lists packages, not unpublished versions."
 }
