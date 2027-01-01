@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2027-01-01T12:55:21.675Z",
+ "updated": "2027-01-01T13:16:17.531Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2283743,
-  "judged": 85333,
+  "scanned": 2286199,
+  "judged": 85427,
   "flagged": 341,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2027-01-01": {
-    "checked": 68923,
+    "checked": 71379,
     "byEcosystem": {
-     "npm": 49744,
-     "crates": 7166,
-     "huggingface": 5488,
-     "pypi": 6032,
-     "rubygems": 493
+     "npm": 51496,
+     "crates": 7535,
+     "huggingface": 5613,
+     "pypi": 6224,
+     "rubygems": 511
     },
-    "judgedByAI": 2972,
-    "medianSecondsUploadToVerdict": 229.5,
+    "judgedByAI": 3066,
+    "medianSecondsUploadToVerdict": 221.5,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 2274743,
-   "metaScore2": 237569,
-   "strongStaticRule": 26317,
-   "registryFact": 1805,
-   "judged": 84799,
-   "blockDecisionsBeforeGate": 2865,
+   "scanned": 2277199,
+   "metaScore2": 237751,
+   "strongStaticRule": 26348,
+   "registryFact": 1808,
+   "judged": 84893,
+   "blockDecisionsBeforeGate": 2867,
    "alreadyRemovedByRegistry": 41931,
    "ledger": 401,
    "confirmed": 259,
    "retracted": 205
   },
   "sealed": {
-   "open": 29198,
-   "stamped": 29191,
-   "pending": 7,
-   "confirmed": 131
+   "open": 29230,
+   "stamped": 29188,
+   "pending": 42,
+   "confirmed": 134
   }
  },
  "flags": [
@@ -8772,6 +8772,60 @@
    "batch": "commitments/2026-12-25/sealed-080828.txt",
    "salt": "81627cf743853c35c1f0f67231aa5003",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-25T07:48:35.031Z\",\"package\":\"@ask123/idam-baileys\",\"verdict\":\"watch:malicious\",\"version\":\"2.2.1\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "huggingface",
+   "name": "335ibro/oathburn-j2s9-ghost-gpu",
+   "version": "1eb4959a46091e2cef4df0b0b3d4269e66792480",
+   "recorded_at": "2027-01-01T06:17:28.290Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [],
+   "earliest_public": null,
+   "confirmed_by": "Hugging Face takedown",
+   "commitment": "f563c96327bb49541f8e481c8eccb9c4e920f1718a0aaa8c0f7984a8c7c511a0",
+   "batch": "commitments/2027-01-01/sealed-062937.txt",
+   "salt": "1dcc60edbcbd2b090350c33099ae3011",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2027-01-01T06:17:28.290Z\",\"package\":\"335ibro/oathburn-j2s9-ghost-gpu\",\"verdict\":\"watch:malicious\",\"version\":\"1eb4959a46091e2cef4df0b0b3d4269e66792480\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "huggingface",
+   "name": "335ibro/oathburn-j2s9-ghost-gpu",
+   "version": "d3698b0ae2c3fff3fc7a011e51af6320c4c8fb56",
+   "recorded_at": "2027-01-01T06:37:53.536Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [],
+   "earliest_public": null,
+   "confirmed_by": "Hugging Face takedown",
+   "commitment": "d0e426cd23ce0c8cbd3d1a85e4e9ba84e62f56bcc642af393022aa527434974e",
+   "batch": "commitments/2027-01-01/sealed-064443.txt",
+   "salt": "7f62eb2aa0f4e6ce3b0f65de0f6224bc",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2027-01-01T06:37:53.536Z\",\"package\":\"335ibro/oathburn-j2s9-ghost-gpu\",\"verdict\":\"watch:malicious\",\"version\":\"d3698b0ae2c3fff3fc7a011e51af6320c4c8fb56\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "huggingface",
+   "name": "335ibro/oathburn-j2s9-ghost-gpu",
+   "version": "5967dd99c77980383832ca264e916d774a0d187b",
+   "recorded_at": "2027-01-01T06:58:23.193Z",
+   "verdict": "malicious",
+   "basis": [
+    "judge"
+   ],
+   "osv_ids": [],
+   "earliest_public": null,
+   "confirmed_by": "Hugging Face takedown",
+   "commitment": "1575de32cccfe510aad5c94eff5efd514c0fd1550606bb2d18ebdd29f8ad4b69",
+   "batch": "commitments/2027-01-01/sealed-070447.txt",
+   "salt": "d10de2d87ca04e13c8aad6db89ccfaac",
+   "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2027-01-01T06:58:23.193Z\",\"package\":\"335ibro/oathburn-j2s9-ghost-gpu\",\"verdict\":\"watch:malicious\",\"version\":\"5967dd99c77980383832ca264e916d774a0d187b\"}"
   }
  ]
 }
