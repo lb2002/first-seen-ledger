@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2027-01-01T06:43:37.122Z",
+ "updated": "2027-01-01T07:48:56.091Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2249507,
-  "judged": 83689,
+  "scanned": 2254586,
+  "judged": 83928,
   "flagged": 340,
   "retracted": 205,
   "retractedBeforeGate": 146,
@@ -54,37 +54,37 @@
     "sample": 2000
    },
    "2027-01-01": {
-    "checked": 34687,
+    "checked": 39766,
     "byEcosystem": {
-     "npm": 24722,
-     "crates": 3723,
-     "huggingface": 2701,
-     "pypi": 3313,
-     "rubygems": 228
+     "npm": 28147,
+     "crates": 4279,
+     "huggingface": 3226,
+     "pypi": 3796,
+     "rubygems": 318
     },
-    "judgedByAI": 1328,
-    "medianSecondsUploadToVerdict": 27,
+    "judgedByAI": 1567,
+    "medianSecondsUploadToVerdict": 31,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 2240507,
-   "metaScore2": 234180,
-   "strongStaticRule": 26009,
-   "registryFact": 1779,
-   "judged": 83155,
-   "blockDecisionsBeforeGate": 2847,
+   "scanned": 2245586,
+   "metaScore2": 234634,
+   "strongStaticRule": 26066,
+   "registryFact": 1783,
+   "judged": 83394,
+   "blockDecisionsBeforeGate": 2850,
    "alreadyRemovedByRegistry": 41931,
    "ledger": 400,
    "confirmed": 259,
    "retracted": 205
   },
   "sealed": {
-   "open": 28657,
-   "stamped": 28638,
-   "pending": 19,
-   "confirmed": 128
+   "open": 28723,
+   "stamped": 28693,
+   "pending": 30,
+   "confirmed": 130
   }
  },
  "flags": [
@@ -8697,6 +8697,48 @@
    "batch": "commitments/2026-12-31/sealed-140144.txt",
    "salt": "755b9efa26210d97e040b3fa2740a559",
    "line": "{\"ecosystem\":\"huggingface\",\"flagged_at\":\"2026-12-31T13:54:09.122Z\",\"package\":\"asmrsplat/fw-canary-15-config-auto-map-recon3\",\"verdict\":\"watch:malicious\",\"version\":\"693d314b73ac43e2fcd95f87be9f678ad97839a4\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "@ask123/idam-baileys",
+   "version": "2.0.0",
+   "recorded_at": "2026-12-25T06:54:21.596Z",
+   "verdict": "malicious",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22399"
+   ],
+   "earliest_public": "2026-12-28T18:50:19.000Z",
+   "osv_public_at": "2026-12-28T19:18:00.532Z",
+   "commitment": "344be4888c01470cf0880af5cc2732da0d8d59402dc056acd5284f5ae9cc7ef0",
+   "batch": "commitments/2026-12-25/sealed-070128.txt",
+   "salt": "43d20a14cb61fc1de16e6fd6cc0c4340",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-25T06:54:21.596Z\",\"package\":\"@ask123/idam-baileys\",\"verdict\":\"watch:malicious\",\"version\":\"2.0.0\"}"
+  },
+  {
+   "kind": "sealed",
+   "ecosystem": "npm",
+   "name": "@ask123/idam-baileys",
+   "version": "2.2.0",
+   "recorded_at": "2026-12-25T07:24:30.221Z",
+   "verdict": "malicious",
+   "basis": [
+    "theft",
+    "judge"
+   ],
+   "osv_ids": [
+    "MAL-2026-22399"
+   ],
+   "earliest_public": "2026-12-28T18:50:19.000Z",
+   "osv_public_at": "2026-12-28T19:18:00.532Z",
+   "commitment": "f19e72e6a9aced83b2ab1ebc05f89a31b148896386b113069fb7dba5fcf8f834",
+   "batch": "commitments/2026-12-25/sealed-072739.txt",
+   "salt": "dc5349ce12a24e404fa25def1e825f0a",
+   "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2026-12-25T07:24:30.221Z\",\"package\":\"@ask123/idam-baileys\",\"verdict\":\"watch:malicious\",\"version\":\"2.2.0\"}"
   }
  ]
 }
