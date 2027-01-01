@@ -1,23 +1,23 @@
 {
  "version": 1,
- "updated": "2027-01-01T16:36:44.421Z",
+ "updated": "2027-01-01T17:42:51.008Z",
  "about": "First Seen network feed. flags[].id = sha256(\"first-seen:v1:<eco>:<name>@<version>\"). Every commitment is in a Bitcoin-timestamped batch (OpenTimestamps) under commitments/; batch null = not stamped yet (or, for revealed entries, never stamped because a monitor restart dropped it before its batch). stats.retractedBeforeGate = flags withdrawn as false positives that were raised before the ledger gate went live (gateSince). stats.reportsFiledByUs = reports we filed to OpenSSF, not OSV entries we caused. funnel.blockDecisionsBeforeGate = engine block decisions (static rules, registry facts or the local model) before the ledger gate; funnel.countedSince null = counters started before that field existed; only funnel.ledger entries are published. sealed_revealed[] = releases the gate held back (neither flagged nor blocked) whose salted record was in a stamped sealed-*.txt batch before OSV or a Hugging Face takedown confirmed them: proof we recorded them as suspicious, not a detection we published; they are not counted in stats.confirmed. revealed[].lead_hours_public / stats.medianLeadHoursPublic = primary lead: flag time vs osv_public_at, when the advisory first became visible in OSV (earliest origin import_time). lead_hours / earliest_public = vs OSV published, which OSV backdates to a merged source such as OpenSSF package analysis (secondary).",
  "stats": {
   "since": "2026-12-16T13:29:41.828Z",
-  "scanned": 2307493,
-  "judged": 86293,
+  "scanned": 2314450,
+  "judged": 86562,
   "flagged": 344,
   "retracted": 205,
   "retractedBeforeGate": 146,
   "retractedAfterGate": 59,
   "gateSince": "2026-12-16T17:30:00Z",
-  "confirmed": 259,
+  "confirmed": 260,
   "sinceDecisionRule": {
    "since": "2026-12-18T13:44:24Z",
    "flagged": 302,
-   "confirmed": 227,
+   "confirmed": 228,
    "retracted": 1,
-   "open": 74,
+   "open": 73,
    "precisionDecided": 0.996
   },
   "medianLeadHoursPublic": 1.1,
@@ -54,36 +54,36 @@
     "sample": 2000
    },
    "2027-01-01": {
-    "checked": 92673,
+    "checked": 99630,
     "byEcosystem": {
-     "npm": 66709,
-     "crates": 9980,
-     "huggingface": 7236,
-     "pypi": 8124,
-     "rubygems": 624
+     "npm": 71660,
+     "crates": 10712,
+     "huggingface": 7791,
+     "pypi": 8759,
+     "rubygems": 708
     },
-    "judgedByAI": 3932,
+    "judgedByAI": 4201,
     "medianSecondsUploadToVerdict": 33,
     "sample": 2000
    }
   },
   "funnel": {
    "countedSince": null,
-   "scanned": 2298493,
-   "metaScore2": 239430,
-   "strongStaticRule": 26618,
-   "registryFact": 1824,
-   "judged": 85759,
-   "blockDecisionsBeforeGate": 2880,
+   "scanned": 2305450,
+   "metaScore2": 239984,
+   "strongStaticRule": 26688,
+   "registryFact": 1829,
+   "judged": 86028,
+   "blockDecisionsBeforeGate": 2888,
    "alreadyRemovedByRegistry": 41931,
    "ledger": 404,
-   "confirmed": 259,
+   "confirmed": 260,
    "retracted": 205
   },
   "sealed": {
-   "open": 29547,
-   "stamped": 29510,
-   "pending": 37,
+   "open": 29636,
+   "stamped": 29600,
+   "pending": 36,
    "confirmed": 136
   }
  },
@@ -1066,19 +1066,6 @@
    ],
    "commitment": "89bf67c23c3212164dc72d304e47759a0d29d4df402a7d7826915c2a9f02ae58",
    "batch": "commitments/2027-01-01/135647.txt",
-   "reported": null
-  },
-  {
-   "id": "6ae5dbd7e5087a488c08d1aa2946549cf97f9eab462d27218a7868ade5fc3cb7",
-   "at": "2027-01-01T16:08:17.976Z",
-   "category": "exfiltration",
-   "basis": [
-    "theft",
-    "judge",
-    "claude"
-   ],
-   "commitment": "aa0f7343261a723412a093a26bb5006dd0569e9ea3eb4af14f0cb4ed6f1e72e1",
-   "batch": "commitments/2027-01-01/160922.txt",
    "reported": null
   }
  ],
@@ -6275,6 +6262,26 @@
    "batch": "commitments/2027-01-01/024454.txt",
    "salt": "71b770574bd4adf4baa29760a0976f95",
    "line": "{\"ecosystem\":\"npm\",\"flagged_at\":\"2027-01-01T02:44:04.361Z\",\"package\":\"ssrce-pkgpub-probe-cec9d9\",\"verdict\":\"malicious\",\"version\":\"1.1.15\"}"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "voidx-helper",
+   "version": "1.0.0",
+   "uploaded_at": "2027-01-01T16:07:59.344Z",
+   "flagged_at": "2027-01-01T16:08:17.976Z",
+   "reported": null,
+   "category": "exfiltration",
+   "osv_ids": [
+    "MAL-2027-9"
+   ],
+   "earliest_public": "2027-01-01T16:23:16.570Z",
+   "lead_hours": 0.2,
+   "osv_public_at": "2027-01-01T17:09:54.020Z",
+   "lead_hours_public": 1,
+   "commitment": "aa0f7343261a723412a093a26bb5006dd0569e9ea3eb4af14f0cb4ed6f1e72e1",
+   "batch": "commitments/2027-01-01/160922.txt",
+   "salt": "fc462a2f3154fc620f743d8a3be3837a",
+   "line": "{\"ecosystem\":\"pypi\",\"flagged_at\":\"2027-01-01T16:08:17.976Z\",\"package\":\"voidx-helper\",\"verdict\":\"suspicious\",\"version\":\"1.0.0\"}"
   }
  ],
  "sealed_revealed": [
