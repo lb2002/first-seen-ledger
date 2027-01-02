@@ -1,41 +1,105 @@
 {
- "at": "2027-01-01T07:37:56.986Z",
+ "at": "2027-01-02T07:39:06.013Z",
  "window": {
-  "from": "2026-12-25T07:37:56.986Z",
-  "to": "2027-01-01T06:37:56.986Z",
-  "logsFrom": "2026-12-24T00:00:01.472Z"
+  "from": "2026-12-26T07:39:06.013Z",
+  "to": "2027-01-02T06:39:06.013Z",
+  "logsFrom": "2026-12-25T00:00:00.304Z"
  },
  "osv": {
-  "advisories": 194,
-  "versions": 244,
+  "advisories": 198,
+  "versions": 240,
   "rangeOnly": 84,
   "errors": []
  },
  "outcome": {
-  "flagged_before": 42,
+  "flagged_before": 40,
   "flagged_after": 0,
   "passed": 97,
   "retracted": 0,
   "removed_before_fetch": 0,
   "dropped": 0,
   "skipped": 0,
-  "not_seen": 105
+  "not_seen": 103
  },
- "recallSeen": 30.2,
- "coverage": 57,
+ "recallSeen": 29.2,
+ "coverage": 57.1,
  "leadMinutes": {
-  "vsPublicMedian": 124.40118333333334,
-  "vsOsvMedian": 94.68344166666667,
-  "n": 42
+  "vsPublicMedian": 127.57399166666667,
+  "vsOsvMedian": 98.19228333333334,
+  "n": 40
  },
  "ledger": {
-  "flagged": 104,
-  "confirmed": 74,
+  "flagged": 102,
+  "confirmed": 70,
   "retracted": 0,
-  "open": 30,
+  "open": 32,
   "precisionDecided": 100
  },
  "misses": [
+  {
+   "id": "MAL-2027-12",
+   "key": "npm:amazon-payment-services@0.0.2",
+   "kind": "passed",
+   "osvAt": "2027-01-02T01:42:04.000Z",
+   "publicAt": "2027-01-02T02:14:30.647Z",
+   "flaggedAt": null,
+   "seenAt": "2027-01-01T23:14:05.452Z",
+   "decision": "warn",
+   "triage": 5,
+   "rules": []
+  },
+  {
+   "id": "MAL-2027-10",
+   "key": "npm:@gpzhang2001/sharpkit-tools-darwin-arm64@0.4.0",
+   "kind": "passed",
+   "osvAt": "2027-01-01T19:46:53.000Z",
+   "publicAt": "2027-01-01T20:18:02.377Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-31T03:36:16.122Z",
+   "decision": "gaveup",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2027-11",
+   "key": "npm:@gpzhang2001/sharpkit-tools-win32-x64@0.4.0",
+   "kind": "passed",
+   "osvAt": "2027-01-01T19:46:52.000Z",
+   "publicAt": "2027-01-01T20:18:02.375Z",
+   "flaggedAt": null,
+   "seenAt": "2026-12-31T04:07:48.087Z",
+   "decision": "gaveup",
+   "triage": null,
+   "rules": []
+  },
+  {
+   "id": "MAL-2027-7",
+   "key": "npm:kryptonia@0.1.0",
+   "kind": "passed",
+   "osvAt": "2027-01-01T17:07:09.000Z",
+   "publicAt": "2027-01-01T17:09:54.103Z",
+   "flaggedAt": null,
+   "seenAt": "2027-01-01T14:23:00.228Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "child_process"
+   ]
+  },
+  {
+   "id": "MAL-2027-6",
+   "key": "npm:cryptonia@0.1.0",
+   "kind": "passed",
+   "osvAt": "2027-01-01T17:07:39.000Z",
+   "publicAt": "2027-01-01T17:09:54.254Z",
+   "flaggedAt": null,
+   "seenAt": "2027-01-01T13:17:37.044Z",
+   "decision": "pass",
+   "triage": 2,
+   "rules": [
+    "child_process"
+   ]
+  },
   {
    "id": "MAL-2027-5",
    "key": "npm:chatly-sdk@3.1.0",
@@ -265,54 +329,6 @@
    ]
   },
   {
-   "id": "MAL-2026-22356",
-   "key": "npm:awan-baileys@1.0.0",
-   "kind": "passed",
-   "osvAt": "2026-12-25T14:37:16.000Z",
-   "publicAt": "2026-12-25T15:11:05.243Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-25T12:45:43.882Z",
-   "decision": "pass",
-   "triage": 4,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22356",
-   "key": "npm:awan-baileys@1.0.2",
-   "kind": "passed",
-   "osvAt": "2026-12-25T18:28:22.000Z",
-   "publicAt": "2026-12-25T18:36:50.537Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-25T14:55:07.362Z",
-   "decision": "pass",
-   "triage": 4,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
-   "id": "MAL-2026-22356",
-   "key": "npm:awan-baileys@1.0.3",
-   "kind": "passed",
-   "osvAt": "2026-12-25T20:52:13.000Z",
-   "publicAt": "2026-12-25T21:10:04.903Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-25T18:23:43.484Z",
-   "decision": "pass",
-   "triage": 5,
-   "rules": [
-    "network_call",
-    "child_process",
-    "oversized_code"
-   ]
-  },
-  {
    "id": "MAL-2026-22469",
    "key": "npm:@xiven/baileys@1.1.0",
    "kind": "passed",
@@ -521,18 +537,6 @@
     "dynamic_eval",
     "high_entropy_blob"
    ]
-  },
-  {
-   "id": "MAL-2026-22357",
-   "key": "npm:oh-my-gigabytes-win32-x64@0.4.1",
-   "kind": "passed",
-   "osvAt": "2026-12-26T01:41:20.000Z",
-   "publicAt": "2026-12-26T02:20:54.423Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-24T05:09:29.508Z",
-   "decision": "pass",
-   "triage": 0,
-   "rules": []
   },
   {
    "id": "MAL-2026-22378",
@@ -745,23 +749,10 @@
     "network_call",
     "child_process"
    ]
-  },
-  {
-   "id": "MAL-2026-22361",
-   "key": "npm:ati-scrolls-popups@9.10.10",
-   "kind": "passed",
-   "osvAt": "2026-12-26T23:14:11.000Z",
-   "publicAt": "2026-12-26T23:36:41.206Z",
-   "flaggedAt": null,
-   "seenAt": "2026-12-26T08:11:37.122Z",
-   "decision": "warn",
-   "triage": 5,
-   "rules": [
-    "obfuscator_names"
-   ]
   }
  ],
  "notSeen": [
+  "npm:@devtools-hub/fmt-lite@1.4.0",
   "npm:@rosyn/whats@0.1.10",
   "npm:usdt-invoice-no-kyc@1.2.1",
   "npm:updated-license-checker@1.0.0",
@@ -860,8 +851,7 @@
   "pypi:legacy-heleket-gateway@1.1.1",
   "pypi:legacy-heleket-gateway@1.1.2",
   "pypi:heleket-payment-statuses@1.0.0",
-  "pypi:heleket-payment-statuses@1.0.1",
-  "pypi:heleket-payment-statuses@1.1.0"
+  "pypi:heleket-payment-statuses@1.0.1"
  ],
  "note": "OSV malware advisories are outside labels the engine was not tuned on that day. not_seen includes versions published before the logs start or removed within seconds; the npm feed only lists packages, not unpublished versions."
 }
