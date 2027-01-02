@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T23:18:22.438Z",
+ "updated": "2027-01-02T00:28:45.148Z",
  "about": "Status of every ledger batch. status bitcoin = the .ots proof carries a Bitcoin block attestation whose merkle root two independent explorers confirmed; block_time is the latest moment the batch can have been created. pending = calendars have the batch, Bitcoin confirmation usually follows within hours. Verify yourself: node verify.mjs --all",
  "summary": {
-  "upgraded": 2,
+  "upgraded": 4,
   "restamped": 0,
   "resubmitted": 0,
-  "pending": 3,
-  "bitcoin": 1277,
-  "verified": 1277,
+  "pending": 2,
+  "bitcoin": 1281,
+  "verified": 1281,
   "failed": 0,
   "stale": 0,
-  "batches": 1280
+  "batches": 1283
  },
  "batches": [
   {
@@ -34009,7 +34009,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 982675,
+    "block_time": "2027-01-01T22:16:11.000Z",
+    "block_hash": "0000000000000000000043ed237433ed17e0ad24f24caf5fcb3657928227c5da",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-02T00:27:28.436Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2027-01-01/sealed-222900.txt",
@@ -34025,7 +34036,18 @@
     "https://btc.calendar.catallaxy.com",
     "https://finney.calendar.eternitywall.com"
    ],
-   "status": "pending"
+   "bitcoin": {
+    "height": 982679,
+    "block_time": "2027-01-01T22:57:49.000Z",
+    "block_hash": "0000000000000000000045e764e248f100501364f3161cbb01e8d48bf06481d3",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-02T00:27:50.667Z"
+   },
+   "status": "bitcoin"
   },
   {
    "batch": "commitments/2027-01-01/sealed-224911.txt",
@@ -34034,6 +34056,76 @@
    "tsa": {
     "digicert": "2027-01-01T22:49:11Z",
     "sectigo": "2027-01-01T22:49:11Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "bitcoin": {
+    "height": 982679,
+    "block_time": "2027-01-01T22:57:49.000Z",
+    "block_hash": "0000000000000000000045e764e248f100501364f3161cbb01e8d48bf06481d3",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-02T00:28:19.644Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2027-01-01/sealed-231922.txt",
+   "sha256": "cdd8de474de9bc7ec05c2943de295dfbe4243185253bee6cff65849562df4a0b",
+   "created": "2027-01-01T23:19:22.982Z",
+   "tsa": {
+    "digicert": "2027-01-01T23:19:23Z",
+    "sectigo": "2027-01-01T23:19:23Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "bitcoin": {
+    "height": 982681,
+    "block_time": "2027-01-01T23:35:52.000Z",
+    "block_hash": "00000000000000000000a07916231f38b11eacc83fa76cde2277b8e3d8ff4b41",
+    "verified": true,
+    "verified_by": [
+     "mempool.space",
+     "blockstream.info"
+    ],
+    "verified_at": "2027-01-02T00:28:32.640Z"
+   },
+   "status": "bitcoin"
+  },
+  {
+   "batch": "commitments/2027-01-01/sealed-233928.txt",
+   "sha256": "826b3922df2b9a89b887a6e27bfe3d2b913d965ebbb1226a762f5c2fa60048da",
+   "created": "2027-01-01T23:39:28.532Z",
+   "tsa": {
+    "digicert": "2027-01-01T23:39:33Z",
+    "sectigo": "2027-01-01T23:39:28Z"
+   },
+   "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com",
+    "https://finney.calendar.eternitywall.com"
+   ],
+   "status": "pending"
+  },
+  {
+   "batch": "commitments/2027-01-01/sealed-235937.txt",
+   "sha256": "cff6fd7aaa2ad234d33881772791ba2ca02445778bbb4255f22057db21d503e3",
+   "created": "2027-01-01T23:59:37.218Z",
+   "tsa": {
+    "digicert": "2027-01-01T23:59:37Z",
+    "sectigo": "2027-01-01T23:59:37Z"
    },
    "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
